@@ -1,0 +1,29 @@
+version: 2
+updates:
+  # "npm" covers pnpm too (reads pnpm-lock.yaml)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - internal
+    groups:
+      # first matching group wins: packages that must move together come first
+      # (incl. majors), then everything else minor/patch in one PR;
+      # other majors still get their own PR
+      next:
+        patterns: ["next", "@next/*"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      formatjs:
+        patterns: ["react-intl", "@formatjs/*"]
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels:
+      - internal
