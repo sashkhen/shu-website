@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.scss";
 
-import { i18n } from "i18n-config";
+import { i18n } from "@/i18n-config";
 import localFont from "next/font/local";
 
 import { METADATA } from "@/constants/metadata";
