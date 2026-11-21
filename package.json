@@ -30,12 +30,12 @@
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-intl": "^7.0.1",
+    "react-intl": "12.2.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
-    "@formatjs/cli": "^6.3.11",
+    "@formatjs/cli": "6.20.0",
     "@types/lodash.debounce": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19.3.0",

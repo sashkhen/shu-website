@@ -29,42 +29,42 @@
       "value": "I'm from Dnipro, Ukraine "
     },
     {
+      "type": 8,
+      "value": "emoji",
       "children": [
         {
           "type": 0,
           "value": "🇺🇦"
         }
-      ],
-      "type": 8,
-      "value": "emoji"
+      ]
     },
     {
       "type": 0,
       "value": ". I am a movie geek and a proud owner of Dorka The Cat (who am I kidding, she just gracefully allows me to live with her). In my spare time I am sewing bags and chasing people to play memory game with me. I live in Warsaw, Poland "
     },
     {
+      "type": 8,
+      "value": "emoji",
       "children": [
         {
           "type": 0,
           "value": "🇵🇱"
         }
-      ],
-      "type": 8,
-      "value": "emoji"
+      ]
     },
     {
       "type": 0,
       "value": ". And I hate tomatoes "
     },
     {
+      "type": 8,
+      "value": "emoji",
       "children": [
         {
           "type": 0,
           "value": "🍅🙅‍♀️"
         }
-      ],
-      "type": 8,
-      "value": "emoji"
+      ]
     },
     {
       "type": 0,
@@ -201,42 +201,42 @@
       "value": " team. Here, I learned to focus on "
     },
     {
+      "type": 8,
+      "value": "b",
       "children": [
         {
           "type": 0,
           "value": "what"
         }
-      ],
-      "type": 8,
-      "value": "b"
+      ]
     },
     {
       "type": 0,
       "value": " needs to be done and "
     },
     {
+      "type": 8,
+      "value": "b",
       "children": [
         {
           "type": 0,
           "value": "how"
         }
-      ],
-      "type": 8,
-      "value": "b"
+      ]
     },
     {
       "type": 0,
       "value": " to achieve it in the best possible way. I also learned not to be intimidated by anything JavaScript. I worked on fast-paced MVPs built with ES5, jQuery, Google Docs API, Firebase, "
     },
     {
+      "type": 8,
+      "value": "mistake",
       "children": [
         {
           "type": 0,
           "value": "and hacking Angular"
         }
-      ],
-      "type": 8,
-      "value": "mistake"
+      ]
     },
     {
       "type": 0,
