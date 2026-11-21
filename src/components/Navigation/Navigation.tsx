@@ -3,14 +3,14 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { DivProps } from "react-html-props";
 import { FormattedMessage } from "react-intl";
 
 import { SlidingList } from "../SlidingList";
 import styles from "./Navigation.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type NavigationProps = BaseProps & {};
 

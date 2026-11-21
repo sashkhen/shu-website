@@ -1,10 +1,10 @@
 import clsx from "clsx";
 import type React from "react";
-import type { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Pill.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type PillProps = BaseProps & {
   variant?: "solid" | "outline";

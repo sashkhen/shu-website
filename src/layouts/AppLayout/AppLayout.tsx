@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import Link from "next/link";
+import type { ComponentPropsWithoutRef } from "react";
 
 import { BackToTop } from "@/components/BackToTop";
 import { Navigation } from "@/components/Navigation";
@@ -9,10 +10,7 @@ import ShuSVG from "@/icons/ShuSVG";
 
 import styles from "./AppLayout.module.scss";
 
-type BaseProps = Omit<
-  React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>,
-  "data-testid" | "ref"
->;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type AppLayoutProps = BaseProps & {};
 

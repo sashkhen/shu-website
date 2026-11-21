@@ -12,9 +12,9 @@
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "typecheck": "tsc --noEmit",
-    "generate": "generate-react-cli",
-    "generate:component": "generate-react-cli component",
-    "generate:page": "generate-react-cli component --type=page",
+    "gen": "generate-react",
+    "gen:component": "generate-react component",
+    "gen:page": "generate-react component --type=page",
     "extract": "formatjs extract",
     "extract:en": "pnpm extract './src/**/*.ts(x)*' --ignore='**/*.d.ts' --out-file ./src/dictionaries/en-extracted.json --id-interpolation-pattern '[sha512:contenthash:base64:6]' --remove-default-message",
     "compile": "formatjs compile",
@@ -23,8 +23,8 @@
   },
   "dependencies": {
     "@next/third-parties": "16.4.6",
-    "@vercel/analytics": "^1.4.1",
-    "@vercel/speed-insights": "^1.1.0",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/speed-insights": "2.1.0",
     "clsx": "^2.1.1",
     "lodash.debounce": "^4.0.8",
     "next": "16.4.6",
@@ -37,13 +37,12 @@
     "@biomejs/biome": "2.6.8",
     "@formatjs/cli": "6.20.0",
     "@types/lodash.debounce": "^4.0.9",
-    "@types/node": "^20",
+    "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "generate-react-cli": "^8.4.9",
-    "react-html-props": "^2.0.9",
+    "generate-react-cli": "11.0.6",
     "sass": "^1.81.0",
-    "typescript": "^5"
+    "typescript": "6.0.3"
   },
   "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
 }

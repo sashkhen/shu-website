@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import type { InputProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Toggle.module.scss";
 
-type BaseProps = Omit<InputProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"input">;
 
 export type ToggleProps = BaseProps & {};
 

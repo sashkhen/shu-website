@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import type { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { useTheme } from "@/contexts/ThemeProvider";
@@ -10,7 +10,7 @@ import { ThemeMode, ThemeVariant } from "@/types/theme";
 import { Toggle } from "../Toggle";
 import styles from "./ThemeConfigurator.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type ThemeProps = BaseProps & {};
 

@@ -2,5 +2,4 @@ engineStrict: true
 
 allowBuilds:
   "@parcel/watcher": false
-  "@vercel/speed-insights": false
   sharp: true

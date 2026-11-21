@@ -2,15 +2,15 @@
 
 import clsx from "clsx";
 import type React from "react";
+import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
-import type { DivProps } from "react-html-props";
 
 import useFontsLoaded from "@/hooks/useFontsLoaded";
 import useOnResize from "@/hooks/useOnResize";
 
 import styles from "./SlidingList.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type SlidingListProps = BaseProps & {
   activeEl?: HTMLElement;

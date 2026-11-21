@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import type { ButtonProps as ButtonHTMLProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Button.module.scss";
 
-type BaseProps = Omit<ButtonHTMLProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"button">;
 
 export type ButtonProps = BaseProps & {
   size?: "small" | "medium" | "large";

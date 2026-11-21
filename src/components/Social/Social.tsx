@@ -1,7 +1,7 @@
 "use client";
 import clsx from "clsx";
+import type { ComponentPropsWithoutRef } from "react";
 import { useMemo } from "react";
-import type { DivProps } from "react-html-props";
 
 import data from "@/constants/data.json";
 import useEmailLink from "@/hooks/useEmailLink";
@@ -9,7 +9,7 @@ import useEmailLink from "@/hooks/useEmailLink";
 import { Typography } from "../Typography";
 import styles from "./Social.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type SocialProps = BaseProps & {};
 

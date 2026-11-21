@@ -29,6 +29,20 @@
         "component": "templates/component/TemplateName.tsx",
         "style": "templates/component/TemplateName.module.scss"
       }
+    },
+    "page": {
+      "path": "src/app",
+      "withIndex": false,
+      "withLazy": false,
+      "withStory": false,
+      "withStyle": true,
+      "withTest": false,
+      "withLoading": true,
+      "customTemplates": {
+        "component": "templates/page/page.tsx",
+        "style": "templates/page/page.module.scss",
+        "loading": "templates/page/loading.tsx"
+      }
     }
   },
   "usesStyledComponents": false

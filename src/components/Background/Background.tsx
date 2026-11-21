@@ -1,13 +1,13 @@
 "use client";
 import clsx from "clsx";
+import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
-import type { DivProps } from "react-html-props";
 
 import styles from "./Background.module.scss";
 
 const ELEMENTS_COUNT = 100;
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type BackgroundProps = BaseProps & {};
 

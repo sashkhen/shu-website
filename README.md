@@ -30,11 +30,19 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 This project utilizes [`generate-react-cli`](https://github.com/arminbro/generate-react-cli) for bootstrapping components.
 
-To generate new component, run:
+To generate new component (in `src/components/`), run:
 
 ```bash
-pnpm generate:component Button
+pnpm gen:component Button
 ```
+
+To generate new page (route folder in `src/app/` with `page.tsx`, `page.module.scss` and `loading.tsx`), run:
+
+```bash
+pnpm gen:page blog
+```
+
+Templates live in `./templates/`.
 
 ### UI Data
 

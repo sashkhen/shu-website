@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import type { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./TemplateName.module.scss";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type TemplateNameProps = BaseProps & {};
 

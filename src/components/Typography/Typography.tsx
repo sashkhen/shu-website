@@ -1,11 +1,11 @@
 import clsx from "clsx";
-import type { HeadingProps, PProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Typography.module.scss";
 
-type HeadingBaseProps = Omit<HeadingProps, "data-testid" | "ref">;
+type HeadingBaseProps = ComponentPropsWithoutRef<"h1">;
 
-type ParagraphBaseProps = Omit<PProps, "data-testid" | "ref">;
+type ParagraphBaseProps = ComponentPropsWithoutRef<"p">;
 
 const H1: React.FC<HeadingBaseProps> = ({ className, ...props }) => {
   return <h1 className={clsx(styles.h1, className)} {...props} />;
