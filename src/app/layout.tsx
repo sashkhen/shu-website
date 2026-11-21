@@ -168,6 +168,7 @@ export default async function RootLayout({
   return (
     <html
       lang={lang}
+      data-scroll-behavior="smooth"
       data-theme-source="auto"
       data-theme-mode={DEFAULT_THEME_MODE}
       data-theme-variant={DEFAULT_THEME_VARIANT}

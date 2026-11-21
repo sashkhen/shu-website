@@ -1,4 +1,4 @@
-import type { Metadata } from "next/types";
+import type { Metadata } from "next";
 
 import { Experiences } from "@/components/Experiences";
 import HeroAbout from "@/components/HeroAbout/HeroAbout";

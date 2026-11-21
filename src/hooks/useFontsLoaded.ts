@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const useFontsLoaded = (callback: () => void) => {
-  const savedCallback = useRef<typeof callback>();
+  const savedCallback = useRef<typeof callback>(undefined);
 
   useEffect(() => {
     savedCallback.current = callback;
