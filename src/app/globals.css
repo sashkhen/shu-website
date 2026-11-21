@@ -28,14 +28,20 @@
 
     /* semantic colors – light-dark() picks a side based on color-scheme */
     --background: light-dark(var(--background-light), var(--background-dark));
-    --background-raised: light-dark(hsl(from var(--background-light) h s calc(l + 5)),
-        hsl(from var(--background-dark) h s calc(l + 5)));
+    --background-raised: light-dark(
+      hsl(from var(--background-light) h s calc(l + 5)),
+      hsl(from var(--background-dark) h s calc(l + 5))
+    );
     --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
-    --foreground-hover: light-dark(hsl(from var(--foreground-light) h s calc(l - 10)),
-        hsl(from var(--foreground-dark) h s calc(l - 10)));
+    --foreground-hover: light-dark(
+      hsl(from var(--foreground-light) h s calc(l - 10)),
+      hsl(from var(--foreground-dark) h s calc(l - 10))
+    );
     --selection-color: light-dark(var(--background-light), var(--color-white));
-    --selection-background: light-dark(var(--foreground-light),
-        var(--color-orange));
+    --selection-background: light-dark(
+      var(--foreground-light),
+      var(--color-orange)
+    );
   }
 
   :root[data-theme-variant="purple"] {
@@ -55,7 +61,6 @@
 }
 
 @layer reset {
-
   *,
   *::before,
   *::after {

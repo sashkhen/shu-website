@@ -1,0 +1,27 @@
+@layer components {
+  .root {
+    --sticky-section-gap: 1rem;
+    --sticky-section-top: 0;
+
+    display: grid;
+    align-items: start;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+
+    @media (width >= 1024px) {
+      gap: var(--sticky-section-gap);
+    }
+  }
+
+  .stickyEl {
+    position: sticky;
+    top: var(--sticky-section-top);
+    width: 0;
+    opacity: 0.1;
+
+    @media (width >= 1024px) {
+      width: auto;
+      opacity: 1;
+    }
+  }
+}

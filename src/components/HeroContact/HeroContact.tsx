@@ -9,7 +9,7 @@ import useEmailLink from "@/hooks/useEmailLink";
 
 import { TextContainer } from "../TextContainer";
 import { Typography } from "../Typography";
-import styles from "./HeroContact.module.scss";
+import styles from "./HeroContact.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

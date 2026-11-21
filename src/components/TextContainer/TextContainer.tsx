@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./TextContainer.module.scss";
+import styles from "./TextContainer.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

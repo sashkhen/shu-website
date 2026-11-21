@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import useFontsLoaded from "@/hooks/useFontsLoaded";
 import useOnResize from "@/hooks/useOnResize";
 
-import styles from "./SlidingList.module.scss";
+import styles from "./SlidingList.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

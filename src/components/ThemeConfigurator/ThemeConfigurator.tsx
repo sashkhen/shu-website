@@ -8,7 +8,7 @@ import { useTheme } from "@/contexts/ThemeProvider";
 import { ThemeMode, ThemeVariant } from "@/types/theme";
 
 import { Toggle } from "../Toggle";
-import styles from "./ThemeConfigurator.module.scss";
+import styles from "./ThemeConfigurator.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

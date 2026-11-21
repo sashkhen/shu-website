@@ -8,7 +8,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import data from "@/constants/data.json";
 
 import { Experience } from "../Experience";
-import styles from "./Experiences.module.scss";
+import styles from "./Experiences.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

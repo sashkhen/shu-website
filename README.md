@@ -36,7 +36,7 @@ To generate new component (in `src/components/`), run:
 pnpm gen:component Button
 ```
 
-To generate new page (route folder in `src/app/` with `page.tsx`, `page.module.scss` and `loading.tsx`), run:
+To generate new page (route folder in `src/app/` with `page.tsx`, `page.module.css` and `loading.tsx`), run:
 
 ```bash
 pnpm gen:page blog

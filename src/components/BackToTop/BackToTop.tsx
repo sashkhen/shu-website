@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import useOnScroll from "@/hooks/useOnScroll";
 
 import { Button, type ButtonProps } from "../Button";
-import styles from "./BackToTop.module.scss";
+import styles from "./BackToTop.module.css";
 
 export type BackToTopProps = ButtonProps & {};
 

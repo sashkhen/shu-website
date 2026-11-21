@@ -7,7 +7,7 @@ import data from "@/constants/data.json";
 import useEmailLink from "@/hooks/useEmailLink";
 
 import { Typography } from "../Typography";
-import styles from "./Social.module.scss";
+import styles from "./Social.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

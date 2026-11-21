@@ -1,0 +1,50 @@
+@layer components {
+  .root {
+    --nav-space: 1.5rem;
+
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+
+    @media (width >= 768px) {
+      justify-content: flex-end;
+    }
+  }
+
+  .list {
+    gap: var(--nav-space);
+
+    [data-role="slider"] {
+      border-bottom: 0.125rem solid var(--foreground);
+    }
+  }
+
+  .item {
+    position: relative;
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1;
+
+    a {
+      display: block;
+      padding: 0.75rem 1rem;
+      text-decoration: none;
+
+      @media (width >= 768px) {
+        padding: 0.875rem 1.75rem;
+      }
+    }
+
+    &:not(:last-child)::before {
+      content: "/";
+      position: absolute;
+      top: 50%;
+      right: calc(var(--nav-space) / 2 * -1);
+      transform: translate(50%, -50%);
+      opacity: 0.5;
+    }
+  }
+}

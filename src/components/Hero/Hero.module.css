@@ -1,0 +1,17 @@
+@layer components {
+  .root {
+    min-height: 100%;
+    display: grid;
+    align-items: center;
+
+    @media (width >= 768px) {
+      br {
+        display: none;
+      }
+    }
+  }
+
+  .text {
+    margin-top: 3rem;
+  }
+}

@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { SlidingList } from "../SlidingList";
-import styles from "./Navigation.module.scss";
+import styles from "./Navigation.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

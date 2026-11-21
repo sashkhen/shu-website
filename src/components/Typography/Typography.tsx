@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./Typography.module.scss";
+import styles from "./Typography.module.css";
 
 type HeadingBaseProps = ComponentPropsWithoutRef<"h1">;
 

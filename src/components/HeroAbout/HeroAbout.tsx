@@ -6,7 +6,7 @@ import { FormattedMessage } from "react-intl";
 
 import { TextContainer } from "../TextContainer";
 import { Typography } from "../Typography";
-import styles from "./HeroAbout.module.scss";
+import styles from "./HeroAbout.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

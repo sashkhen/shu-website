@@ -1,0 +1,96 @@
+@layer components {
+  .root {
+    --sticky-section-top: 5.25rem;
+    --sticky-section-gap: 3rem;
+
+    text-align: left;
+
+    @media (width >= 768px) {
+      --sticky-section-top: 7rem;
+    }
+  }
+
+  .order {
+    font-weight: 700;
+    font-size: 12rem;
+    line-height: 1;
+
+    @media (width >= 1024px) {
+      font-size: 6rem;
+    }
+  }
+
+  .content {
+    padding: 1rem 0 2rem;
+    border-top: 0.125rem solid var(--foreground);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "summary"
+      "description"
+      "techStack";
+
+    @media (width >= 1024px) {
+      grid-template-columns: 20rem 1fr;
+      grid-template-areas:
+        "summary description"
+        "techStack techStack";
+    }
+  }
+
+  .summary {
+    grid-area: summary;
+  }
+
+  .description {
+    grid-area: description;
+    font-size: 1.125rem;
+    line-height: 1.5;
+
+    p + p {
+      margin-top: 1rem;
+    }
+  }
+
+  .stack {
+    grid-area: techStack;
+    list-style-type: none;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 1rem;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 1.25rem;
+
+    @media (width >= 768px) {
+      font-size: 1.5rem;
+    }
+
+    @media (width >= 1024px) {
+      font-size: 1.75rem;
+    }
+  }
+
+  .subtitle {
+    margin: 1rem 0 0.5rem;
+    opacity: 0.5;
+    font-style: oblique;
+    font-size: 1rem;
+
+    @media (width >= 768px) {
+      font-size: 1.125rem;
+    }
+
+    @media (width >= 1024px) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .duration {
+    opacity: 0.75;
+  }
+}

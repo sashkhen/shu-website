@@ -4,7 +4,7 @@ import { FormattedDate } from "react-intl";
 
 import { Pill } from "../Pill";
 import { StickySection } from "../StickySection";
-import styles from "./Experience.module.scss";
+import styles from "./Experience.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

@@ -1,0 +1,26 @@
+@layer components {
+  .root {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-direction: column;
+
+    @media (width >= 768px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .field {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    text-transform: lowercase;
+    font-weight: 600;
+
+    @media (width >= 768px) {
+      gap: 0.5rem;
+    }
+  }
+}
