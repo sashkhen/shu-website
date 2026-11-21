@@ -12,6 +12,7 @@ const Loader: React.FC<LoaderProps> = ({ className, ...props }) => {
     <div className={clsx(styles.root, className)} {...props}>
       <div className={styles.dots}>
         {Array.from(Array(3)).map((_, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: fixed list of 3 identical dots
           <div key={i} className={styles.dot} />
         ))}
       </div>

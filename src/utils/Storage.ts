@@ -49,9 +49,7 @@ class Storage {
   clearAll() {
     try {
       Object.keys(window[this.storageType])
-        .filter((key) =>
-          new RegExp("^" + this.storageKey + ":.+", "gi").test(key)
-        )
+        .filter((key) => new RegExp(`^${this.storageKey}:.+`, "gi").test(key))
         .forEach((key) => {
           window[this.storageType].removeItem(key);
         });

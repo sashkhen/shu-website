@@ -1,8 +1,11 @@
 import type { SvgProps } from "./types";
 
-export type ShuSVGProps = SvgProps & {};
+export type ShuSVGProps = SvgProps & {
+  title?: string;
+};
 
 const ShuSVG: React.FC<ShuSVGProps> = ({
+  title = "Shu",
   fill = "currentColor",
   stroke = "currentColor",
   strokeLinecap = "round",
@@ -22,8 +25,10 @@ const ShuSVG: React.FC<ShuSVGProps> = ({
       strokeLinejoin={strokeLinejoin}
       strokeWidth={strokeWidth}
       strokeMiterlimit={strokeMiterlimit}
+      role="img"
       {...props}
     >
+      <title>{title}</title>
       <polygon
         points="10,10 10,63.33 23.33,63.33 23.33,81.11 16.67,81.11 16.67,72.22 10,72.22 10,90 30,90 30,54.44
 		16.67,54.44 16.67,18.89 23.33,18.89 23.33,45.56 30,45.56 30,10 	"

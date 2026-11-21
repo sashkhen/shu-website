@@ -35,6 +35,7 @@ const Navigation: React.FC<NavigationProps> = ({ className, ...props }) => {
   const [active, setActive] = useState<typeof activeRef.current>(null);
   const links = useMemo(() => Object.keys(LINKS).map((key) => LINKS[key]), []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read the active link's ref after each route change
   useEffect(() => {
     setActive(activeRef.current);
   }, [pathname]);

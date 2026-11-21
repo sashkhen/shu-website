@@ -20,26 +20,23 @@ const generateCssVars = () =>
     const size = getRandomNum(8, 32);
 
     return {
-      "--dot-size": size + "px",
-      "--dot-border-width": getRandomNum(1, size / 2) + "px",
+      "--dot-size": `${size}px`,
+      "--dot-border-width": `${getRandomNum(1, size / 2)}px`,
       "--dot-color": `var(--dot-color-${getRandomNum(
         1,
         5
       )}, var(--foreground))`,
       "--dot-opacity": getRandomNum(40, 80) / 100,
-      "--dot-duration": getRandomNum(10, 100) + "s",
-      "--dot-left": getRandomNum(0, 100) + "%",
-      "--dot-top-start": getRandomNum(0, 100) + "%",
-      "--dot-top-end": getRandomNum(0, 100) * -1 + "%",
-      ...Array.from(Array(10)).reduce((acc, _, i) => {
-        return {
-          ...acc,
-          [`--dot-transform-${i + 1}`]: `translateX(${getRandomNum(
-            0,
-            200
-          )}%) rotate(${getRandomNum(-360, 360)}deg)`,
-        } as React.CSSProperties;
-      }, {}),
+      "--dot-duration": `${getRandomNum(10, 100)}s`,
+      "--dot-left": `${getRandomNum(0, 100)}%`,
+      "--dot-top-start": `${getRandomNum(0, 100)}%`,
+      "--dot-top-end": `${getRandomNum(0, 100) * -1}%`,
+      ...Object.fromEntries(
+        Array.from(Array(10), (_, i) => [
+          `--dot-transform-${i + 1}`,
+          `translateX(${getRandomNum(0, 200)}%) rotate(${getRandomNum(-360, 360)}deg)`,
+        ])
+      ),
     } as React.CSSProperties;
   });
 
@@ -53,6 +50,7 @@ const Background: React.FC<BackgroundProps> = ({ className, ...props }) => {
   return (
     <div className={clsx(styles.root, className)} {...props}>
       {cssVars.map((elementCssVars, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: static list, generated once and never reordered
         <span key={i} className={styles.dot} style={elementCssVars} />
       ))}
     </div>

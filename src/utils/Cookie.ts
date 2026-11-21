@@ -9,7 +9,7 @@ class Cookie {
 
   get(name: string) {
     const v = document.cookie.match(
-      "(^|;) ?" + `${this.storageKey}:${name}` + "=([^;]*)(;|$)"
+      `(^|;) ?${this.storageKey}:${name}=([^;]*)(;|$)`
     );
     return v ? v[2] : null;
   }
@@ -17,16 +17,12 @@ class Cookie {
   set(name: string, value: string, days = 30) {
     const d = new Date();
     d.setTime(d.getTime() + 24 * 60 * 60 * 1000 * days);
-    document.cookie =
-      `${this.storageKey}:${name}` +
-      "=" +
-      value +
-      ";path=/;expires=" +
-      d.toUTCString();
+    // biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API is not available in all supported browsers
+    document.cookie = `${this.storageKey}:${name}=${value};path=/;expires=${d.toUTCString()}`;
   }
 
   delete(name: string) {
-    this.set(`${this.storageKey}:${name}`, "", -1);
+    this.set(name, "", -1);
   }
 }
 

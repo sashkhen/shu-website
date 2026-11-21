@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!src/dictionaries-compiled"]
+    "includes": ["**", "!src/dictionaries-compiled", "!public"]
   },
   "formatter": {
     "enabled": true,
