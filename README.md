@@ -10,16 +10,12 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Requirements: Node.js 26 (see `.nvmrc`) and pnpm (version pinned in `package.json` → `packageManager`, enable with `corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+nvm use        # or: fnm use
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -37,7 +33,7 @@ This project utilizes [`generate-react-cli`](https://github.com/arminbro/generat
 To generate new component, run:
 
 ```bash
-npm run generate:component Button
+pnpm generate:component Button
 ```
 
 ### UI Data
@@ -55,7 +51,7 @@ This project utilizes [`react-intl`](https://formatjs.github.io/docs/react-intl/
 In order to add dictionary:
 
 - add `./src/dictionaries/[lang].json` file
-- run `npm run compile:all` to pre-compile your messages for performance
+- run `pnpm compile:all` to pre-compile your messages for performance
 - add pre-compiled dictionary to `./src/utils/get-dictionary.ts`
 
 Pre-compile command will run every time you start dev server (once) or build app.
