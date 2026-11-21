@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useMemo } from "react";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import data from "@/constants/data.json";
@@ -57,6 +57,7 @@ const Experiences: React.FC<ExperiencesProps> = ({ className, ...props }) => {
                   key="lean"
                   href="https://en.wikipedia.org/wiki/Lean_thinking"
                   target="_blank"
+                  rel="noopener"
                 >
                   Lean
                 </a>

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 import { FormattedMessage } from "react-intl";
 
 import data from "@/constants/data.json";
@@ -32,23 +32,38 @@ const HeroContact: React.FC<HeroContactProps> = ({ className, ...props }) => {
             id="contact.text"
             values={{
               email: (
-                <a key="email" href={emailLink} target="_blank">
+                <a key="email" href={emailLink} target="_blank" rel="noopener">
                   {data.contact.email}
                 </a>
               ),
               github: (
-                <a key="github" href={data.contact.github} target="_blank">
+                <a
+                  key="github"
+                  href={data.contact.github}
+                  target="_blank"
+                  rel="noopener"
+                >
                   github
                 </a>
               ),
               codepen: (
-                <a key="codepen" href={data.contact.codepen} target="_blank">
+                <a
+                  key="codepen"
+                  href={data.contact.codepen}
+                  target="_blank"
+                  rel="noopener"
+                >
                   codepen
                 </a>
               ),
               username: <b key="username">@{data.contact.username}</b>,
               cv: (
-                <a key="cv" href={data.contact.cv} target="_blank">
+                <a
+                  key="cv"
+                  href={data.contact.cv}
+                  target="_blank"
+                  rel="noopener"
+                >
                   resume
                 </a>
               ),

@@ -1,7 +1,7 @@
 "use client";
 import clsx from "clsx";
 import { useMemo } from "react";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 
 import data from "@/constants/data.json";
 import useEmailLink from "@/hooks/useEmailLink";
@@ -49,7 +49,7 @@ const Social: React.FC<SocialProps> = ({ className, ...props }) => {
       {...props}
     >
       {links.map((link) => (
-        <a key={link.label} href={link.pathname} target="_blank">
+        <a key={link.label} href={link.pathname} target="_blank" rel="noopener">
           {link.label}
         </a>
       ))}

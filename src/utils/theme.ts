@@ -1,4 +1,4 @@
-import { ThemeMode } from "@/types/theme";
+import type { ThemeMode } from "@/types/theme";
 
 export const prefersDarkClient = () => {
   if (typeof window === "undefined") {

@@ -1,7 +1,7 @@
 "use client";
 import clsx from "clsx";
 import { useEffect, useState } from "react";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 
 import styles from "./Background.module.scss";
 

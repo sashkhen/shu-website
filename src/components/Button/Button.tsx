@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ButtonProps as ButtonHTMLProps } from "react-html-props";
+import type { ButtonProps as ButtonHTMLProps } from "react-html-props";
 
 import styles from "./Button.module.scss";
 

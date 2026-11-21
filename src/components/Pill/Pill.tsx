@@ -1,6 +1,6 @@
 import clsx from "clsx";
-import React from "react";
-import { DivProps } from "react-html-props";
+import type React from "react";
+import type { DivProps } from "react-html-props";
 
 import styles from "./Pill.module.scss";
 

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { HeadingProps, PProps } from "react-html-props";
+import type { HeadingProps, PProps } from "react-html-props";
 
 import styles from "./Typography.module.scss";
 

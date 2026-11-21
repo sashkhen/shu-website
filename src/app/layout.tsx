@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import "./globals.scss";
 
-import { i18n } from "@/i18n-config";
-import localFont from "next/font/local";
-
-import { METADATA } from "@/constants/metadata";
-import { DEFAULT_THEME_MODE, DEFAULT_THEME_VARIANT } from "@/constants/theme";
-import AppProviders from "@/contexts/AppProviders";
-import { getDictionary } from "@/utils/get-dictionary";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import localFont from "next/font/local";
+import { METADATA } from "@/constants/metadata";
+import { DEFAULT_THEME_MODE, DEFAULT_THEME_VARIANT } from "@/constants/theme";
+import AppProviders from "@/contexts/AppProviders";
+import { i18n } from "@/i18n-config";
+import { getDictionary } from "@/utils/get-dictionary";
 
 import { AppLayout } from "../layouts/AppLayout";
 

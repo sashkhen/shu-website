@@ -2,7 +2,7 @@
 
 import {
   createContext,
-  PropsWithChildren,
+  type PropsWithChildren,
   useCallback,
   useContext,
   useEffect,
@@ -14,7 +14,7 @@ import {
   DEFAULT_THEME_VARIANT,
   THEME_COLORS,
 } from "@/constants/theme";
-import { ThemeMode, ThemeVariant } from "@/types/theme";
+import { ThemeMode, type ThemeVariant } from "@/types/theme";
 import Cookie from "@/utils/Cookie";
 import Storage from "@/utils/Storage";
 import { prefersDarkClient, updateAppThemeColor } from "@/utils/theme";

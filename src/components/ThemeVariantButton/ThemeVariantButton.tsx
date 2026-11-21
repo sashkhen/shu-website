@@ -3,7 +3,7 @@
 import { useTheme } from "@/contexts/ThemeProvider";
 import { ThemeVariant } from "@/types/theme";
 
-import { Button, ButtonProps } from "../Button";
+import { Button, type ButtonProps } from "../Button";
 
 export type ThemeVariantButtonProps = ButtonProps & {};
 

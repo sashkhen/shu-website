@@ -4,7 +4,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 import { FormattedMessage } from "react-intl";
 
 import { SlidingList } from "../SlidingList";

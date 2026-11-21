@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 import { FormattedDate } from "react-intl";
 
 import { Pill } from "../Pill";

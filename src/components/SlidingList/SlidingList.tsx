@@ -1,8 +1,9 @@
 "use client";
 
 import clsx from "clsx";
-import React, { useEffect, useState } from "react";
-import { DivProps } from "react-html-props";
+import type React from "react";
+import { useEffect, useState } from "react";
+import type { DivProps } from "react-html-props";
 
 import useFontsLoaded from "@/hooks/useFontsLoaded";
 import useOnResize from "@/hooks/useOnResize";
@@ -21,7 +22,7 @@ const getSliderVars = (el?: HTMLElement) =>
     "--list-active-offset-y": `${el?.offsetTop ?? 0}px`,
     "--list-active-width": `${el?.offsetWidth ?? 0}px`,
     "--list-active-height": `${el?.offsetHeight ?? 0}px`,
-  } as React.CSSProperties);
+  }) as React.CSSProperties;
 
 const SlidingList: React.FC<SlidingListProps> = ({
   activeEl,

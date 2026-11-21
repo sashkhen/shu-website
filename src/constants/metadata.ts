@@ -1,5 +1,9 @@
 import data from "./data.json";
-import { DEFAULT_THEME_MODE, DEFAULT_THEME_VARIANT, THEME_COLORS } from "./theme";
+import {
+  DEFAULT_THEME_MODE,
+  DEFAULT_THEME_VARIANT,
+  THEME_COLORS,
+} from "./theme";
 
 export const METADATA = {
   title: data.name,

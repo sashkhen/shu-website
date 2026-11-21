@@ -1,4 +1,4 @@
-import { Metadata } from "next/types";
+import type { Metadata } from "next/types";
 
 import { HeroContact } from "@/components/HeroContact";
 import { Social } from "@/components/Social";

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { DivProps } from "react-html-props";
 import { FormattedMessage } from "react-intl";
 
 import { TextContainer } from "../TextContainer";

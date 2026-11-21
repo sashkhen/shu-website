@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { InputProps } from "react-html-props";
+import type { InputProps } from "react-html-props";
 
 import styles from "./Toggle.module.scss";
 
