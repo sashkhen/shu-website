@@ -1,20 +1,15 @@
 @use "../../styles/mixins";
-@use "../../styles/theme";
 
 .root {
   --btn-background: var(--foreground);
-  --btn-background-hover: hsla(
-    var(--foreground-h),
-    var(--foreground-s),
-    calc(var(--foreground-l) - 5%)
+  --btn-background-hover: light-dark(
+    hsl(from var(--foreground-light) h s calc(l - 5)),
+    hsl(from var(--foreground-dark) h s calc(l - 5))
   );
   --btn-color: var(--background);
-  --btn-shadow-o: 0.3;
-  --btn-shadow: hsla(
-    var(--foreground-h),
-    var(--foreground-s),
-    var(--foreground-l),
-    var(--btn-shadow-o)
+  --btn-shadow: light-dark(
+    hsl(from var(--foreground-light) h s l / 0.3),
+    hsl(from var(--foreground-dark) h s l / 0.1)
   );
 
   display: flex;
@@ -90,11 +85,5 @@
         background-color: var(--btn-background-hover);
       }
     }
-  }
-}
-
-@include theme.darkMode {
-  .root {
-    --btn-shadow-o: 0.1;
   }
 }

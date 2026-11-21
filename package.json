@@ -5,6 +5,13 @@
   "engines": {
     "node": ">=26 <27"
   },
+  "browserslist": [
+    "chrome >= 123",
+    "edge >= 123",
+    "firefox >= 128",
+    "safari >= 18",
+    "ios_saf >= 18"
+  ],
   "scripts": {
     "dev": "pnpm compile:all && next dev",
     "build": "pnpm compile:all && next build",

@@ -6,8 +6,8 @@
   --toggle-height: 2rem;
   --toggle-width: calc(var(--toggle-height) * var(--toggle-ratio));
 
-  --toggle-color-control: hsl(var(--color-white-h), var(--color-white-s), 100%);
-  --toggle-color-inactive: hsl(var(--color-white-h), var(--color-white-s), 75%);
+  --toggle-color-control: hsl(from var(--color-white) h s 100);
+  --toggle-color-inactive: hsl(from var(--color-white) h s 75);
   --toggle-color-active: var(--foreground);
 
   position: relative;

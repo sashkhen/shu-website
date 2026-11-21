@@ -27,11 +27,9 @@
     z-index: 1;
     position: sticky;
     top: 0;
-    background-color: hsla(
-      var(--background-h),
-      var(--background-s),
-      var(--background-l),
-      0.75
+    background-color: light-dark(
+      hsl(from var(--background-light) h s l / 0.75),
+      hsl(from var(--background-dark) h s l / 0.75)
     );
   }
 }
