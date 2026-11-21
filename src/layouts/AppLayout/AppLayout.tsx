@@ -8,7 +8,7 @@ import { ThemeModeButton } from "@/components/ThemeModeButton";
 import { ThemeVariantButton } from "@/components/ThemeVariantButton";
 import ShuSVG from "@/icons/ShuSVG";
 
-import styles from "./AppLayout.module.scss";
+import styles from "./AppLayout.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 

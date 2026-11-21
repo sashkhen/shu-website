@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./Button.module.scss";
+import styles from "./Button.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"button">;
 

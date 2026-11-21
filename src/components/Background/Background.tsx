@@ -3,7 +3,7 @@ import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
 
-import styles from "./Background.module.scss";
+import styles from "./Background.module.css";
 
 const ELEMENTS_COUNT = 100;
 

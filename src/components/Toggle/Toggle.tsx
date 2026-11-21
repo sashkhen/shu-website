@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./Toggle.module.scss";
+import styles from "./Toggle.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"input">;
 
