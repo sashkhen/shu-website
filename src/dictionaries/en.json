@@ -8,6 +8,12 @@
   "navLinks.contact": {
     "defaultMessage": "Contact"
   },
+  "navLinks.logo": {
+    "defaultMessage": "Shu – home"
+  },
+  "backToTop.label": {
+    "defaultMessage": "Back to top"
+  },
   "notFound.title": {
     "defaultMessage": "404"
   },

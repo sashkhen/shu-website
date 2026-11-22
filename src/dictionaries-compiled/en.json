@@ -99,6 +99,12 @@
       "value": "About me"
     }
   ],
+  "backToTop.label": [
+    {
+      "type": 0,
+      "value": "Back to top"
+    }
+  ],
   "contact.subtitle": [
     {
       "type": 0,
@@ -333,6 +339,12 @@
     {
       "type": 0,
       "value": "Home"
+    }
+  ],
+  "navLinks.logo": [
+    {
+      "type": 0,
+      "value": "Shu – home"
     }
   ],
   "notFound.back": [

@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect, useState } from "react";
+import { useIntl } from "react-intl";
 
 import useOnScroll from "@/hooks/useOnScroll";
 
@@ -15,6 +16,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
   onClick,
   ...props
 }) => {
+  const intl = useIntl();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
       data-visible={visible}
       size="medium"
       shape="circle"
+      aria-label={intl.formatMessage({ id: "backToTop.label" })}
       onClick={(e) => {
         window.scrollTo(0, 0);
         onClick?.(e);
