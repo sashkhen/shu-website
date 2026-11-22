@@ -4,47 +4,42 @@ import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage } from "react-intl";
 
-import { useTheme } from "@/contexts/ThemeProvider";
-import { ThemeMode, ThemeVariant } from "@/types/theme";
+import { setTheme, useTheme } from "@/user-preferences/theme/client";
 
 import { Toggle } from "../Toggle";
 import styles from "./ThemeConfigurator.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
 
-type ThemeProps = BaseProps & {};
+type ThemeConfiguratorProps = BaseProps & {};
 
-const ThemeConfigurator: React.FC<ThemeProps> = ({ className, ...props }) => {
-  const theme = useTheme();
+/** The theme is only known once hydrated, the switches settle into place then. */
+const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
+  className,
+  ...props
+}) => {
+  const { mode, variant } = useTheme();
 
   return (
-    <div className={clsx(styles.root, className)} {...props}>
-      <div className={styles.field}>
+    <div className={clsx(styles.root, className)} data-theme-control {...props}>
+      <label className={styles.field}>
         <FormattedMessage id="themeConfig.mode" />
         <Toggle
-          id="theme-mode"
-          name="theme-mode"
-          value={ThemeMode.Dark}
-          checked={theme.mode === ThemeMode.Dark}
+          checked={mode === "dark"}
           onChange={(e) =>
-            theme.setMode(e.target.checked ? ThemeMode.Dark : ThemeMode.Light)
+            setTheme({ mode: e.target.checked ? "dark" : "light" })
           }
         />
-      </div>
-      <div className={styles.field}>
+      </label>
+      <label className={styles.field}>
         <FormattedMessage id="themeConfig.variant" />
         <Toggle
-          id="theme-variant"
-          name="theme-variant"
-          value={ThemeVariant.Purple}
-          checked={theme.variant === ThemeVariant.Purple}
+          checked={variant === "purple"}
           onChange={(e) =>
-            theme.setVariant(
-              e.target.checked ? ThemeVariant.Purple : ThemeVariant.Plain
-            )
+            setTheme({ variant: e.target.checked ? "purple" : "plain" })
           }
         />
-      </div>
+      </label>
     </div>
   );
 };

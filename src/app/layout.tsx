@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/user-preferences/theme/theme.css";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import localFont from "next/font/local";
 import { METADATA } from "@/constants/metadata";
-import { DEFAULT_THEME_MODE, DEFAULT_THEME_VARIANT } from "@/constants/theme";
 import AppProviders from "@/contexts/AppProviders";
 import { i18n } from "@/i18n-config";
+import { DEFAULT_THEME_VARIANT } from "@/user-preferences/theme";
+import ThemeScript from "@/user-preferences/theme/ThemeScript";
 import { getDictionary } from "@/utils/get-dictionary";
 
 import { AppLayout } from "../layouts/AppLayout";
@@ -169,10 +171,12 @@ export default async function RootLayout({
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      data-theme-source="auto"
-      data-theme-mode={DEFAULT_THEME_MODE}
       data-theme-variant={DEFAULT_THEME_VARIANT}
+      suppressHydrationWarning
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className={`${iosevka.variable}`}>
         <AppProviders intl={{ locale: lang, messages: messages }}>
           <AppLayout>{children}</AppLayout>

@@ -14,7 +14,8 @@
     --color-blue: hsl(217 100% 61%);
 
     /*
-     * Theme variant = which palette colors are used in light and dark mode.
+     * Theme variant = which palette colors are used in light and dark mode
+     * (the purple variant swaps them, see user-preferences/theme/theme.css).
      * Derived colors are computed from these plain colors (not from the
      * light-dark() result) to keep relative color syntax reliable.
      */
@@ -23,7 +24,7 @@
     --foreground-light: var(--color-black);
     --foreground-dark: var(--color-white);
 
-    /* theme mode: follows the OS until the user picks one */
+    /* theme mode: follows the OS until the user picks one (theme.css) */
     color-scheme: light dark;
 
     /* semantic colors – light-dark() picks a side based on color-scheme */
@@ -42,21 +43,6 @@
       var(--foreground-light),
       var(--color-orange)
     );
-  }
-
-  :root[data-theme-variant="purple"] {
-    --background-light: var(--color-pink);
-    --background-dark: var(--color-purple);
-    --foreground-light: var(--color-purple);
-    --foreground-dark: var(--color-pink);
-  }
-
-  :root[data-theme-source="user"][data-theme-mode="light"] {
-    color-scheme: light;
-  }
-
-  :root[data-theme-source="user"][data-theme-mode="dark"] {
-    color-scheme: dark;
   }
 }
 

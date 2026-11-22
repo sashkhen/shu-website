@@ -1,25 +1,28 @@
 "use client";
 
-import { useTheme } from "@/contexts/ThemeProvider";
-import { ThemeMode } from "@/types/theme";
+import { useIntl } from "react-intl";
+
+import { setTheme, useTheme } from "@/user-preferences/theme/client";
 
 import { Button, type ButtonProps } from "../Button";
 
 export type ThemeModeButtonProps = ButtonProps & {};
 
-const ThemeModeButton: React.FC<ThemeModeButtonProps> = ({ ...props }) => {
-  const { mode, setMode } = useTheme();
+const ThemeModeButton: React.FC<ThemeModeButtonProps> = (props) => {
+  const intl = useIntl();
+  const { mode } = useTheme();
 
   return (
     <Button
       size="medium"
       shape="circle"
-      onClick={() => {
-        setMode(mode === ThemeMode.Dark ? ThemeMode.Light : ThemeMode.Dark);
-      }}
+      aria-label={intl.formatMessage({ id: "themeConfig.mode" })}
+      aria-pressed={mode ? mode === "dark" : undefined}
+      onClick={() => setTheme({ mode: mode === "dark" ? "light" : "dark" })}
+      data-theme-control
       {...props}
     >
-      {mode === ThemeMode.Dark ? "🌖" : "🌘"}
+      {mode === "dark" ? "🌖" : "🌘"}
     </Button>
   );
 };
