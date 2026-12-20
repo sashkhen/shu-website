@@ -1,16 +1,19 @@
 import debounce from "lodash.debounce";
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 const useOnScroll = (callback: () => void, ms = 100) => {
-  useEffect(() => {
-    const debouncedHandleScroll = debounce(callback, ms);
+  const onScroll = useEffectEvent(callback);
 
-    window.addEventListener("scroll", debouncedHandleScroll);
+  useEffect(() => {
+    const debouncedHandleScroll = debounce(() => onScroll(), ms);
+
+    window.addEventListener("scroll", debouncedHandleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", debouncedHandleScroll);
+      debouncedHandleScroll.cancel();
     };
-  });
+  }, [ms]);
 };
 
 export default useOnScroll;
