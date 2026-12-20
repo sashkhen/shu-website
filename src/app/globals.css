@@ -62,9 +62,10 @@
     background-color: var(--selection-background);
   }
 
-  html,
-  body {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

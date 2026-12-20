@@ -70,7 +70,10 @@
       @media (hover: hover) and (pointer: fine) {
         &:not(:disabled):hover {
           box-shadow: none;
-          transform: scale(0.95);
+
+          @media (prefers-reduced-motion: no-preference) {
+            transform: scale(0.95);
+          }
         }
       }
     }
