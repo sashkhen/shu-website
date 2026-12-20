@@ -25,6 +25,11 @@
       transition-duration: var(--list-transition-duration);
       transition-timing-function: var(--list-transition-timing-function);
       pointer-events: none;
+
+      /* jump to the active item instead of sliding there */
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
 
     * {

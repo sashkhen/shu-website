@@ -13,6 +13,10 @@
       --dot-color-4: var(--color-violet);
       --dot-color-5: var(--color-blue);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
   }
 
   .dot {

@@ -8,6 +8,15 @@
     }
   }
 
+  @keyframes fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.25;
+    }
+  }
+
   .root {
     --loader-size: 0.125rem;
     --loader-duration: 0.45s;
@@ -38,6 +47,13 @@
       animation-iteration-count: infinite;
       animation-direction: alternate;
       animation-timing-function: linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transform: scale(4);
+        animation-name: fade;
+      }
     }
 
     &:nth-child(2)::after {
