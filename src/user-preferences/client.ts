@@ -8,5 +8,9 @@ export const getPreference = <T>(preference: Preference<T>) =>
   preference.parse(cookies.get(preference.name)?.value);
 
 export const setPreference = <T>(preference: Preference<T>, value: T) => {
-  cookies.set(preference.name, preference.serialize(value), COOKIE_OPTIONS);
+  try {
+    cookies.set(preference.name, preference.serialize(value), COOKIE_OPTIONS);
+  } catch {
+    // silent
+  }
 };

@@ -4,19 +4,22 @@ import { useSyncExternalStore } from "react";
 
 import { setPreference } from "@/user-preferences/client";
 
-import { type Theme, themeMode, themeVariant } from ".";
+import { DEFAULT_THEME_VARIANT, type Theme, themeMode, themeVariant } from ".";
 import { applyTheme, THEME_SCRIPT_CONFIG } from "./ThemeScript";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 const listeners = new Set<() => void>();
 
-/** Saves the change, then applies it the same way the page load does. */
+/** Applies the change on top of the active theme, then saves it. */
 export const setTheme = ({ mode, variant }: Partial<Theme>) => {
+  applyTheme(THEME_SCRIPT_CONFIG, {
+    mode: mode ?? themeMode.parse(root().themeMode),
+    variant: variant ?? activeVariant() ?? DEFAULT_THEME_VARIANT,
+  });
+  for (const listener of listeners) listener();
+
   if (mode) setPreference(themeMode, mode);
   if (variant) setPreference(themeVariant, variant);
-
-  applyTheme(THEME_SCRIPT_CONFIG);
-  for (const listener of listeners) listener();
 };
 
 const subscribe = (listener: () => void) => {

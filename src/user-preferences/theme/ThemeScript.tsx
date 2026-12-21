@@ -3,6 +3,7 @@ import {
   THEME_COLORS,
   THEME_MODES,
   THEME_VARIANTS,
+  type Theme,
   themeMode,
   themeVariant,
 } from ".";
@@ -16,12 +17,13 @@ export const THEME_SCRIPT_CONFIG = {
 };
 
 /**
- * Theme cookies → <html data-theme-*> (CSS restyles from them) and the
- * theme-color tags. Runs as the inline script before the first paint, and
- * after every change (setTheme). It's inlined as source text, so it can't
- * use anything but `config`.
+ * Theme → <html data-theme-*> (CSS restyles from them) and the theme-color
+ * tags. Runs as the inline script before the first paint, reading the
+ * cookies, and after every change (setTheme), given the new theme – so a
+ * change applies even when cookies can't be saved. It's inlined as source
+ * text, so it can't use anything but its arguments.
  */
-export function applyTheme(config: typeof THEME_SCRIPT_CONFIG) {
+export function applyTheme(config: typeof THEME_SCRIPT_CONFIG, theme?: Theme) {
   // cookies are user input: anything but a known value counts as unset
   const read = <T extends string>(name: string, values: readonly T[]) => {
     try {
@@ -32,9 +34,11 @@ export function applyTheme(config: typeof THEME_SCRIPT_CONFIG) {
     }
   };
 
-  const mode = read(config.cookies.mode, config.modes);
+  const mode = theme ? theme.mode : read(config.cookies.mode, config.modes);
   const variant =
-    read(config.cookies.variant, config.variants) ?? config.defaultVariant;
+    theme?.variant ??
+    read(config.cookies.variant, config.variants) ??
+    config.defaultVariant;
 
   const root = document.documentElement.dataset;
   if (mode) root.themeMode = mode;
