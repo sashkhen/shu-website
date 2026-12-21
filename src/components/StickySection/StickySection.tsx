@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./StickySection.module.scss";
+import styles from "./StickySection.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type StickySectionProps = BaseProps & {
   stickyEl: React.ReactNode;

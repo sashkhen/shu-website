@@ -1,0 +1,50 @@
+@layer components {
+  .h1 {
+    margin: 2rem auto;
+    font-weight: 700;
+    font-size: 3.5rem;
+
+    @media (width >= 768px) {
+      font-size: 4rem;
+    }
+
+    @media (width >= 1024px) {
+      font-size: 6rem;
+    }
+  }
+
+  .h2 {
+    margin: 2rem auto;
+    font-weight: 700;
+    font-size: 3rem;
+
+    @media (width >= 1024px) {
+      font-size: 4rem;
+    }
+  }
+
+  .h3 {
+    margin: 2rem auto;
+    font-weight: 700;
+    font-size: 2.5rem;
+
+    @media (width >= 1024px) {
+      font-size: 3rem;
+    }
+  }
+
+  .p {
+    margin: 1rem auto;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.75;
+
+    &[data-size="small"] {
+      font-size: 1rem;
+    }
+
+    &[data-size="large"] {
+      font-size: 1.5rem;
+    }
+  }
+}

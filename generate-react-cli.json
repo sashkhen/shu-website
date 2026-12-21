@@ -1,7 +1,7 @@
 {
   "usesTypeScript": true,
   "usesCssModule": true,
-  "cssPreprocessor": "scss",
+  "cssPreprocessor": "css",
   "testLibrary": "Testing Library",
   "component": {
     "default": {
@@ -14,7 +14,7 @@
       "customTemplates": {
         "index": "templates/component/index.ts",
         "component": "templates/component/TemplateName.tsx",
-        "style": "templates/component/TemplateName.module.scss"
+        "style": "templates/component/TemplateName.module.css"
       }
     },
     "layout": {
@@ -27,7 +27,21 @@
       "customTemplates": {
         "index": "templates/component/index.ts",
         "component": "templates/component/TemplateName.tsx",
-        "style": "templates/component/TemplateName.module.scss"
+        "style": "templates/component/TemplateName.module.css"
+      }
+    },
+    "page": {
+      "path": "src/app",
+      "withIndex": false,
+      "withLazy": false,
+      "withStory": false,
+      "withStyle": true,
+      "withTest": false,
+      "withLoading": true,
+      "customTemplates": {
+        "component": "templates/page/page.tsx",
+        "style": "templates/page/page.module.css",
+        "loading": "templates/page/loading.tsx"
       }
     }
   },

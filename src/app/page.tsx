@@ -2,7 +2,7 @@ import { Background } from "@/components/Background";
 import { Hero } from "@/components/Hero";
 import { ThemeConfigurator } from "@/components/ThemeConfigurator";
 
-import styles from "./page.module.scss";
+import styles from "./page.module.css";
 
 export default async function Home() {
   return (

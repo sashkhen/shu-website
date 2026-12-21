@@ -1,18 +1,15 @@
 import clsx from "clsx";
-import Link from "next/link";
+import type { ComponentPropsWithoutRef } from "react";
 
 import { BackToTop } from "@/components/BackToTop";
+import { LogoLink } from "@/components/LogoLink";
 import { Navigation } from "@/components/Navigation";
 import { ThemeModeButton } from "@/components/ThemeModeButton";
 import { ThemeVariantButton } from "@/components/ThemeVariantButton";
-import ShuSVG from "@/icons/ShuSVG";
 
-import styles from "./AppLayout.module.scss";
+import styles from "./AppLayout.module.css";
 
-type BaseProps = Omit<
-  React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>,
-  "data-testid" | "ref"
->;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type AppLayoutProps = BaseProps & {};
 
@@ -25,9 +22,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
     <div className={clsx(styles.root, className)} {...props}>
       <header className={styles.header} data-sticky="true">
         <div className={clsx(styles.content, styles.navigation)}>
-          <Link href="/" className={styles.logo}>
-            <ShuSVG />
-          </Link>
+          <LogoLink className={styles.logo} />
           <Navigation />
         </div>
       </header>

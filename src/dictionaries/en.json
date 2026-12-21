@@ -8,6 +8,12 @@
   "navLinks.contact": {
     "defaultMessage": "Contact"
   },
+  "navLinks.logo": {
+    "defaultMessage": "Shu – home"
+  },
+  "backToTop.label": {
+    "defaultMessage": "Back to top"
+  },
   "notFound.title": {
     "defaultMessage": "404"
   },
@@ -36,7 +42,7 @@
     "defaultMessage": "Dark Mode"
   },
   "themeConfig.variant": {
-    "defaultMessage": "Theme Variant"
+    "defaultMessage": "Purple Theme"
   },
   "contact.title": {
     "defaultMessage": "Get in Touch"

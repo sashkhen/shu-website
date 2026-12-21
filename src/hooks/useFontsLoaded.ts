@@ -1,22 +1,18 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 const useFontsLoaded = (callback: () => void) => {
-  const savedCallback = useRef<typeof callback>();
+  const onFontsLoaded = useEffectEvent(callback);
 
   useEffect(() => {
-    savedCallback.current = callback;
-  });
+    let active = true;
 
-  useEffect(() => {
-    function runCallback() {
-      if (savedCallback.current) {
-        savedCallback.current();
-      }
-    }
+    document.fonts.ready.then(() => {
+      if (active) onFontsLoaded();
+    });
 
-    if (typeof document !== "undefined") {
-      document.fonts.ready.then(runCallback);
-    }
+    return () => {
+      active = false;
+    };
   }, []);
 };
 

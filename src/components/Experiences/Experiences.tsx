@@ -1,16 +1,16 @@
 "use client";
 
 import clsx from "clsx";
+import type { ComponentPropsWithoutRef } from "react";
 import { useMemo } from "react";
-import { DivProps } from "react-html-props";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import data from "@/constants/data.json";
 
 import { Experience } from "../Experience";
-import styles from "./Experiences.module.scss";
+import styles from "./Experiences.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type ExperiencesProps = BaseProps & {};
 
@@ -57,6 +57,7 @@ const Experiences: React.FC<ExperiencesProps> = ({ className, ...props }) => {
                   key="lean"
                   href="https://en.wikipedia.org/wiki/Lean_thinking"
                   target="_blank"
+                  rel="noopener"
                 >
                   Lean
                 </a>

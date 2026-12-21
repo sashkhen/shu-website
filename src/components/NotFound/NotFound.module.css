@@ -1,0 +1,14 @@
+@layer components {
+  .root {
+    height: 100%;
+    padding-bottom: 6.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    @media (width >= 768px) {
+      padding-bottom: 7rem;
+    }
+  }
+}

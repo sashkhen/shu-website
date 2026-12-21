@@ -1,0 +1,77 @@
+@layer components {
+  .root {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  .content {
+    max-width: 70rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem;
+
+    @media (width >= 768px) {
+      padding: 2rem;
+    }
+  }
+
+  .header {
+    &[data-sticky="true"] {
+      z-index: 1;
+      position: sticky;
+      top: 0;
+      background-color: light-dark(
+        hsl(from var(--background-light) h s l / 0.75),
+        hsl(from var(--background-dark) h s l / 0.75)
+      );
+    }
+  }
+
+  .actions {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+
+    @media (width >= 1200px) {
+      flex-direction: column;
+    }
+  }
+
+  .navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .logo {
+    display: none;
+
+    svg {
+      display: block;
+      height: 3rem;
+    }
+
+    @media (width >= 768px) {
+      display: block;
+    }
+  }
+
+  .main {
+    padding-bottom: 4rem;
+    text-align: center;
+
+    @media (width >= 768px) {
+      padding-bottom: 2rem;
+    }
+  }
+}

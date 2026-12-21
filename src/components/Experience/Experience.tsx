@@ -1,12 +1,12 @@
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 import { FormattedDate } from "react-intl";
 
 import { Pill } from "../Pill";
 import { StickySection } from "../StickySection";
-import styles from "./Experience.module.scss";
+import styles from "./Experience.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 type ExperienceProps = BaseProps & {
   order: React.ReactNode;

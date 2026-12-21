@@ -1,9 +1,7 @@
 "use client";
 
-import { PropsWithChildren } from "react";
-import { IntlConfig, IntlProvider } from "react-intl";
-
-import ThemeProvider, { ThemeProviderProps } from "@/contexts/ThemeProvider";
+import type { PropsWithChildren } from "react";
+import { type IntlConfig, IntlProvider } from "react-intl";
 
 const appDefaultRichTextElements: IntlConfig["defaultRichTextElements"] = {
   b: (chunks: React.ReactNode[]) => <b key={chunks.join()}>{chunks}</b>,
@@ -22,9 +20,10 @@ const appDefaultRichTextElements: IntlConfig["defaultRichTextElements"] = {
   ),
 };
 
-const AppProviders: React.FC<
-  PropsWithChildren & { theme?: ThemeProviderProps; intl: IntlConfig }
-> = ({ children, theme, intl }) => {
+const AppProviders: React.FC<PropsWithChildren & { intl: IntlConfig }> = ({
+  children,
+  intl,
+}) => {
   // const locale = intl.locale || navigator.language;
   const { defaultRichTextElements, defaultLocale = "en", ...restIntl } = intl;
   return (
@@ -37,7 +36,7 @@ const AppProviders: React.FC<
       )}
       {...restIntl}
     >
-      <ThemeProvider {...theme}>{children}</ThemeProvider>
+      {children}
     </IntlProvider>
   );
 };

@@ -1,0 +1,114 @@
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /*
+     * palette – white, black, pink and purple are mirrored as hex in
+     * THEME_COLORS (user-preferences/theme), update both
+     */
+    --color-pink: hsl(350 19% 87%);
+    --color-purple: hsl(245 70% 56%);
+    --color-black: hsl(90 3% 15%);
+    --color-white: hsl(80 3.45% 82.94%);
+    --color-yellow: hsl(44 100% 52%);
+    --color-orange: hsl(19 97% 51%);
+    --color-green: hsl(81.78 76.59% 40.2%);
+    --color-violet: hsl(265 83% 57%);
+    --color-blue: hsl(217 100% 61%);
+
+    /*
+     * Theme variant = which palette colors are used in light and dark mode
+     * (the purple variant swaps them, see user-preferences/theme/theme.css).
+     * Derived colors are computed from these plain colors (not from the
+     * light-dark() result) to keep relative color syntax reliable.
+     */
+    --background-light: var(--color-white);
+    --background-dark: var(--color-black);
+    --foreground-light: var(--color-black);
+    --foreground-dark: var(--color-white);
+
+    /* theme mode: follows the OS until the user picks one (theme.css) */
+    color-scheme: light dark;
+
+    /* semantic colors – light-dark() picks a side based on color-scheme */
+    --background: light-dark(var(--background-light), var(--background-dark));
+    --background-raised: light-dark(
+      hsl(from var(--background-light) h s calc(l + 5)),
+      hsl(from var(--background-dark) h s calc(l + 5))
+    );
+    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+    --foreground-hover: light-dark(
+      hsl(from var(--foreground-light) h s calc(l - 10)),
+      hsl(from var(--foreground-dark) h s calc(l - 10))
+    );
+    --selection-color: light-dark(var(--background-light), var(--color-white));
+    --selection-background: light-dark(
+      var(--foreground-light),
+      var(--color-orange)
+    );
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+@layer base {
+  *::selection {
+    color: var(--selection-color);
+    background-color: var(--selection-background);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    position: relative;
+    color: var(--foreground);
+    background: var(--background);
+    font-family:
+      var(--font-iosevka), system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+      "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--foreground);
+    transition: color 0.2s ease-out;
+    font-weight: 500;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--foreground-hover);
+      }
+    }
+  }
+
+  code {
+    border-radius: 0.25rem;
+    background-color: var(--background-raised);
+  }
+}
+
+@layer utilities {
+  .emoji {
+    font-family:
+      system-ui, -apple-system, BlinkMacSystemFont, Roboto, Ubuntu, "Open Sans",
+      "Helvetica Neue", sans-serif;
+  }
+
+  .mistake {
+    text-decoration: line-through;
+  }
+}

@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./TextContainer.module.scss";
+import styles from "./TextContainer.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type TextContainerProps = BaseProps & {};
 

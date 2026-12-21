@@ -1,15 +1,15 @@
 "use client";
 import clsx from "clsx";
+import type { ComponentPropsWithoutRef } from "react";
 import { useMemo } from "react";
-import { DivProps } from "react-html-props";
 
 import data from "@/constants/data.json";
 import useEmailLink from "@/hooks/useEmailLink";
 
 import { Typography } from "../Typography";
-import styles from "./Social.module.scss";
+import styles from "./Social.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type SocialProps = BaseProps & {};
 
@@ -49,7 +49,7 @@ const Social: React.FC<SocialProps> = ({ className, ...props }) => {
       {...props}
     >
       {links.map((link) => (
-        <a key={link.label} href={link.pathname} target="_blank">
+        <a key={link.label} href={link.pathname} target="_blank" rel="noopener">
           {link.label}
         </a>
       ))}

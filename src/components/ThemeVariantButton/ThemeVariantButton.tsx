@@ -1,31 +1,33 @@
 "use client";
 
-import { useTheme } from "@/contexts/ThemeProvider";
-import { ThemeVariant } from "@/types/theme";
+import { useIntl } from "react-intl";
 
-import { Button, ButtonProps } from "../Button";
+import { setTheme, useTheme } from "@/user-preferences/theme/client";
+
+import { Button, type ButtonProps } from "../Button";
 
 export type ThemeVariantButtonProps = ButtonProps & {};
 
-const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = ({
-  ...props
-}) => {
-  const { variant, setVariant } = useTheme();
+const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = (props) => {
+  const intl = useIntl();
+  const label = intl.formatMessage({ id: "themeConfig.variant" });
+  const { variant } = useTheme();
 
   return (
     <Button
       size="medium"
       shape="circle"
-      onClick={() => {
-        setVariant(
-          variant === ThemeVariant.Purple
-            ? ThemeVariant.Plain
-            : ThemeVariant.Purple
-        );
-      }}
+      aria-label={label}
+      title={label}
+      aria-pressed={variant ? variant === "purple" : undefined}
+      pending={!variant}
+      onClick={() =>
+        setTheme({ variant: variant === "purple" ? "plain" : "purple" })
+      }
+      data-theme-control
       {...props}
     >
-      {variant === ThemeVariant.Purple ? "🙊" : "🙈"}
+      {variant === "purple" ? "🙊" : "🙈"}
     </Button>
   );
 };

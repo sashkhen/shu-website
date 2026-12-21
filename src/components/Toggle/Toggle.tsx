@@ -1,22 +1,23 @@
 import clsx from "clsx";
-import { InputProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 
-import styles from "./Toggle.module.scss";
+import styles from "./Toggle.module.css";
 
-type BaseProps = Omit<InputProps, "data-testid" | "ref">;
+type BaseProps = Omit<ComponentPropsWithoutRef<"input">, "type">;
 
 export type ToggleProps = BaseProps & {};
 
-const Toggle: React.FC<ToggleProps> = ({
-  type = "checkbox",
-  className,
-  ...props
-}) => {
+/**
+ * A switch: a checkbox laid invisibly over the track.
+ * Wrap it in a <label> to name it.
+ */
+const Toggle: React.FC<ToggleProps> = ({ className, ...props }) => {
   return (
-    <label className={clsx(styles.root, className)}>
-      <input type={type} className={styles.input} {...props} />
-      <span className={styles.slider} />
-    </label>
+    <span className={clsx(styles.root, className)}>
+      {/* biome-ignore lint/a11y/useAriaPropsForRole: a native checkbox exposes its checked state, aria-checked must not be added (ARIA in HTML) */}
+      <input type="checkbox" role="switch" {...props} />
+      <span className={styles.slider} aria-hidden="true" />
+    </span>
   );
 };
 

@@ -1,14 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { DivProps } from "react-html-props";
+import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { TextContainer } from "../TextContainer";
 import { Typography } from "../Typography";
-import styles from "./HeroAbout.module.scss";
+import styles from "./HeroAbout.module.css";
 
-type BaseProps = Omit<DivProps, "data-testid" | "ref">;
+type BaseProps = ComponentPropsWithoutRef<"div">;
 
 export type HeroAboutProps = BaseProps & {};
 
