@@ -108,7 +108,6 @@ export const metadata: Metadata = {
   applicationName: METADATA.shortName,
   description: METADATA.description,
   authors: METADATA.authors,
-  generator: METADATA.generator,
   openGraph: {
     type: "website",
     title: METADATA.title,

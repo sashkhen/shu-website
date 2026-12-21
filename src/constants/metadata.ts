@@ -12,8 +12,6 @@ export const METADATA = {
       url: data.contact.website,
     },
   ],
-  keywords: "nextjs, react, website, pwa",
-  generator: "Next.js",
   themeColor: THEME_COLORS.light[DEFAULT_THEME_VARIANT],
   backgroundColor: THEME_COLORS.light[DEFAULT_THEME_VARIANT],
 };
