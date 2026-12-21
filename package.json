@@ -16,6 +16,7 @@
     "dev": "pnpm compile:all && next dev",
     "build": "pnpm compile:all && next build",
     "start": "next start",
+    "postinstall": "pnpm compile:all",
     "lint": "biome check",
     "lint:fix": "biome check --write",
     "typecheck": "tsc --noEmit",

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# compiled i18n dictionaries, generated on install (postinstall)
+/src/dictionaries-compiled/
