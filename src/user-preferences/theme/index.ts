@@ -18,7 +18,10 @@ export const DEFAULT_THEME_VARIANT: ThemeVariant = "purple";
 export const themeMode = oneOf("theme-mode", THEME_MODES);
 export const themeVariant = oneOf("theme-variant", THEME_VARIANTS);
 
-/** For `<meta name="theme-color">`, the background colors of globals.css. */
+/**
+ * The background colors of globals.css as hex, for what can't read CSS:
+ * theme-color tags, the manifest and the OG image. Update both.
+ */
 export const THEME_COLORS: Record<ThemeMode, Record<ThemeVariant, string>> = {
   light: { plain: "#d4d5d2", purple: "#e4d8da" },
   dark: { plain: "#262725", purple: "#4d40dd" },

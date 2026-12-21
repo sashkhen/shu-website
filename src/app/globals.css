@@ -2,7 +2,10 @@
 
 @layer tokens {
   :root {
-    /* palette */
+    /*
+     * palette – white, black, pink and purple are mirrored as hex in
+     * THEME_COLORS (user-preferences/theme), update both
+     */
     --color-pink: hsl(350 19% 87%);
     --color-purple: hsl(245 70% 56%);
     --color-black: hsl(90 3% 15%);
