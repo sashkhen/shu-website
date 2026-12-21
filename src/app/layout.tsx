@@ -115,12 +115,6 @@ export const metadata: Metadata = {
     siteName: METADATA.shortName,
     description: METADATA.description,
     url: new URL(process.env.NEXT_PUBLIC_BASE_URL),
-    images: [
-      {
-        url: "/shu.svg",
-        type: "image/svg+xml",
-      },
-    ],
   },
 };
 
