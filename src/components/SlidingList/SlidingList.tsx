@@ -1,7 +1,6 @@
 "use client";
 
 import clsx from "clsx";
-import type React from "react";
 import type { ComponentPropsWithoutRef } from "react";
 import { useEffect, useState } from "react";
 

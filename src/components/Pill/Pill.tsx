@@ -1,5 +1,4 @@
 import clsx from "clsx";
-import type React from "react";
 import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Pill.module.css";
