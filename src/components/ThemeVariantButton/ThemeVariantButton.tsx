@@ -10,13 +10,15 @@ export type ThemeVariantButtonProps = ButtonProps & {};
 
 const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = (props) => {
   const intl = useIntl();
+  const label = intl.formatMessage({ id: "themeConfig.variant" });
   const { variant } = useTheme();
 
   return (
     <Button
       size="medium"
       shape="circle"
-      aria-label={intl.formatMessage({ id: "themeConfig.variant" })}
+      aria-label={label}
+      title={label}
       aria-pressed={variant ? variant === "purple" : undefined}
       pending={!variant}
       onClick={() =>

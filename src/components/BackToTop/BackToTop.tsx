@@ -11,6 +11,7 @@ export type BackToTopProps = ButtonProps & {};
 
 const BackToTop: React.FC<BackToTopProps> = ({ onClick, ...props }) => {
   const intl = useIntl();
+  const label = intl.formatMessage({ id: "backToTop.label" });
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -26,7 +27,8 @@ const BackToTop: React.FC<BackToTopProps> = ({ onClick, ...props }) => {
       pending={!visible}
       size="medium"
       shape="circle"
-      aria-label={intl.formatMessage({ id: "backToTop.label" })}
+      aria-label={label}
+      title={label}
       onClick={(e) => {
         window.scrollTo(0, 0);
         onClick?.(e);

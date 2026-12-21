@@ -10,13 +10,15 @@ export type ThemeModeButtonProps = ButtonProps & {};
 
 const ThemeModeButton: React.FC<ThemeModeButtonProps> = (props) => {
   const intl = useIntl();
+  const label = intl.formatMessage({ id: "themeConfig.mode" });
   const { mode } = useTheme();
 
   return (
     <Button
       size="medium"
       shape="circle"
-      aria-label={intl.formatMessage({ id: "themeConfig.mode" })}
+      aria-label={label}
+      title={label}
       aria-pressed={mode ? mode === "dark" : undefined}
       pending={!mode}
       onClick={() => setTheme({ mode: mode === "dark" ? "light" : "dark" })}
