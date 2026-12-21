@@ -1,22 +1,22 @@
 import type { MetadataRoute } from "next";
 
+const url = (pathname: string) =>
+  new URL(pathname, process.env.NEXT_PUBLIC_BASE_URL).href;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}`,
-      lastModified: new Date(),
+      url: url("/"),
       changeFrequency: "yearly",
       priority: 1,
     },
     {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}/about`,
-      lastModified: new Date(),
+      url: url("/about"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${process.env.NEXT_PUBLIC_BASE_URL}/contact`,
-      lastModified: new Date(),
+      url: url("/contact"),
       changeFrequency: "weekly",
       priority: 0.5,
     },
