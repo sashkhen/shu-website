@@ -14,15 +14,16 @@ Requirements: Node.js 26 (see `.nvmrc`) and pnpm (version pinned in `package.jso
 
 ```bash
 nvm use        # or: fnm use
+cp .env.local.example .env.local   # then adjust values
 pnpm install
 pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load custom fonts.
+This project uses [`next/font`](https://nextjs.org/docs/app/getting-started/fonts) to automatically optimize and load custom fonts.
 
 ## Contributing
 
@@ -46,11 +47,11 @@ Templates live in `./templates/`.
 
 ### UI Data
 
-In order to update static data that appears in UI please update `./src/constants/data.json`. For localization, please see [Localization](##Localization).
+In order to update static data that appears in UI please update `./src/constants/data.json`. For localization, please see [Localization](#localization).
 
 In order to update metadata used in `<head>` and `manifest.json`, please update `./src/constants/metadata.ts`.
 
-In order to update default theme used in `<html>`, `<head>` and in `<ThemeProvider>` please update `./src/constants/theme.ts`.
+Theme modes, variants, the default variant and the theme-color values live in `./src/user-preferences/theme/index.ts`. The user's choice is stored in cookies and applied before first paint by `ThemeScript` (`./src/user-preferences/theme/ThemeScript.tsx`); the matching CSS is in `./src/user-preferences/theme/theme.css`.
 
 ### Localization
 
@@ -62,7 +63,7 @@ In order to add dictionary:
 - run `pnpm compile:all` to pre-compile your messages for performance
 - add pre-compiled dictionary to `./src/utils/get-dictionary.ts`
 
-Pre-compile command will run every time you start dev server (once) or build app.
+Pre-compiled dictionaries are generated, not committed (`src/dictionaries-compiled/` is gitignored): the pre-compile command runs after `pnpm install`, and every time you start the dev server (once) or build the app.
 
 ## Learn More
 
@@ -77,4 +78,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/getting-started/deploying) for more details.
