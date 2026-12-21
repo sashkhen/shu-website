@@ -104,7 +104,7 @@ const iosevka = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL),
-  title: METADATA.title,
+  title: { default: METADATA.title, template: `%s | ${METADATA.title}` },
   applicationName: METADATA.shortName,
   description: METADATA.description,
   authors: METADATA.authors,

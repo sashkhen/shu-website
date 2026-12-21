@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 
 import { Experiences } from "@/components/Experiences";
 import HeroAbout from "@/components/HeroAbout/HeroAbout";
-import { METADATA } from "@/constants/metadata";
 
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: `About | ${METADATA.title}`,
+  title: "About",
 };
 
 export default async function About() {
