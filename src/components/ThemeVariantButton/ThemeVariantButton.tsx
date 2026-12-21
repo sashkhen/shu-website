@@ -18,6 +18,7 @@ const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = (props) => {
       shape="circle"
       aria-label={intl.formatMessage({ id: "themeConfig.variant" })}
       aria-pressed={variant ? variant === "purple" : undefined}
+      pending={!variant}
       onClick={() =>
         setTheme({ variant: variant === "purple" ? "plain" : "purple" })
       }

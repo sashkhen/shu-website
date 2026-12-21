@@ -1,9 +1,0 @@
-@layer components {
-  .root {
-    &[data-visible="false"] {
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-    }
-  }
-}

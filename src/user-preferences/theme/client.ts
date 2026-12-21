@@ -42,8 +42,8 @@ const unknown = () => undefined;
 
 /**
  * The active theme, with the OS's mode while following it. Undefined until
- * hydrated: the static HTML can't know it, so CSS shows it until then
- * (theme.css).
+ * hydrated: the static HTML can't know it, each control decides how to show
+ * that (the theme buttons stay pending, the switches settle into place).
  */
 export const useTheme = () => {
   const mode = useSyncExternalStore(subscribe, activeMode, unknown);

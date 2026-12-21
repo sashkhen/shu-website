@@ -52,7 +52,7 @@ const Navigation: React.FC<NavigationProps> = ({ className, ...props }) => {
               className={styles.item}
               ref={active ? activeRef : null}
             >
-              <Link href={item.pathname} data-active={active}>
+              <Link href={item.pathname} data-active={active || undefined}>
                 <FormattedMessage id={item.id} />
               </Link>
             </div>
