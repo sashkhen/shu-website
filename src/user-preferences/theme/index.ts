@@ -9,7 +9,7 @@ export type ThemeVariant = (typeof THEME_VARIANTS)[number];
 /** No mode = follow the OS, which CSS resolves on its own (see theme.css). */
 export type Theme = { mode?: ThemeMode; variant: ThemeVariant };
 
-export const DEFAULT_THEME_VARIANT: ThemeVariant = "plain";
+export const DEFAULT_THEME_VARIANT: ThemeVariant = "purple";
 
 /**
  * One name per preference, used as the cookie name and the data attribute:
