@@ -16,9 +16,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      # placeholders – the build only needs valid values, not real ones
+      # placeholder – the build only needs a valid value, not the real one
       NEXT_PUBLIC_BASE_URL: http://localhost:3000/
-      NEXT_PUBLIC_GA_ID: G-XXXXXXXXXX
     steps:
       - uses: actions/checkout@v7
 
