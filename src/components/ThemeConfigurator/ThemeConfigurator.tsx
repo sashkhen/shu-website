@@ -6,7 +6,7 @@ import { FormattedMessage } from "react-intl";
 
 import { setTheme, useTheme } from "@/user-preferences/theme/client";
 
-import { Toggle } from "../Toggle";
+import { Switch } from "../Switch";
 import styles from "./ThemeConfigurator.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
@@ -24,19 +24,19 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
     <div className={clsx(styles.root, className)} data-theme-control {...props}>
       <label className={styles.field}>
         <FormattedMessage id="themeConfig.mode" />
-        <Toggle
+        <Switch
           checked={mode === "dark"}
-          onChange={(e) =>
-            setTheme({ mode: e.target.checked ? "dark" : "light" })
+          onCheckedChange={(checked) =>
+            setTheme({ mode: checked ? "dark" : "light" })
           }
         />
       </label>
       <label className={styles.field}>
         <FormattedMessage id="themeConfig.variant" />
-        <Toggle
+        <Switch
           checked={variant === "purple"}
-          onChange={(e) =>
-            setTheme({ variant: e.target.checked ? "purple" : "plain" })
+          onCheckedChange={(checked) =>
+            setTheme({ variant: checked ? "purple" : "plain" })
           }
         />
       </label>
