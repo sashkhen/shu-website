@@ -21,7 +21,7 @@ const ThemeModeButton: React.FC<ThemeModeButtonProps> = (props) => {
       title={label}
       aria-pressed={mode ? mode === "dark" : undefined}
       pending={!mode}
-      onClick={() => setTheme({ mode: mode === "dark" ? "light" : "dark" })}
+      onClick={() => setTheme({ choice: mode === "dark" ? "light" : "dark" })}
       data-theme-control
       {...props}
     >

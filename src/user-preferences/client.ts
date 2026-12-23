@@ -14,3 +14,11 @@ export const setPreference = <T>(preference: Preference<T>, value: T) => {
     // silent
   }
 };
+
+export const deletePreference = <T>(preference: Preference<T>) => {
+  try {
+    cookies.delete(preference.name, { path: COOKIE_OPTIONS.path });
+  } catch {
+    // silent
+  }
+};

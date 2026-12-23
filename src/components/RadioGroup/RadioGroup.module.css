@@ -85,6 +85,7 @@
     &[aria-label] {
       width: var(--radio-group-item);
       padding-inline: 0;
+      font-family: system-ui;
     }
 
     &:empty::after {

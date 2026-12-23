@@ -42,6 +42,7 @@ export function applyTheme(config: typeof THEME_SCRIPT_CONFIG, theme?: Theme) {
 
   const root = document.documentElement.dataset;
   if (mode) root.themeMode = mode;
+  else if (theme) delete root.themeMode;
   root.themeVariant = variant;
 
   // a tag per OS color scheme – both get the chosen mode's color, if any

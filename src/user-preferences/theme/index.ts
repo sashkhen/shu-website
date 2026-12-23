@@ -2,9 +2,11 @@ import { oneOf } from "@/user-preferences";
 
 export const THEME_MODES = ["light", "dark"] as const;
 export const THEME_VARIANTS = ["plain", "purple"] as const;
+export const THEME_CHOICES = ["system", ...THEME_MODES] as const;
 
 export type ThemeMode = (typeof THEME_MODES)[number];
 export type ThemeVariant = (typeof THEME_VARIANTS)[number];
+export type ThemeChoice = (typeof THEME_CHOICES)[number];
 
 /** No mode = follow the OS, which CSS resolves on its own (see theme.css). */
 export type Theme = { mode?: ThemeMode; variant: ThemeVariant };
