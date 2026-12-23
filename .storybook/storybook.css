@@ -1,0 +1,65 @@
+/*
+ * The site's font. The app loads it with next/font in app/layout.tsx, keep
+ * the faces in sync. Not loaded with next/font here: in dev, Storybook's
+ * next/font support writes the font's absolute path into an unquoted url(),
+ * which breaks on the space in this project's path.
+ */
+@font-face {
+  font-family: Iosevka;
+  src: url("../src/assets/fonts/Iosevka-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Iosevka;
+  src: url("../src/assets/fonts/Iosevka-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: oblique;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Iosevka;
+  src: url("../src/assets/fonts/Iosevka-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Iosevka;
+  src: url("../src/assets/fonts/Iosevka-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Iosevka;
+  src: url("../src/assets/fonts/Iosevka-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* the variable next/font sets on <body> in the app, read by globals.css */
+:root {
+  --font-iosevka: Iosevka;
+}
+
+/*
+ * Story pages render on <body>, styled by globals.css. Docs pages draw each
+ * story inside Storybook's own surface (white, Nunito Sans): give the preview
+ * area the body's look. Unlayered and doubled up to win over Storybook's
+ * own (unlayered) styles.
+ */
+.sbdocs .docs-story {
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    var(--font-iosevka), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+}

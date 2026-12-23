@@ -42,3 +42,6 @@ next-env.d.ts
 
 # compiled i18n dictionaries, generated on install (postinstall)
 /src/dictionaries-compiled/
+
+*storybook.log
+storybook-static
