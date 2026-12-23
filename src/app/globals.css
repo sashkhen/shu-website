@@ -46,6 +46,11 @@
       var(--foreground-light),
       var(--color-orange)
     );
+
+    /* control dimensions */
+    --control-height: 2rem;
+    --control-border: 0.25rem;
+    --control-outline: 0.125rem;
   }
 }
 

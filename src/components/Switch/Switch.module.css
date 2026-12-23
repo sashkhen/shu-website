@@ -2,11 +2,10 @@
   /* the track */
   .root {
     --switch-ratio: 1.75;
-    --switch-border: 0.25rem;
-    --switch-height: 2rem;
+    --switch-height: var(--control-height);
+    --switch-border: var(--control-border);
+    --switch-outline: var(--control-outline);
     --switch-width: calc(var(--switch-height) * var(--switch-ratio));
-
-    --switch-outline: 0.125rem;
 
     /* off: outline, on: filled */
     --switch-color: var(--foreground);
@@ -37,9 +36,9 @@
     }
 
     &:focus-visible {
-      outline-width: 0.125rem;
+      outline-width: var(--control-outline);
       outline-style: auto;
-      outline-offset: 0.25rem;
+      outline-offset: var(--control-border);
       outline-color: Highlight;
       /* biome-ignore lint/suspicious/noDuplicateProperties: intentional fallback for WebKit/Blink focus ring */
       outline-color: -webkit-focus-ring-color;
