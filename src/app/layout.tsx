@@ -4,12 +4,19 @@ import "@/user-preferences/theme/theme.css";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import { METADATA } from "@/constants/metadata";
 import AppProviders from "@/contexts/AppProviders";
 import { i18n } from "@/i18n-config";
-import { DEFAULT_THEME_VARIANT } from "@/user-preferences/theme";
-import ThemeScript from "@/user-preferences/theme/ThemeScript";
+import {
+  DEFAULT_THEME_VARIANT,
+  THEME_COLORS,
+  THEME_MODES,
+  themeMode,
+  themeVariant,
+} from "@/user-preferences/theme";
+import { ThemeProvider } from "@/user-preferences/theme/client";
 import { getDictionary } from "@/utils/get-dictionary";
 
 import { AppLayout } from "../layouts/AppLayout";
@@ -127,22 +134,40 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const lang = "en";
-  const messages = await getDictionary(lang);
+  const [messages, cookieStore] = await Promise.all([
+    getDictionary(lang),
+    cookies(),
+  ]);
+
+  const mode = themeMode.parse(cookieStore.get(themeMode.name)?.value);
+  const variant =
+    themeVariant.parse(cookieStore.get(themeVariant.name)?.value) ??
+    DEFAULT_THEME_VARIANT;
+  const choice = mode ?? "system";
 
   return (
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      data-theme-variant={DEFAULT_THEME_VARIANT}
-      suppressHydrationWarning
+      data-theme-mode={mode}
+      data-theme-variant={variant}
     >
       <head>
-        <ThemeScript />
+        {THEME_MODES.map((scheme) => (
+          <meta
+            key={scheme}
+            name="theme-color"
+            media={`(prefers-color-scheme: ${scheme})`}
+            content={THEME_COLORS[mode ?? scheme][variant]}
+          />
+        ))}
       </head>
       <body className={`${iosevka.variable}`}>
-        <AppProviders intl={{ locale: lang, messages: messages }}>
-          <AppLayout>{children}</AppLayout>
-        </AppProviders>
+        <ThemeProvider initialChoice={choice} initialVariant={variant}>
+          <AppProviders intl={{ locale: lang, messages: messages }}>
+            <AppLayout>{children}</AppLayout>
+          </AppProviders>
+        </ThemeProvider>
         <SpeedInsights />
         <Analytics />
       </body>

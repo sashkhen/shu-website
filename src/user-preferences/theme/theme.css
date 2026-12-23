@@ -1,8 +1,8 @@
 /*
- * Theme state → CSS. The server renders the default, ThemeScript applies
- * the cookies before first paint:
+ * Theme state → CSS. The layout reads cookies and sets the right data
+ * attributes on <html> at render time:
  * - <html data-theme-mode> only once the user chose a mode,
- *   without it the OS preference applies
+ *   without it the OS preference applies via CSS
  * - <html data-theme-variant> always
  */
 

@@ -1,10 +1,7 @@
 /**
  * User preferences: small choices (theme, …) kept in cookies.
  *
- * - presentation-only ones (theme) are applied by an inline <head> script
- *   before first paint, so pages stay static (see theme/ThemeScript)
- * - can be read on the server (`./server`), but reading cookies while
- *   rendering makes the route dynamic: only for what must be server-rendered
+ * - read on the server in the root layout so the first render is correct
  * - written on the client for instant updates without a server round trip
  *   (`./client`), or from a Server Action (`./server`)
  *

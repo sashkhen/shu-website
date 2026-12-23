@@ -48,7 +48,7 @@
 
     &:not([data-ready="true"])::before,
     &:not(:has([role="radio"][data-checked]))::before {
-      opacity: 0;
+      visibility: hidden;
     }
 
     /* dims the whole control, track included, like Switch */

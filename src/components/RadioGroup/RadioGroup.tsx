@@ -2,7 +2,10 @@
 
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import clsx from "clsx";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+
+const useSafeLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 import styles from "./RadioGroup.module.css";
 
@@ -27,7 +30,7 @@ const RadioGroup = <Value,>({
 }: RadioGroupProps<Value>) => {
   const rootRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useSafeLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 

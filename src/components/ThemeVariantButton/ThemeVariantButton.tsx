@@ -2,7 +2,7 @@
 
 import { useIntl } from "react-intl";
 
-import { setTheme, useTheme } from "@/user-preferences/theme/client";
+import { useTheme } from "@/user-preferences/theme/client";
 
 import { Button, type ButtonProps } from "../Button";
 
@@ -11,7 +11,7 @@ export type ThemeVariantButtonProps = ButtonProps & {};
 const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = (props) => {
   const intl = useIntl();
   const label = intl.formatMessage({ id: "themeConfig.variant" });
-  const { variant } = useTheme();
+  const { variant, setTheme } = useTheme();
 
   return (
     <Button
@@ -19,8 +19,7 @@ const ThemeVariantButton: React.FC<ThemeVariantButtonProps> = (props) => {
       shape="circle"
       aria-label={label}
       title={label}
-      aria-pressed={variant ? variant === "purple" : undefined}
-      pending={!variant}
+      aria-pressed={variant === "purple"}
       onClick={() =>
         setTheme({ variant: variant === "purple" ? "plain" : "purple" })
       }

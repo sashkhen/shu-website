@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import type { ThemeChoice } from "@/user-preferences/theme";
-import { setTheme, useTheme } from "@/user-preferences/theme/client";
+import { useTheme } from "@/user-preferences/theme/client";
 
 import { Radio, RadioGroup } from "../RadioGroup";
 import { Switch } from "../Switch";
@@ -27,7 +27,7 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
   ...props
 }) => {
   const intl = useIntl();
-  const { choice, variant } = useTheme();
+  const { choice, variant, setTheme } = useTheme();
 
   return (
     <div className={clsx(styles.root, className)} data-theme-control {...props}>
@@ -37,7 +37,7 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
         </span>
         <RadioGroup
           aria-labelledby="theme-mode-label"
-          value={choice ?? "system"}
+          value={choice}
           onValueChange={(value: ThemeChoice) => setTheme({ choice: value })}
         >
           {MODES.map(({ value, emoji, labelId }) => (
