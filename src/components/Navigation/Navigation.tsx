@@ -4,10 +4,11 @@ import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentPropsWithoutRef } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { FormattedMessage } from "react-intl";
 
-import { SlidingList } from "../SlidingList";
+import useSlidingIndicator from "@/hooks/useSlidingIndicator";
+
 import styles from "./Navigation.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
@@ -31,34 +32,30 @@ const LINKS: Record<string, { id: string; pathname: string }> = {
 
 const Navigation: React.FC<NavigationProps> = ({ className, ...props }) => {
   const pathname = usePathname();
-  const activeRef = useRef(null);
-  const [active, setActive] = useState<typeof activeRef.current>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const links = useMemo(() => Object.keys(LINKS).map((key) => LINKS[key]), []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-read the active link's ref after each route change
-  useEffect(() => {
-    setActive(activeRef.current);
-  }, [pathname]);
+  useSlidingIndicator(listRef, "[data-active]");
 
   return (
     <div className={clsx(styles.root, className)} {...props}>
-      <SlidingList activeEl={active ?? undefined} className={styles.list}>
+      <ul ref={listRef} className={styles.list}>
         {links.map((item) => {
-          const active = pathname === item.pathname;
+          const isActive = pathname === item.pathname;
 
           return (
-            <div
+            <li
               key={item.id}
               className={styles.item}
-              ref={active ? activeRef : null}
+              data-active={isActive || undefined}
             >
-              <Link href={item.pathname} data-active={active || undefined}>
+              <Link href={item.pathname}>
                 <FormattedMessage id={item.id} />
               </Link>
-            </div>
+            </li>
           );
         })}
-      </SlidingList>
+      </ul>
     </div>
   );
 };

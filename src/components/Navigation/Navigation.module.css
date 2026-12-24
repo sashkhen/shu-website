@@ -1,6 +1,7 @@
 @layer components {
   .root {
     --nav-space: 1.5rem;
+    --nav-underline-line-width: 0.125rem;
 
     display: flex;
     gap: 1rem;
@@ -15,10 +16,28 @@
   }
 
   .list {
+    position: relative;
+    display: inline-grid;
     gap: var(--nav-space);
+    grid-auto-flow: column;
+    list-style-type: none;
 
-    [data-role="slider"] {
-      border-bottom: 0.125rem solid var(--foreground);
+    &::before {
+      width: var(--indicator-width, 0);
+      height: var(--indicator-height, 0);
+      transform: translate(var(--indicator-left, 0), var(--indicator-top, 0));
+    }
+
+    &[data-indicator-ready="true"] {
+      &::before {
+        transition: transform 0.2s ease-out;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &::before {
+          transition: none;
+        }
+      }
     }
   }
 
@@ -38,7 +57,7 @@
       }
     }
 
-    &:not(:last-child)::before {
+    &:not(:last-child)::after {
       content: "/";
       position: absolute;
       top: 50%;
@@ -46,5 +65,21 @@
       transform: translate(50%, -50%);
       opacity: 0.5;
     }
+  }
+
+  .list::before,
+  .item[data-active="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-bottom: var(--nav-underline-line-width) solid currentColor;
+    pointer-events: none;
+  }
+
+  .list:not([data-indicator-ready="true"])::before,
+  .list[data-indicator-ready="true"] .item[data-active="true"]::before {
+    visibility: hidden;
   }
 }
