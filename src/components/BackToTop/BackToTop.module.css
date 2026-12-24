@@ -1,0 +1,8 @@
+@layer components {
+  /* hidden until scrolled: keeps its space, fades with Button's transition */
+  .root[data-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

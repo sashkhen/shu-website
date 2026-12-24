@@ -39,10 +39,22 @@
     "defaultMessage": "I enjoy crafting beautiful, intuitive, and fast user interfaces. My focus is on delivering clean, maintainable code that ensures seamless functionality and a great user experience. Whether it's building from scratch or enhancing existing projects, I strive to deliver solutions that meet user and business needs."
   },
   "themeConfig.mode": {
+    "defaultMessage": "Theme Mode"
+  },
+  "themeConfig.mode.system": {
+    "defaultMessage": "System"
+  },
+  "themeConfig.mode.light": {
+    "defaultMessage": "Light"
+  },
+  "themeConfig.mode.dark": {
+    "defaultMessage": "Dark"
+  },
+  "themeConfig.darkMode": {
     "defaultMessage": "Dark Mode"
   },
   "themeConfig.variant": {
-    "defaultMessage": "Purple Theme"
+    "defaultMessage": "Custom Palette"
   },
   "contact.title": {
     "defaultMessage": "Get in Touch"

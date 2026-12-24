@@ -27,9 +27,12 @@
     "extract:en": "pnpm extract './src/**/*.ts(x)*' --ignore='**/*.d.ts' --out-file ./src/dictionaries/en-extracted.json --id-interpolation-pattern '[sha512:contenthash:base64:6]' --remove-default-message",
     "compile": "formatjs compile",
     "compile:en": "pnpm compile ./src/dictionaries/en.json --ast --out-file ./src/dictionaries-compiled/en.json",
-    "compile:all": "formatjs compile-folder --ast ./src/dictionaries/ ./src/dictionaries-compiled/"
+    "compile:all": "formatjs compile-folder --ast ./src/dictionaries/ ./src/dictionaries-compiled/",
+    "sb:dev": "pnpm compile:all && storybook dev -p 6006",
+    "sb:build": "pnpm compile:all && storybook build"
   },
   "dependencies": {
+    "@base-ui/react": "1.10.0",
     "@vercel/analytics": "2.0.1",
     "@vercel/speed-insights": "2.1.1",
     "client-only": "^0.0.1",
@@ -44,12 +47,20 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@formatjs/cli": "6.24.2",
+    "@storybook/addon-a11y": "11.1.0",
+    "@storybook/addon-docs": "11.1.0",
+    "@storybook/nextjs-vite": "11.1.0",
     "@types/lodash.debounce": "^4.0.9",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "generate-react-cli": "11.0.6",
-    "typescript": "6.0.3"
+    "storybook": "11.1.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.5"
+  },
+  "imports": {
+    "#.storybook/preview": "./.storybook/preview.tsx"
   },
   "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }

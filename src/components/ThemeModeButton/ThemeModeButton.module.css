@@ -1,0 +1,26 @@
+@layer components {
+  /* each icon shows in its mode – while following the OS too */
+  .light {
+    :root[data-theme-mode="dark"] & {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme-mode]) & {
+        display: none;
+      }
+    }
+  }
+
+  .dark {
+    :root[data-theme-mode="light"] & {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme-mode]) & {
+        display: none;
+      }
+    }
+  }
+}
