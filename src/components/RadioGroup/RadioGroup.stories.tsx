@@ -59,8 +59,8 @@ const meta = preview.meta({
   ),
 });
 
-/** The three-way theme switch: follow the OS, or pick a mode. */
-export const ThemeMode = meta.story({});
+/** Text options. The group's `aria-label` names it. */
+export const Labels = meta.story({});
 
 /** Empty options draw dots, like Switch's thumb. `aria-label` names each. */
 export const Dots = meta.story({

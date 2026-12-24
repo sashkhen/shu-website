@@ -36,12 +36,6 @@
       opacity: 0.5;
     }
 
-    &[data-pending="true"] {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     &[data-size="small"] {
       --btn-size: 2rem;
       --btn-font-size: 1rem;

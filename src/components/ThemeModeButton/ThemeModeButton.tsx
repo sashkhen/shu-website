@@ -2,16 +2,17 @@
 
 import { useIntl } from "react-intl";
 
-import { useTheme } from "@/user-preferences/theme/client";
+import { useTheme } from "@/contexts/ThemeProvider";
 
 import { Button, type ButtonProps } from "../Button";
+import styles from "./ThemeModeButton.module.css";
 
 export type ThemeModeButtonProps = ButtonProps & {};
 
 const ThemeModeButton: React.FC<ThemeModeButtonProps> = (props) => {
   const intl = useIntl();
-  const label = intl.formatMessage({ id: "themeConfig.mode" });
-  const { mode, setTheme } = useTheme();
+  const label = intl.formatMessage({ id: "themeConfig.darkMode" });
+  const { mode, setChoice } = useTheme();
 
   return (
     <Button
@@ -20,11 +21,13 @@ const ThemeModeButton: React.FC<ThemeModeButtonProps> = (props) => {
       aria-label={label}
       title={label}
       aria-pressed={mode ? mode === "dark" : undefined}
-      onClick={() => setTheme({ choice: mode === "dark" ? "light" : "dark" })}
+      onClick={() => setChoice(mode === "dark" ? "light" : "dark")}
       data-theme-control
       {...props}
     >
-      {mode === "dark" ? "🌖" : "🌘"}
+      {/* CSS picks the icon: the mode isn't known before hydration when following the OS */}
+      <span className={styles.light}>🌘</span>
+      <span className={styles.dark}>🌖</span>
     </Button>
   );
 };

@@ -1,15 +1,21 @@
 "use client";
 
+import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 
 import useOnScroll from "@/hooks/useOnScroll";
 
 import { Button, type ButtonProps } from "../Button";
+import styles from "./BackToTop.module.css";
 
 export type BackToTopProps = ButtonProps & {};
 
-const BackToTop: React.FC<BackToTopProps> = ({ onClick, ...props }) => {
+const BackToTop: React.FC<BackToTopProps> = ({
+  className,
+  onClick,
+  ...props
+}) => {
   const intl = useIntl();
   const label = intl.formatMessage({ id: "backToTop.label" });
   const [visible, setVisible] = useState(false);
@@ -24,7 +30,8 @@ const BackToTop: React.FC<BackToTopProps> = ({ onClick, ...props }) => {
 
   return (
     <Button
-      pending={!visible}
+      className={clsx(styles.root, className)}
+      data-hidden={!visible || undefined}
       size="medium"
       shape="circle"
       aria-label={label}

@@ -1,10 +1,7 @@
-import { type RefObject, useEffect, useLayoutEffect } from "react";
+import { type RefObject, useLayoutEffect } from "react";
 
 import useFontsLoaded from "./useFontsLoaded";
 import useOnResize from "./useOnResize";
-
-const useSafeLayoutEffect =
-  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 const sync = (container: HTMLElement, selector: string) => {
   const el = container.querySelector<HTMLElement>(selector);
@@ -24,7 +21,7 @@ const useSlidingIndicator = (
   ref: RefObject<HTMLElement | null>,
   activeSelector: string
 ) => {
-  useSafeLayoutEffect(() => {
+  useLayoutEffect(() => {
     const container = ref.current;
     if (!container) return;
 
@@ -42,7 +39,7 @@ const useSlidingIndicator = (
     });
 
     return () => observer.disconnect();
-  }, [activeSelector]);
+  }, [ref, activeSelector]);
 
   useOnResize(() => {
     if (ref.current) sync(ref.current, activeSelector);

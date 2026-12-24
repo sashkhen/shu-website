@@ -50,6 +50,9 @@
   "themeConfig.mode.dark": {
     "defaultMessage": "Dark"
   },
+  "themeConfig.darkMode": {
+    "defaultMessage": "Dark Mode"
+  },
   "themeConfig.variant": {
     "defaultMessage": "Custom Palette"
   },

@@ -20,8 +20,8 @@
     box-shadow: inset 0 0 0 var(--radio-group-outline) var(--radio-group-color);
 
     /*
-     * Animated with transform so the slide survives setTheme's
-     * transition-property lock (transform + opacity only).
+     * Animated with transform so the slide survives withoutTransitions'
+     * transition-property lock (transform + opacity only) while it swaps the theme.
      */
     &::before {
       content: "";

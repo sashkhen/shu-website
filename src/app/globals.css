@@ -18,7 +18,7 @@
 
     /*
      * Theme variant = which palette colors are used in light and dark mode
-     * (the purple variant swaps them, see user-preferences/theme/theme.css).
+     * (the purple variant swaps them below).
      * Derived colors are computed from these plain colors (not from the
      * light-dark() result) to keep relative color syntax reliable.
      */
@@ -27,7 +27,7 @@
     --foreground-light: var(--color-black);
     --foreground-dark: var(--color-white);
 
-    /* theme mode: follows the OS until the user picks one (theme.css) */
+    /* theme mode: follows the OS until the user picks one */
     color-scheme: light dark;
 
     /* semantic colors – light-dark() picks a side based on color-scheme */
@@ -51,6 +51,21 @@
     --control-height: 2rem;
     --control-border: 0.25rem;
     --control-outline: 0.125rem;
+  }
+
+  :root[data-theme-mode="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  :root[data-theme-variant="purple"] {
+    --background-light: var(--color-pink);
+    --background-dark: var(--color-purple);
+    --foreground-light: var(--color-purple);
+    --foreground-dark: var(--color-pink);
   }
 }
 
@@ -115,5 +130,11 @@
 
   .mistake {
     text-decoration: line-through;
+  }
+
+  @media (scripting: none) {
+    [data-theme-control] {
+      display: none;
+    }
   }
 }

@@ -1,11 +1,10 @@
 "use client";
 
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import { type ComponentPropsWithoutRef, useId } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
-
+import { useTheme } from "@/contexts/ThemeProvider";
 import type { ThemeChoice } from "@/user-preferences/theme";
-import { useTheme } from "@/user-preferences/theme/client";
 
 import { Radio, RadioGroup } from "../RadioGroup";
 import { Switch } from "../Switch";
@@ -21,24 +20,24 @@ const MODES: { value: ThemeChoice; emoji: string; labelId: string }[] = [
   { value: "dark", emoji: "🌘", labelId: "themeConfig.mode.dark" },
 ];
 
-/** The theme is only known once hydrated, the switches settle into place then. */
 const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
   className,
   ...props
 }) => {
   const intl = useIntl();
-  const { choice, variant, setTheme } = useTheme();
+  const modeLabelId = useId();
+  const { choice, variant, setChoice, setVariant } = useTheme();
 
   return (
     <div className={clsx(styles.root, className)} data-theme-control {...props}>
       <div className={styles.field}>
-        <span id="theme-mode-label">
+        <span id={modeLabelId}>
           <FormattedMessage id="themeConfig.mode" />
         </span>
         <RadioGroup
-          aria-labelledby="theme-mode-label"
+          aria-labelledby={modeLabelId}
           value={choice}
-          onValueChange={(value: ThemeChoice) => setTheme({ choice: value })}
+          onValueChange={setChoice}
         >
           {MODES.map(({ value, emoji, labelId }) => (
             <Radio
@@ -56,7 +55,7 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
         <Switch
           checked={variant === "purple"}
           onCheckedChange={(checked) =>
-            setTheme({ variant: checked ? "purple" : "plain" })
+            setVariant(checked ? "purple" : "plain")
           }
         />
       </label>

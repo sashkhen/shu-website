@@ -46,7 +46,7 @@
   }
 
   /*
-   * Moves with transform, not translate: setTheme keeps only transform and
+   * Moves with transform, not translate: withoutTransitions keeps only transform and
    * opacity transitions while it swaps the theme.
    */
   .thumb {

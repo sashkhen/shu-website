@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import "@/user-preferences/theme/theme.css";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { cookies } from "next/headers";
 import localFont from "next/font/local";
 import { METADATA } from "@/constants/metadata";
 import AppProviders from "@/contexts/AppProviders";
+import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { i18n } from "@/i18n-config";
+import { getPreference } from "@/user-preferences/server";
 import {
+  colorSchemeQuery,
+  DEFAULT_THEME_CHOICE,
   DEFAULT_THEME_VARIANT,
-  THEME_COLORS,
   THEME_MODES,
+  themeColor,
   themeMode,
   themeVariant,
 } from "@/user-preferences/theme";
-import { ThemeProvider } from "@/user-preferences/theme/client";
 import { getDictionary } from "@/utils/get-dictionary";
 
 import { AppLayout } from "../layouts/AppLayout";
@@ -134,22 +135,20 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const lang = "en";
-  const [messages, cookieStore] = await Promise.all([
+  const [messages, savedChoice, savedVariant] = await Promise.all([
     getDictionary(lang),
-    cookies(),
+    getPreference(themeMode),
+    getPreference(themeVariant),
   ]);
 
-  const mode = themeMode.parse(cookieStore.get(themeMode.name)?.value);
-  const variant =
-    themeVariant.parse(cookieStore.get(themeVariant.name)?.value) ??
-    DEFAULT_THEME_VARIANT;
-  const choice = mode ?? "system";
+  const choice = savedChoice ?? DEFAULT_THEME_CHOICE;
+  const variant = savedVariant ?? DEFAULT_THEME_VARIANT;
 
   return (
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      data-theme-mode={mode}
+      data-theme-mode={choice === "system" ? undefined : choice}
       data-theme-variant={variant}
     >
       <head>
@@ -157,8 +156,8 @@ export default async function RootLayout({
           <meta
             key={scheme}
             name="theme-color"
-            media={`(prefers-color-scheme: ${scheme})`}
-            content={THEME_COLORS[mode ?? scheme][variant]}
+            media={colorSchemeQuery(scheme)}
+            content={themeColor(choice, variant, scheme)}
           />
         ))}
       </head>
