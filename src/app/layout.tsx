@@ -110,6 +110,13 @@ const iosevka = localFont({
   ],
 });
 
+/**
+ * The theme is read from cookies onto <html>, which can't be wrapped in
+ * <Suspense>, so the root layout renders per request (page loads only).
+ * Client navigation keeps it mounted and only fetch the page segment below.
+ */
+export const instant = false;
+
 export const viewport: Viewport = {
   colorScheme: "light dark",
 };
