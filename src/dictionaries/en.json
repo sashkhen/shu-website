@@ -53,9 +53,6 @@
   "themeConfig.darkMode": {
     "defaultMessage": "Dark Mode"
   },
-  "themeConfig.variant": {
-    "defaultMessage": "Custom Palette"
-  },
   "contact.title": {
     "defaultMessage": "Get in Touch"
   },

@@ -3,14 +3,15 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import data from "@/constants/data.json";
-import { THEME_COLORS } from "@/user-preferences/theme";
+import { DEFAULT_THEME_VARIANT, THEME_COLORS } from "@/user-preferences/theme";
 
 export const alt = `${data.name}, ${data.position}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const background = THEME_COLORS.light.purple;
-const foreground = THEME_COLORS.dark.purple;
+// the light page, with the dark page's color as text (redesigned in B6)
+const background = THEME_COLORS.light[DEFAULT_THEME_VARIANT];
+const foreground = THEME_COLORS.dark[DEFAULT_THEME_VARIANT];
 
 const logo = await readFile(join(process.cwd(), "src/app/icon.svg"), "base64");
 const website = new URL(data.contact.website).host;

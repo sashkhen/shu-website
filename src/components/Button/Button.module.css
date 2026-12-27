@@ -1,15 +1,13 @@
 @layer components {
   .root {
     --btn-background: var(--foreground);
-    --btn-background-hover: light-dark(
-      hsl(from var(--foreground-light) h s calc(l - 5)),
-      hsl(from var(--foreground-dark) h s calc(l - 5))
+    --btn-background-hover: color-mix(
+      in oklch,
+      var(--btn-background),
+      var(--background) 15%
     );
     --btn-color: var(--background);
-    --btn-shadow: light-dark(
-      hsl(from var(--foreground-light) h s l / 0.3),
-      hsl(from var(--foreground-dark) h s l / 0.1)
-    );
+    --btn-shadow: rgb(0 0 0 / 0.2);
 
     display: flex;
     justify-content: center;

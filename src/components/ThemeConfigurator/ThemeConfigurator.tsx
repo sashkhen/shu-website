@@ -7,7 +7,6 @@ import { useTheme } from "@/contexts/ThemeProvider";
 import type { ThemeChoice } from "@/user-preferences/theme";
 
 import { Radio, RadioGroup } from "../RadioGroup";
-import { Switch } from "../Switch";
 import styles from "./ThemeConfigurator.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
@@ -26,7 +25,7 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
 }) => {
   const intl = useIntl();
   const modeLabelId = useId();
-  const { choice, variant, setChoice, setVariant } = useTheme();
+  const { choice, setChoice } = useTheme();
 
   return (
     <div className={clsx(styles.root, className)} data-theme-control {...props}>
@@ -50,15 +49,6 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
           ))}
         </RadioGroup>
       </div>
-      <label className={styles.field}>
-        <FormattedMessage id="themeConfig.variant" />
-        <Switch
-          checked={variant === "purple"}
-          onCheckedChange={(checked) =>
-            setVariant(checked ? "purple" : "plain")
-          }
-        />
-      </label>
     </div>
   );
 };

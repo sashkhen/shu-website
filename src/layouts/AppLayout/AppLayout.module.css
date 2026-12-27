@@ -26,10 +26,7 @@
       z-index: 1;
       position: sticky;
       top: 0;
-      background-color: light-dark(
-        hsl(from var(--background-light) h s l / 0.75),
-        hsl(from var(--background-dark) h s l / 0.75)
-      );
+      background-color: color-mix(in srgb, var(--background) 75%, transparent);
     }
   }
 

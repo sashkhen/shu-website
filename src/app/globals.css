@@ -2,50 +2,36 @@
 
 @layer tokens {
   :root {
-    /*
-     * palette – white, black, pink and purple are mirrored as hex in
-     * THEME_COLORS (user-preferences/theme), update both
-     */
-    --color-pink: hsl(350 19% 87%);
-    --color-purple: hsl(245 70% 56%);
-    --color-black: hsl(90 3% 15%);
-    --color-white: hsl(80 3.45% 82.94%);
-    --color-yellow: hsl(44 100% 52%);
-    --color-orange: hsl(19 97% 51%);
-    --color-green: hsl(81.78 76.59% 40.2%);
-    --color-violet: hsl(265 83% 57%);
-    --color-blue: hsl(217 100% 61%);
-
-    /*
-     * Theme variant = which palette colors are used in light and dark mode
-     * (the purple variant swaps them below).
-     * Derived colors are computed from these plain colors (not from the
-     * light-dark() result) to keep relative color syntax reliable.
-     */
-    --background-light: var(--color-white);
-    --background-dark: var(--color-black);
-    --foreground-light: var(--color-black);
-    --foreground-dark: var(--color-white);
-
     /* theme mode: follows the OS until the user picks one */
     color-scheme: light dark;
 
-    /* semantic colors – light-dark() picks a side based on color-scheme */
-    --background: light-dark(var(--background-light), var(--background-dark));
-    --background-raised: light-dark(
-      hsl(from var(--background-light) h s calc(l + 5)),
-      hsl(from var(--background-dark) h s calc(l + 5))
-    );
-    --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
-    --foreground-hover: light-dark(
-      hsl(from var(--foreground-light) h s calc(l - 10)),
-      hsl(from var(--foreground-dark) h s calc(l - 10))
-    );
-    --selection-color: light-dark(var(--background-light), var(--color-white));
-    --selection-background: light-dark(
-      var(--foreground-light),
-      var(--color-orange)
-    );
+    /* shape colors */
+    --color-orange: light-dark(#ff6a2b, #ff7a3d);
+    --color-yellow: #ffc21a;
+    --color-green: light-dark(#1f9e6e, #2db47f);
+    --color-blue: light-dark(#2b44d6, #5b73f0);
+    --color-purple: light-dark(#7b4fd6, #9b76f0);
+    --color-pink: #ff8fb1;
+
+    /* surface colors */
+    --surface-page: light-dark(#f3ede1, #1a1713);
+    --surface-card: light-dark(#ffffff, #2a251f);
+    --surface-accent: light-dark(#ffc21a, #2b44d6);
+
+    /* text colors */
+    --text-body: light-dark(#1f1b16, #f2eadb);
+    --text-muted: light-dark(#5e5648, #b9ae9b);
+    --text-display: light-dark(#2b44d6, #f2eadb);
+
+    /* semantic colors */
+    --background: var(--surface-page);
+    --foreground: var(--text-body);
+
+    /* fonts */
+    --font-display: var(--font-anton), Impact, sans-serif;
+    --font-body:
+      var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
+      monospace;
 
     /* control dimensions */
     --control-height: 2rem;
@@ -59,13 +45,6 @@
 
   :root[data-theme-mode="dark"] {
     color-scheme: dark;
-  }
-
-  :root[data-theme-variant="purple"] {
-    --background-light: var(--color-pink);
-    --background-dark: var(--color-purple);
-    --foreground-light: var(--color-purple);
-    --foreground-dark: var(--color-pink);
   }
 }
 
@@ -81,8 +60,8 @@
 
 @layer base {
   *::selection {
-    color: var(--selection-color);
-    background-color: var(--selection-background);
+    color: var(--text-body);
+    background-color: var(--surface-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -95,10 +74,7 @@
     position: relative;
     color: var(--foreground);
     background: var(--background);
-    font-family:
-      var(--font-iosevka), system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
-      "Helvetica Neue", sans-serif;
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -110,14 +86,15 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        color: var(--foreground-hover);
+        /* toward the page, in oklch: the same step for any color, both modes */
+        color: color-mix(in oklch, var(--foreground), var(--background) 25%);
       }
     }
   }
 
   code {
     border-radius: 0.25rem;
-    background-color: var(--background-raised);
+    background-color: var(--surface-card);
   }
 }
 
