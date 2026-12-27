@@ -1,25 +1,30 @@
 @layer components {
   @keyframes pulse {
-    from {
-      transform: scale(1);
+    0%,
+    40%,
+    100% {
+      transform: scale(0.5);
     }
-    to {
-      transform: scale(7);
+    20% {
+      transform: scale(1);
     }
   }
 
   @keyframes fade {
-    from {
-      opacity: 1;
-    }
-    to {
+    0%,
+    40%,
+    100% {
       opacity: 0.25;
+    }
+    20% {
+      opacity: 1;
     }
   }
 
   .root {
-    --loader-size: 0.125rem;
-    --loader-duration: 0.45s;
+    --loader-size: 0.75rem;
+    --loader-duration: 0.75s;
+    --loader-stagger: calc(var(--loader-duration) * 0.15);
 
     display: flex;
     justify-content: center;
@@ -32,7 +37,9 @@
   }
 
   .dot {
-    padding: calc(var(--loader-size) * 7);
+    --i: 0;
+
+    padding: var(--loader-size);
 
     &::after {
       content: "";
@@ -44,24 +51,26 @@
 
       animation-name: pulse;
       animation-duration: var(--loader-duration);
+      animation-delay: calc(var(--i) * var(--loader-stagger));
       animation-iteration-count: infinite;
-      animation-direction: alternate;
-      animation-timing-function: linear;
+      animation-timing-function: ease-in-out;
+      /* hold the 0% frame while waiting out the delay, so late dots start small */
+      animation-fill-mode: backwards;
     }
 
     @media (prefers-reduced-motion: reduce) {
       &::after {
-        transform: scale(4);
+        transform: scale(0.5);
         animation-name: fade;
       }
     }
 
-    &:nth-child(2)::after {
-      animation-delay: calc(var(--loader-duration) / 3 * 1);
+    &:nth-child(2) {
+      --i: 1;
     }
 
-    &:nth-child(3)::after {
-      animation-delay: calc(var(--loader-duration) / 3 * 2);
+    &:nth-child(3) {
+      --i: 2;
     }
   }
 }
