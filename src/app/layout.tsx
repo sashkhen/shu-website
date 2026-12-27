@@ -4,6 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Anton, JetBrains_Mono } from "next/font/google";
+import data from "@/constants/data.json";
 import { METADATA } from "@/constants/metadata";
 import AppProviders from "@/contexts/AppProviders";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
@@ -44,18 +45,25 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
+const homeTitle = `${METADATA.title} – ${data.position}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL),
-  title: { default: METADATA.title, template: `%s | ${METADATA.title}` },
+  title: { default: homeTitle, template: `%s | ${METADATA.title}` },
   applicationName: METADATA.shortName,
   description: METADATA.description,
   authors: METADATA.authors,
   openGraph: {
     type: "website",
-    title: METADATA.title,
+    title: homeTitle,
     siteName: METADATA.shortName,
     description: METADATA.description,
     url: new URL(process.env.NEXT_PUBLIC_BASE_URL),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: METADATA.description,
   },
 };
 
