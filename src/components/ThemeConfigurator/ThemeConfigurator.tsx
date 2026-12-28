@@ -6,7 +6,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { useTheme } from "@/contexts/ThemeProvider";
 import type { ThemeChoice } from "@/user-preferences/theme";
 
-import { Radio, RadioGroup } from "../RadioGroup";
+import { RadioGroup } from "../RadioGroup";
 import styles from "./ThemeConfigurator.module.css";
 
 type BaseProps = ComponentPropsWithoutRef<"div">;
@@ -33,21 +33,21 @@ const ThemeConfigurator: React.FC<ThemeConfiguratorProps> = ({
         <span id={modeLabelId}>
           <FormattedMessage id="themeConfig.mode" />
         </span>
-        <RadioGroup
+        <RadioGroup.Root
           aria-labelledby={modeLabelId}
           value={choice}
           onValueChange={setChoice}
         >
           {MODES.map(({ value, emoji, labelId }) => (
-            <Radio
+            <RadioGroup.Item
               key={value}
               value={value}
               aria-label={intl.formatMessage({ id: labelId })}
             >
               {emoji}
-            </Radio>
+            </RadioGroup.Item>
           ))}
-        </RadioGroup>
+        </RadioGroup.Root>
       </div>
     </div>
   );

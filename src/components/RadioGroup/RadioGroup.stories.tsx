@@ -1,8 +1,7 @@
 import { expect, fn } from "storybook/test";
 import preview from "#.storybook/preview";
 
-import Radio from "./Radio";
-import RadioGroup from "./RadioGroup";
+import { RadioGroup } from ".";
 
 const AutoIcon = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -44,18 +43,18 @@ const MODES = [
 
 const meta = preview.meta({
   title: "Components/RadioGroup",
-  component: RadioGroup,
-  subcomponents: { Radio },
+  component: RadioGroup.Root,
+  subcomponents: { "RadioGroup.Item": RadioGroup.Item },
   tags: ["autodocs"],
   args: { "aria-label": "Theme", defaultValue: "auto", onValueChange: fn() },
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label }) => (
-        <Radio key={value} value={value}>
+        <RadioGroup.Item key={value} value={value}>
           {label}
-        </Radio>
+        </RadioGroup.Item>
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
 });
 
@@ -67,18 +66,27 @@ export const Sizes = meta.story({
     <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
       {(["small", "medium"] as const).map((size) => (
         <div key={size} style={{ display: "flex", gap: "1rem" }}>
-          <RadioGroup {...args} size={size} aria-label={`Theme, ${size}`}>
+          <RadioGroup.Root {...args} size={size} aria-label={`Theme, ${size}`}>
             {MODES.map(({ value, label }) => (
-              <Radio key={value} value={value}>
+              <RadioGroup.Item key={value} value={value}>
                 {label}
-              </Radio>
+              </RadioGroup.Item>
             ))}
-          </RadioGroup>
-          <RadioGroup {...args} size={size} aria-label={`Theme icons, ${size}`}>
+          </RadioGroup.Root>
+          <RadioGroup.Root
+            {...args}
+            size={size}
+            aria-label={`Theme icons, ${size}`}
+          >
             {MODES.map(({ value, label, icon }) => (
-              <Radio key={value} value={value} aria-label={label} icon={icon} />
+              <RadioGroup.Item
+                key={value}
+                value={value}
+                aria-label={label}
+                icon={icon}
+              />
             ))}
-          </RadioGroup>
+          </RadioGroup.Root>
         </div>
       ))}
     </div>
@@ -88,24 +96,24 @@ export const Sizes = meta.story({
 /** Empty options draw dots. `aria-label` names each. */
 export const Dots = meta.story({
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label }) => (
-        <Radio key={value} value={value} aria-label={label} />
+        <RadioGroup.Item key={value} value={value} aria-label={label} />
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
 });
 
 /** Icons on phones, words from 768px up. Screen readers always get the words. */
 export const Responsive = meta.story({
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label, icon }) => (
-        <Radio key={value} value={value} icon={icon}>
+        <RadioGroup.Item key={value} value={value} icon={icon}>
           {label}
-        </Radio>
+        </RadioGroup.Item>
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("radio", { name: "Auto" })).toBeChecked();
@@ -115,11 +123,16 @@ export const Responsive = meta.story({
 /** Icons at every width. `aria-label` names each, the icon is hidden. */
 export const Icons = meta.story({
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label, icon }) => (
-        <Radio key={value} value={value} aria-label={label} icon={icon} />
+        <RadioGroup.Item
+          key={value}
+          value={value}
+          aria-label={label}
+          icon={icon}
+        />
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
 });
 
@@ -131,29 +144,29 @@ export const Disabled = meta.story({
 /** A single disabled option dims on its own. */
 export const DisabledOption = meta.story({
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label }) => (
-        <Radio key={value} value={value} disabled={value === "dark"}>
+        <RadioGroup.Item key={value} value={value} disabled={value === "dark"}>
           {label}
-        </Radio>
+        </RadioGroup.Item>
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
 });
 
 /** A disabled dot dims too, so the free options stay visible. */
 export const DisabledDot = meta.story({
   render: (args) => (
-    <RadioGroup {...args}>
+    <RadioGroup.Root {...args}>
       {MODES.map(({ value, label }) => (
-        <Radio
+        <RadioGroup.Item
           key={value}
           value={value}
           aria-label={label}
           disabled={value === "dark"}
         />
       ))}
-    </RadioGroup>
+    </RadioGroup.Root>
   ),
 });
 

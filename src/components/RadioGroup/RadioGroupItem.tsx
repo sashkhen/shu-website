@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import styles from "./RadioGroup.module.css";
 
-export type RadioProps<Value> = BaseRadio.Root.Props<Value> & {
+export type RadioGroupItemProps<Value> = BaseRadio.Root.Props<Value> & {
   /** With text, shown instead of it on phones. Without, shown at every width. */
   icon?: ReactNode;
 };
@@ -13,12 +13,12 @@ export type RadioProps<Value> = BaseRadio.Root.Props<Value> & {
  * One option of a `RadioGroup`: text, an icon, or nothing (a dot). An option
  * without text needs an `aria-label`.
  */
-const Radio = <Value,>({
+const RadioGroupItem = <Value,>({
   className,
   icon,
   children,
   ...props
-}: RadioProps<Value>) => {
+}: RadioGroupItemProps<Value>) => {
   return (
     <BaseRadio.Root className={clsx(styles.radio, className)} {...props}>
       {icon && children ? (
@@ -33,4 +33,4 @@ const Radio = <Value,>({
   );
 };
 
-export default Radio;
+export default RadioGroupItem;
