@@ -45,8 +45,8 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
-    "@formatjs/cli": "6.24.2",
+    "@biomejs/biome": "2.6.12",
+    "@formatjs/cli": "6.24.8",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-docs": "11.1.0",
     "@storybook/nextjs-vite": "11.1.0",
@@ -57,7 +57,7 @@
     "generate-react-cli": "11.0.6",
     "storybook": "11.1.0",
     "typescript": "6.0.3",
-    "vite": "8.4.5"
+    "vite": "8.4.6"
   },
   "imports": {
     "#.storybook/preview": "./.storybook/preview.tsx"
