@@ -6,9 +6,9 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import data from "@/constants/data.json";
 import useScrollingDown from "@/hooks/useScrollingDown";
+import { NavLinks } from "@/ui/NavLinks";
 
 import { LogoLink } from "../LogoLink";
-import { NavLinks } from "../NavLinks";
 import { ThemeToggle } from "../ThemeToggle";
 import styles from "./Header.module.css";
 

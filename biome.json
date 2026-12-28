@@ -42,6 +42,35 @@
       "react": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": ["src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/app/**",
+                      "**/components/**",
+                      "**/constants/**",
+                      "**/contexts/**",
+                      "**/layouts/**",
+                      "**/user-preferences/**"
+                    ],
+                    "message": "The UI kit doesn't know about the site: pass it through props."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "enabled": true,
     "actions": {

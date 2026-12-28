@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import Link from "./Link";
 
 const meta = preview.meta({
-  title: "Components/Link",
+  title: "UI/Link",
   component: Link,
   tags: ["autodocs"],
   args: { href: "/#work", children: "Work" },

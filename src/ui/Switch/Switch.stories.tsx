@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import Switch from "./Switch";
 
 const meta = preview.meta({
-  title: "Components/Switch",
+  title: "UI/Switch",
   component: Switch,
   tags: ["autodocs"],
   args: { "aria-label": "Dark mode", onCheckedChange: fn() },

@@ -31,10 +31,25 @@ This project uses [`next/font`](https://nextjs.org/docs/app/getting-started/font
 
 This project utilizes [`generate-react-cli`](https://github.com/arminbro/generate-react-cli) for bootstrapping components.
 
-To generate new component (in `src/components/`), run:
+Components live in two places:
+
+- `src/ui/` – the UI kit: reusable components that get everything through props and know nothing about this site (`Button`, `RadioGroup`). Each has Storybook stories.
+- `src/components/` – this site's components, which may use the theme, translations, routes and `data.json` (`Header`, `ThemeToggle`).
+
+`src/components/` can import from `src/ui/`, never the other way round (Biome checks it). The one exception is `Link`, which reads its "(opens in new tab)" text from the translations.
+
+Import each by its own path, with the alias: `@/ui/Button`, `@/components/Header`.
+
+To generate a new UI kit component, with a story, run:
 
 ```bash
-pnpm gen:component Button
+pnpm gen:ui Button
+```
+
+To generate a new site component, run:
+
+```bash
+pnpm gen:component Header
 ```
 
 To generate new page (route folder in `src/app/` with `page.tsx`, `page.module.css` and `loading.tsx`), run:

@@ -7,9 +7,8 @@ import { useTheme } from "@/contexts/ThemeProvider";
 import AutoIcon from "@/icons/AutoIcon";
 import MoonIcon from "@/icons/MoonIcon";
 import SunIcon from "@/icons/SunIcon";
+import { RadioGroup } from "@/ui/RadioGroup";
 import type { ThemeChoice } from "@/user-preferences/theme";
-
-import { RadioGroup } from "../RadioGroup";
 
 export type ThemeToggleProps = Omit<
   RadioGroup.RootProps<ThemeChoice>,

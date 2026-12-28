@@ -14,7 +14,7 @@ const MODES = [
 ];
 
 const meta = preview.meta({
-  title: "Components/RadioGroup",
+  title: "UI/RadioGroup",
   component: RadioGroup.Root,
   subcomponents: { "RadioGroup.Item": RadioGroup.Item },
   tags: ["autodocs"],

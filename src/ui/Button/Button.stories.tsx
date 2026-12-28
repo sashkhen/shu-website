@@ -6,7 +6,7 @@ import ArrowIcon from "@/icons/ArrowIcon";
 import Button from "./Button";
 
 const meta = preview.meta({
-  title: "Components/Button",
+  title: "UI/Button",
   component: Button,
   tags: ["autodocs"],
   args: { children: "Play again", onClick: fn() },

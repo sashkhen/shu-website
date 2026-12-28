@@ -6,8 +6,8 @@ import { useIntl } from "react-intl";
 
 import useOnScroll from "@/hooks/useOnScroll";
 import ArrowIcon from "@/icons/ArrowIcon";
+import { Button, type ButtonProps } from "@/ui/Button";
 
-import { Button, type ButtonProps } from "../Button";
 import styles from "./BackToTop.module.css";
 
 export type BackToTopProps = ButtonProps & {};

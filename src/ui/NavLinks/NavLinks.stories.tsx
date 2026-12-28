@@ -4,7 +4,7 @@ import preview from "#.storybook/preview";
 import { NavLinks } from ".";
 
 const meta = preview.meta({
-  title: "Components/NavLinks",
+  title: "UI/NavLinks",
   component: NavLinks.Root,
   subcomponents: { "NavLinks.Item": NavLinks.Item },
   tags: ["autodocs"],

@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit",
     "gen": "generate-react",
     "gen:component": "generate-react component",
+    "gen:ui": "generate-react component --type=ui",
     "gen:page": "generate-react component --type=page",
     "extract": "formatjs extract",
     "extract:en": "pnpm extract './src/**/*.ts(x)*' --ignore='**/*.d.ts' --out-file ./src/dictionaries/en-extracted.json --id-interpolation-pattern '[sha512:contenthash:base64:6]' --remove-default-message",
