@@ -27,8 +27,8 @@ const AppLayout: React.FC<AppLayoutProps> = ({
       </header>
       <main className={clsx(styles.main, styles.content)}>{children}</main>
       <div className={styles.actions}>
-        <BackToTop raised />
-        <ThemeModeButton raised />
+        <BackToTop />
+        <ThemeModeButton />
       </div>
     </div>
   );

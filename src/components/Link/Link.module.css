@@ -7,8 +7,8 @@
     text-underline-offset: 0.25em;
 
     &:focus-visible {
-      outline: 3px solid currentColor;
-      outline-offset: 0.25rem;
+      outline: var(--focus-width) solid currentColor;
+      outline-offset: var(--focus-offset);
     }
   }
 

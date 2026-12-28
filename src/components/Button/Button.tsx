@@ -1,29 +1,24 @@
+import { Button as BaseButton } from "@base-ui/react/button";
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
 
 import styles from "./Button.module.css";
 
-type BaseProps = ComponentPropsWithoutRef<"button">;
-
-export type ButtonProps = BaseProps & {
+export type ButtonProps = BaseButton.Props & {
   size?: "small" | "medium" | "large";
-  shape?: "round" | "circle";
-  raised?: boolean;
+  shape?: "rounded" | "circle";
 };
 
 const Button: React.FC<ButtonProps> = ({
   size = "medium",
-  shape = "round",
-  raised = false,
+  shape = "rounded",
   className,
   ...props
 }) => {
   return (
-    <button
+    <BaseButton
       className={clsx(styles.root, className)}
       data-size={size}
       data-shape={shape}
-      data-raised={raised || undefined}
       {...props}
     />
   );
