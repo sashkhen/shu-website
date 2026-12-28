@@ -11,6 +11,9 @@
   "navLinks.logo": {
     "defaultMessage": "Shu – home"
   },
+  "link.newTab": {
+    "defaultMessage": "(opens in new tab)"
+  },
   "backToTop.label": {
     "defaultMessage": "Back to top"
   },

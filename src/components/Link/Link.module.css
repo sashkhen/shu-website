@@ -1,0 +1,47 @@
+@layer components {
+  /* em, not rem: the underline gap and the arrow scale with the link's text */
+  .root {
+    position: relative;
+    font-weight: 400;
+    text-decoration-line: underline;
+    text-underline-offset: 0.25em;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 0.25rem;
+    }
+  }
+
+  .arrow {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.4em;
+    vertical-align: -0.08em;
+    overflow: visible;
+
+    @media (prefers-reduced-motion: no-preference) {
+      path {
+        transition: translate 0.2s ease-out;
+      }
+
+      .root:focus-visible & path {
+        translate: var(--arrow-nudge);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .root:hover & path {
+          translate: var(--arrow-nudge);
+        }
+      }
+    }
+
+    &[data-direction="right"] {
+      --arrow-nudge: 3px 0;
+    }
+
+    &[data-direction="up-right"] {
+      --arrow-nudge: 2px -2px;
+    }
+  }
+}
