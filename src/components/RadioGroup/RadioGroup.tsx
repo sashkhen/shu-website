@@ -8,9 +8,12 @@ import useSlidingIndicator from "@/hooks/useSlidingIndicator";
 
 import styles from "./RadioGroup.module.css";
 
-export type RadioGroupProps<Value> = BaseRadioGroup.Props<Value>;
+export type RadioGroupProps<Value> = BaseRadioGroup.Props<Value> & {
+  size?: "small" | "medium";
+};
 
 const RadioGroup = <Value,>({
+  size = "medium",
   className,
   ...props
 }: RadioGroupProps<Value>) => {
@@ -20,6 +23,7 @@ const RadioGroup = <Value,>({
 
   return (
     <BaseRadioGroup
+      data-size={size}
       {...props}
       ref={rootRef}
       className={clsx(styles.root, className)}

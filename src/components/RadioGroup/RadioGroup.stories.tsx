@@ -62,7 +62,30 @@ const meta = preview.meta({
 /** Text options. The group's `aria-label` names it. */
 export const Labels = meta.story({});
 
-/** Empty options draw dots, like Switch's thumb. `aria-label` names each. */
+export const Sizes = meta.story({
+  render: (args) => (
+    <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+      {(["small", "medium"] as const).map((size) => (
+        <div key={size} style={{ display: "flex", gap: "1rem" }}>
+          <RadioGroup {...args} size={size} aria-label={`Theme, ${size}`}>
+            {MODES.map(({ value, label }) => (
+              <Radio key={value} value={value}>
+                {label}
+              </Radio>
+            ))}
+          </RadioGroup>
+          <RadioGroup {...args} size={size} aria-label={`Theme icons, ${size}`}>
+            {MODES.map(({ value, label, icon }) => (
+              <Radio key={value} value={value} aria-label={label} icon={icon} />
+            ))}
+          </RadioGroup>
+        </div>
+      ))}
+    </div>
+  ),
+});
+
+/** Empty options draw dots. `aria-label` names each. */
 export const Dots = meta.story({
   render: (args) => (
     <RadioGroup {...args}>
@@ -73,20 +96,34 @@ export const Dots = meta.story({
   ),
 });
 
-/** An icon draws a circle. `aria-label` names each, the icon is hidden. */
+/** Icons on phones, words from 768px up. Screen readers always get the words. */
+export const Responsive = meta.story({
+  render: (args) => (
+    <RadioGroup {...args}>
+      {MODES.map(({ value, label, icon }) => (
+        <Radio key={value} value={value} icon={icon}>
+          {label}
+        </Radio>
+      ))}
+    </RadioGroup>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("radio", { name: "Auto" })).toBeChecked();
+  },
+});
+
+/** Icons at every width. `aria-label` names each, the icon is hidden. */
 export const Icons = meta.story({
   render: (args) => (
     <RadioGroup {...args}>
       {MODES.map(({ value, label, icon }) => (
-        <Radio key={value} value={value} aria-label={label}>
-          {icon}
-        </Radio>
+        <Radio key={value} value={value} aria-label={label} icon={icon} />
       ))}
     </RadioGroup>
   ),
 });
 
-/** A disabled group dims as a whole, track included, like Switch. */
+/** A disabled group dims as a whole. */
 export const Disabled = meta.story({
   args: { disabled: true },
 });

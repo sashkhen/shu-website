@@ -1,28 +1,20 @@
 @layer components {
   .root {
-    --radio-group-height: var(--control-height);
-    --radio-group-border: var(--control-border);
-    --radio-group-outline: var(--control-outline);
-    --radio-group-color: var(--foreground);
-    --radio-group-item: calc(
-      var(--radio-group-height) -
-      var(--radio-group-border) *
-      2
-    );
+    --radio-text-width: calc(var(--radio-group-height) * 0.75 + 1.5rem);
+    --radio-text-padding: calc(var(--radio-group-height) * 0.25);
+    --radio-icon-width: calc(var(--radio-group-height) * 0.75 + 0.5rem);
+    --radio-icon-size: calc(var(--radio-group-height) * 0.25 + 0.375rem);
 
     position: relative;
     display: inline-grid;
     grid-auto-flow: column;
-    gap: var(--radio-group-border);
     height: var(--radio-group-height);
-    padding: var(--radio-group-border);
-    border-radius: var(--radio-group-height);
-    box-shadow: inset 0 0 0 var(--radio-group-outline) var(--radio-group-color);
+    gap: var(--control-gap);
+    padding: var(--control-gap);
+    border: var(--control-border) solid var(--foreground);
+    border-radius: var(--control-radius);
 
-    /*
-     * Animated with transform so the slide survives withoutTransitions'
-     * transition-property lock (transform + opacity only) while it swaps the theme.
-     */
+    /* transform, because withoutTransitions only lets transform and opacity animate */
     &::before {
       content: "";
       position: absolute;
@@ -30,9 +22,14 @@
       top: 0;
       width: var(--indicator-width, 0);
       height: var(--indicator-height, 0);
-      border-radius: var(--radio-group-height);
-      background-color: var(--radio-group-color);
+      border-radius: var(--control-radius-inner);
+      background-color: var(--surface-accent);
       transform: translate(var(--indicator-left, 0), var(--indicator-top, 0));
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+      }
     }
 
     &:not([data-indicator-ready="true"])::before,
@@ -40,53 +37,54 @@
       visibility: hidden;
     }
 
-    &[data-indicator-ready="true"] {
-      &::before {
-        transition: 0.2s ease-out;
-        transition-property: transform, opacity;
+    &[data-indicator-ready="true"]::before {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease-out;
       }
+    }
 
-      @media (prefers-reduced-motion: reduce) {
-        &::before {
-          transition: none;
-        }
-      }
+    &[data-size="small"] {
+      --radio-group-height: var(--control-height-sm);
+    }
+
+    &[data-size="medium"] {
+      --radio-group-height: var(--control-height-md);
     }
 
     &[data-disabled] {
       opacity: 0.5;
     }
+
+    &:has(:focus-visible) {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: var(--focus-offset);
+    }
   }
 
-  /*
-   * One option, on top of the thumb. Its content picks the shape:
-   * - text: a pill around the label
-   * - nothing: a small dot, covered by the thumb when picked
-   * - an icon: a circle around it
-   * Without visible text an option is named by aria-label, so aria-label
-   * is what tells an icon from a label (CSS can't see bare text nodes).
-   */
   .radio {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: var(--radio-group-item);
-    padding-inline: 0.75rem;
-    border-radius: var(--radio-group-height);
-    color: var(--radio-group-color);
-    font-weight: 500;
+    min-width: var(--radio-text-width);
+    padding-inline: var(--radio-text-padding);
+    border-radius: var(--control-radius-inner);
+    color: var(--text-body);
+    font-size: 0.75rem;
     line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: color 0.2s ease-out;
 
     &:empty,
     &[aria-label] {
-      width: var(--radio-group-item);
+      min-width: var(--radio-icon-width);
       padding-inline: 0;
       font-family: system-ui;
+      font-size: 1rem;
+      letter-spacing: 0;
     }
 
     &:empty::after {
@@ -94,21 +92,29 @@
       width: 0.375rem;
       height: 0.375rem;
       border-radius: 50%;
-      background-color: var(--radio-group-color);
+      background-color: currentColor;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
     }
 
-    > svg {
+    svg {
+      display: block;
       flex-shrink: 0;
-      width: 1rem;
-      height: 1rem;
+      width: var(--radio-icon-size);
+      height: var(--radio-icon-size);
     }
 
     &[data-checked] {
-      color: var(--background);
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        color: HighlightText;
+      }
     }
 
     .root:not([data-indicator-ready="true"]) &[data-checked] {
-      background-color: var(--radio-group-color);
+      background-color: var(--surface-accent);
     }
 
     &[data-disabled] {
@@ -121,12 +127,28 @@
     }
 
     &:focus-visible {
-      outline-width: var(--control-outline);
-      outline-style: auto;
-      outline-offset: var(--control-border);
-      outline-color: Highlight;
-      /* biome-ignore lint/suspicious/noDuplicateProperties: intentional fallback for WebKit/Blink focus ring */
-      outline-color: -webkit-focus-ring-color;
+      outline: none;
+    }
+  }
+
+  .icon {
+    @media (width >= 768px) {
+      display: none;
+    }
+  }
+
+  @media (width < 768px) {
+    .radio:has(.icon) {
+      min-width: var(--radio-icon-width);
+      padding-inline: 0;
+    }
+
+    .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 }
