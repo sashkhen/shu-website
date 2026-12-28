@@ -6,6 +6,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
 
     @media (width >= 768px) {
       padding-bottom: 7rem;

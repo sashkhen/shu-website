@@ -1,8 +1,8 @@
 @layer components {
   .root {
-    min-height: 100%;
     display: grid;
     align-items: center;
+    text-align: center;
 
     @media (width >= 768px) {
       br {

@@ -1,0 +1,46 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { FormattedMessage, useIntl } from "react-intl";
+
+import { useTheme } from "@/contexts/ThemeProvider";
+import AutoIcon from "@/icons/AutoIcon";
+import MoonIcon from "@/icons/MoonIcon";
+import SunIcon from "@/icons/SunIcon";
+import type { ThemeChoice } from "@/user-preferences/theme";
+
+import { RadioGroup } from "../RadioGroup";
+
+export type ThemeToggleProps = Omit<
+  RadioGroup.RootProps<ThemeChoice>,
+  "value" | "defaultValue" | "onValueChange" | "children"
+>;
+
+const OPTIONS: { value: ThemeChoice; labelId: string; icon: ReactNode }[] = [
+  { value: "system", labelId: "themeToggle.system", icon: <AutoIcon /> },
+  { value: "light", labelId: "themeToggle.light", icon: <SunIcon /> },
+  { value: "dark", labelId: "themeToggle.dark", icon: <MoonIcon /> },
+];
+
+const ThemeToggle: React.FC<ThemeToggleProps> = (props) => {
+  const intl = useIntl();
+  const { choice, setChoice } = useTheme();
+
+  return (
+    <RadioGroup.Root
+      aria-label={intl.formatMessage({ id: "themeToggle.label" })}
+      value={choice}
+      onValueChange={setChoice}
+      data-theme-control
+      {...props}
+    >
+      {OPTIONS.map(({ value, labelId, icon }) => (
+        <RadioGroup.Item key={value} value={value} icon={icon}>
+          <FormattedMessage id={labelId} />
+        </RadioGroup.Item>
+      ))}
+    </RadioGroup.Root>
+  );
+};
+
+export default ThemeToggle;

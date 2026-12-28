@@ -1,6 +1,6 @@
 @layer components {
   .root {
-    color: inherit;
+    text-align: center;
   }
 
   .heading {

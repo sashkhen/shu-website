@@ -1,15 +1,36 @@
-import { Background } from "@/components/Background";
 import { Hero } from "@/components/Hero";
-import { ThemeConfigurator } from "@/components/ThemeConfigurator";
+import { Section } from "@/components/Section";
 
 import styles from "./page.module.css";
 
 export default async function Home() {
   return (
-    <div className={styles.root}>
-      <Background className={styles.background} />
+    <>
       <Hero className={styles.hero} />
-      <ThemeConfigurator className={styles.themeConfig} />
-    </div>
+      <Section
+        id="work"
+        number="03"
+        titleId="section.work"
+        shape="square"
+        color="pink"
+        className={styles.empty}
+      />
+      <Section
+        id="about"
+        number="04"
+        titleId="section.about"
+        shape="cross"
+        color="purple"
+        className={styles.empty}
+      />
+      <Section
+        id="contact"
+        number="05"
+        titleId="section.contact"
+        shape="circle"
+        color="blue"
+        className={styles.empty}
+      />
+    </>
   );
 }

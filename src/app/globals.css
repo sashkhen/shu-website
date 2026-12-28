@@ -42,6 +42,28 @@
     --control-radius: 0.75rem;
     --control-radius-inner: 0.5rem;
 
+    /* page layout */
+    --page-width: 92rem;
+    --page-gutter: 1.25rem;
+    /* padding, not max-width: backgrounds still run edge to edge */
+    --page-padding: max(
+      var(--page-gutter),
+      calc((100% - var(--page-width)) / 2)
+    );
+    --header-row-height: 3.75rem;
+    --header-nav-height: 2.75rem;
+    --header-height: calc(var(--header-row-height) + var(--header-nav-height));
+
+    @media (width >= 768px) {
+      --page-gutter: 2rem;
+      --header-row-height: 4.75rem;
+      --header-height: var(--header-row-height);
+    }
+
+    @media (width >= 1024px) {
+      --page-gutter: 3rem;
+    }
+
     /* focus ring */
     --focus-width: 3px;
     --focus-offset: 0.25rem;

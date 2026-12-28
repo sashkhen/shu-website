@@ -24,7 +24,7 @@ const generateCssVars = () =>
       "--dot-border-width": `${getRandomNum(1, size / 2)}px`,
       "--dot-color": `var(--dot-color-${getRandomNum(
         1,
-        5
+        6
       )}, var(--foreground))`,
       "--dot-opacity": getRandomNum(40, 80) / 100,
       "--dot-duration": `${getRandomNum(10, 100)}s`,

@@ -2,9 +2,8 @@ import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
 import { BackToTop } from "@/components/BackToTop";
-import { LogoLink } from "@/components/LogoLink";
-import { Navigation } from "@/components/Navigation";
-import { ThemeModeButton } from "@/components/ThemeModeButton";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 
 import styles from "./AppLayout.module.css";
 
@@ -19,17 +18,10 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 }) => {
   return (
     <div className={clsx(styles.root, className)} {...props}>
-      <header className={styles.header} data-sticky="true">
-        <div className={clsx(styles.content, styles.navigation)}>
-          <LogoLink className={styles.logo} />
-          <Navigation />
-        </div>
-      </header>
-      <main className={clsx(styles.main, styles.content)}>{children}</main>
-      <div className={styles.actions}>
-        <BackToTop />
-        <ThemeModeButton />
-      </div>
+      <Header />
+      <main className={styles.main}>{children}</main>
+      <Footer />
+      <BackToTop className={styles.backToTop} />
     </div>
   );
 };

@@ -1,0 +1,28 @@
+@layer components {
+  .root {
+    --section-space: 4rem;
+
+    padding-block: var(--section-space);
+    /* the label stops half a section space below the header */
+    scroll-margin-top: calc(var(--header-height) - var(--section-space) / 2);
+
+    @media (width >= 768px) {
+      --section-space: 6rem;
+    }
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .shape {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}

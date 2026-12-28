@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 
 import useOnScroll from "@/hooks/useOnScroll";
+import ArrowIcon from "@/icons/ArrowIcon";
 
 import { Button, type ButtonProps } from "../Button";
 import styles from "./BackToTop.module.css";
@@ -32,7 +33,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
     <Button
       className={clsx(styles.root, className)}
       data-hidden={!visible || undefined}
-      size="medium"
+      size="large"
       shape="circle"
       aria-label={label}
       title={label}
@@ -42,7 +43,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
       }}
       {...props}
     >
-      ☝️
+      <ArrowIcon direction="up" strokeWidth={2.5} />
     </Button>
   );
 };
