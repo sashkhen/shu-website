@@ -126,6 +126,12 @@
     text-decoration: line-through;
   }
 
+  @media (width < 768px) {
+    [data-hide-on="phone"] {
+      display: none;
+    }
+  }
+
   @media (scripting: none) {
     [data-theme-control] {
       display: none;
