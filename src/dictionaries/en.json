@@ -92,6 +92,24 @@
   "hero.poke.stripes": {
     "defaultMessage": "Poke the stripes"
   },
+  "caseStudy.title": {
+    "defaultMessage": "The theme switch that never flashes"
+  },
+  "caseStudy.fact.theme": {
+    "defaultMessage": "The server reads your theme from a cookie, so the first paint is already right."
+  },
+  "caseStudy.fact.fallback": {
+    "defaultMessage": "Still works with JavaScript off, and with cookies blocked."
+  },
+  "caseStudy.fact.contrast": {
+    "defaultMessage": "Contrast measured against WCAG, not eyeballed."
+  },
+  "caseStudy.fact.build": {
+    "defaultMessage": "Translations compiled ahead of time; the social preview image is generated at build."
+  },
+  "caseStudy.link": {
+    "defaultMessage": "Read how it's built"
+  },
   "themeToggle.label": {
     "defaultMessage": "Theme"
   },

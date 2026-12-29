@@ -1,0 +1,168 @@
+export const metadata = {
+  title: "How this site is built",
+  description:
+    "A theme switch that never flashes, what it costs, and the other decisions behind this site.",
+  openGraph: {
+    type: "article",
+    title: "How this site is built",
+    description:
+      "A theme switch that never flashes, what it costs, and the other decisions behind this site.",
+    url: "/work/how-this-site-is-built",
+  },
+};
+
+# How this site is built
+
+This is a small site, so I could take the time to get the details right. The theme switch taught me the most: I built it twice. Most of this page is about that, and the end covers a few smaller decisions.
+
+## The stack
+
+- [Next.js](https://nextjs.org), [React](https://react.dev) and [TypeScript](https://www.typescriptlang.org), hosted on [Vercel](https://vercel.com).
+- [Base UI](https://base-ui.com) for how the controls behave, and [CSS Modules](https://github.com/css-modules/css-modules) for how they look.
+- [Storybook](https://storybook.js.org), where I build components before they go on the site.
+
+Next.js matters most for this story, because it makes the HTML on a server, before the page reaches your browser.
+
+## The flash
+
+Many sites with a dark mode have the same bug. You pick dark, reload, and the page is light for a moment before it turns dark.
+
+It happens when the HTML is made ahead of the browser, for each request or once during the build, and the choice is saved where only the browser can read it, usually in `localStorage`. The server doesn't know what you picked, so it sends the default theme. The browser paints that, then JavaScript runs and corrects it.
+
+An app that renders only in the browser doesn't have this exact problem. There's no finished page to correct, and the code can read your choice before it draws anything. What can flash there is the empty page, while the JavaScript is still loading.
+
+## First version: a script in the head
+
+I kept the choice in a cookie and put a small inline script in the `<head>`. It read the cookie and set the theme before the browser painted anything. There was no flash, and every page could stay static. Shortened, it looked like this:
+
+```tsx
+function applyTheme() {
+  const theme = document.cookie.match(/theme-mode=(light|dark)/)?.[1];
+
+  if (theme) {
+    document.documentElement.dataset.themeMode = theme;
+  }
+}
+
+// turns the function into text and runs it in the page
+const ThemeScript = () => (
+  <script dangerouslySetInnerHTML={{ __html: `(${applyTheme})()` }} />
+);
+```
+
+But the script was awkward to live with:
+
+- It was inserted into the page as text, so it couldn't import anything from the rest of the code.
+- It also had to create the `theme-color` tags, which color the browser's own interface. React couldn't render them itself, because it broke when the script changed them first.
+- React didn't know the theme on the first render, so the controls had to wait for it.
+
+## Second version: the server knows
+
+A cookie is sent with every request, so the server can read it too. Now the root layout does that, and the page arrives with the right theme already in the HTML:
+
+```tsx
+export default async function RootLayout({ children }) {
+  const theme = (await cookies()).get("theme-mode")?.value;
+
+  return (
+    <html data-theme-mode={theme === "system" ? undefined : theme}>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+This is a shortened version. The real one also checks that the cookie has a value it knows, because anyone can edit a cookie.
+
+The rest is CSS. Each color is defined once with [`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark), and the browser picks one of the two values:
+
+```css
+:root {
+  color-scheme: light dark;
+  --surface-page: light-dark(#f3ede1, #1a1713);
+}
+
+:root[data-theme-mode="dark"] {
+  color-scheme: dark;
+}
+```
+
+If you leave the switch on Auto, the attribute isn't there, and the page follows your system. When the system changes, the page changes with it.
+
+## What it costs
+
+The server now has to do some work each time the site is loaded, instead of sending a ready-made file. For a site this size I think that's a fair price for removing the script and its workarounds. On a site with a lot of traffic, I'd look at the script again.
+
+There was also a cost I didn't expect. In Next.js, reading a cookie in the root layout made every page dynamic, so each click on a link showed a loader while the server rendered the next page.
+
+[Cache Components](https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents), a newer Next.js feature, fixed that. With it, Next.js decides what to prebuild for each part of a route, not for the route as a whole. The layout still reads the cookie when the site loads, but the pages inside it are prebuilt. When you follow a link, the layout stays in place and the new page is usually already there.
+
+## Changing the theme
+
+The server reads the cookie, but the browser writes it.
+
+The server could write it too, with a Server Action. But when a Server Action sets a cookie, Next.js [renders the page and its layouts again](https://nextjs.org/docs/app/api-reference/functions/cookies#understanding-cookie-behavior-in-server-functions) and sends back the updated result. That's useful when the cookie changes what's on the page, like a language. Here the page already has both sets of colors, so you'd wait for the network to change one attribute.
+
+So when you use the switch, nothing goes to the server. The browser updates the attribute, the CSS does the rest, and the cookie is saved for the next time the site loads. Without the React state around it, it comes down to this:
+
+```ts
+function changeTheme(theme: "system" | "light" | "dark") {
+  const { dataset } = document.documentElement;
+
+  if (theme === "system") {
+    delete dataset.themeMode;
+  } else {
+    dataset.themeMode = theme;
+  }
+
+  document.cookie = `theme-mode=${theme}; Path=/; Max-Age=31536000`;
+}
+```
+
+The first try looked messy. Some elements had a color transition and others didn't, so parts of the page changed at different moments. Now I turn color transitions off for one frame while the theme changes:
+
+```ts
+function withoutTransitions(change: () => void) {
+  const style = document.createElement("style");
+  style.textContent = `*, *::before, *::after {
+    transition-property: transform, opacity !important;
+  }`;
+  document.head.append(style);
+
+  change();
+
+  // makes the browser apply the new colors now, while transitions are off
+  getComputedStyle(document.body).getPropertyValue("color");
+  requestAnimationFrame(() => style.remove());
+}
+
+withoutTransitions(() => changeTheme("dark"));
+```
+
+The `getComputedStyle` line looks useless, but it matters. Without it, the browser could wait with the new colors until the transitions are back on. I noticed it with the keyboard: a click worked without that line, a key press didn't.
+
+All the colors change at once. Movement is still allowed, so the switch slides to its new position.
+
+## When something is missing
+
+- **No JavaScript:** the page still gets its theme, from your saved choice or your system. The switch is hidden, because it couldn't do anything.
+- **No cookies:** the switch works until you reload, then the page follows your system again.
+
+## Contrast, measured
+
+An earlier version of the switch looked fine to me. Then I measured it: the knob had a contrast of 1.2:1 to 1.8:1 against its track, and the accessibility guidelines (WCAG) [ask for 3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). I redesigned it.
+
+For the current colors I checked text, muted text, headings and button labels, in both themes. The lowest result is 6:1, and the guidelines [ask for 4.5:1](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
+
+## Smaller decisions
+
+- **Ready for translation, with one language.** The site is only in English, but I set up [react-intl](https://formatjs.github.io/docs/react-intl/) from the start. The interface texts live in one file and are all used the same way, which keeps the components cleaner. It's also easy to add at the beginning and painful to add to a finished project. The texts are parsed during the build, not in your browser.
+- **The social preview is drawn by code.** The image you see when you share a link is generated from the same name and colors as the site.
+- **Motion is optional.** If your system asks for reduced motion, shapes and letters stop moving.
+- **The switch works from the keyboard.** It's a radio group: one Tab stop, and the arrow keys change the theme.
+
+## What's next
+
+There are no automated browser tests yet. The first one I'd add would load the page with each saved theme and check that the HTML is right from the start.
+
+The code is [on GitHub](https://github.com/sashkhen/shu-website).

@@ -1,3 +1,4 @@
+import { CaseStudy } from "@/components/CaseStudy";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 
@@ -13,8 +14,9 @@ export default async function Home() {
         titleId="section.work"
         shape="square"
         color="pink"
-        className={styles.empty}
-      />
+      >
+        <CaseStudy />
+      </Section>
       <Section
         id="about"
         number="04"

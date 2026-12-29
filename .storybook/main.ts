@@ -1,7 +1,7 @@
 import { defineMain } from "@storybook/nextjs-vite/node";
 
 export default defineMain({
-  stories: ["./*.mdx", "../src/**/*.mdx", "../src/**/*.stories.@(ts|tsx)"],
+  stories: ["./*.mdx", "../src/**/*.stories.@(ts|tsx)"],
   storySorts: [{ order: ["Overview", "Icons", "UI", "Components"] }],
   addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
   framework: "@storybook/nextjs-vite",

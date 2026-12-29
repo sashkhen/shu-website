@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: url("/work/how-this-site-is-built"),
+      changeFrequency: "yearly",
+      priority: 0.8,
+    },
+    {
       url: url("/about"),
       changeFrequency: "monthly",
       priority: 0.8,
