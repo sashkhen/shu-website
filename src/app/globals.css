@@ -86,6 +86,9 @@
     /* tilt of the accent bar: labels, nav links on hover */
     --bar-angle: -3deg;
 
+    /* overshoots a little, then settles */
+    --ease-bounce: cubic-bezier(0.3, 1.6, 0.5, 1);
+
     /* focus ring */
     --focus-width: 3px;
     --focus-offset: 0.25rem;

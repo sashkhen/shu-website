@@ -16,7 +16,7 @@
       transform: rotate(var(--bar-angle)) scaleX(var(--bar-stretch, 1));
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+        transition: transform 0.3s var(--ease-bounce);
       }
     }
   }

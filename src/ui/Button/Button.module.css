@@ -55,7 +55,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+        transform 0.3s var(--ease-bounce),
         opacity 0.2s ease-out,
         visibility 0.2s ease-out;
 

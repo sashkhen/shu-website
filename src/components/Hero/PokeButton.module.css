@@ -24,8 +24,8 @@
     @media (prefers-reduced-motion: no-preference) {
       svg {
         transition:
-          rotate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
-          transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+          rotate 0.45s var(--ease-bounce),
+          transform 0.45s var(--ease-bounce);
       }
 
       @media (hover: hover) and (pointer: fine) {
