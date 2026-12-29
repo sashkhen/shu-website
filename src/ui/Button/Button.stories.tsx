@@ -25,7 +25,7 @@ export const Icon = meta.story({
     shape: "circle",
     size: "large",
     "aria-label": "Back to top",
-    children: <ArrowIcon direction="up" strokeWidth={2.5} />,
+    children: <ArrowIcon direction="up" strokeWidth={1.75} />,
   },
 });
 
@@ -43,7 +43,7 @@ export const Sizes = meta.story({
             shape="circle"
             aria-label={`Back to top, ${size}`}
           >
-            <ArrowIcon direction="up" strokeWidth={2.5} />
+            <ArrowIcon direction="up" strokeWidth={1.75} />
           </Button>
         </div>
       ))}

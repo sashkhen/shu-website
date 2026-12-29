@@ -1,23 +1,22 @@
-import type { SvgProps } from "./types";
+import Svg, { type IconProps } from "./Svg";
 
-const AutoIcon: React.FC<SvgProps> = (props) => {
+const AutoIcon: React.FC<IconProps> = ({
+  fill = "currentColor",
+  stroke = "currentColor",
+  strokeWidth = 1.5,
+  ...props
+}) => {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
+    <Svg
       viewBox="0 0 16 16"
-      aria-hidden="true"
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
       {...props}
     >
-      <circle
-        cx="8"
-        cy="8"
-        r="6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor" />
-    </svg>
+      <path d="M8 2a6 6 0 0 0 0 12z" stroke="none" />
+      <circle cx="8" cy="8" r="6" fill="none" />
+    </Svg>
   );
 };
 

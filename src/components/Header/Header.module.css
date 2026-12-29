@@ -25,16 +25,13 @@
   }
 
   .logo {
-    --logo-size: 2.75rem;
-
     justify-self: start;
-    /* ShuSVG has 4 of its 30 units empty on each side */
-    margin-left: calc(var(--logo-size) * -4 / 30);
+    /* a 44px tap area around the 32px logo, which stays lined up with the page */
+    margin-left: -0.375rem;
+    padding: 0.375rem;
 
     svg {
       display: block;
-      width: var(--logo-size);
-      height: var(--logo-size);
     }
 
     &:focus-visible {

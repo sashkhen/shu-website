@@ -43,7 +43,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
       }}
       {...props}
     >
-      <ArrowIcon direction="up" strokeWidth={2.5} />
+      <ArrowIcon direction="up" strokeWidth={1.75} />
     </Button>
   );
 };

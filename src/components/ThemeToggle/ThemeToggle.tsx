@@ -17,8 +17,16 @@ export type ThemeToggleProps = Omit<
 
 const OPTIONS: { value: ThemeChoice; labelId: string; icon: ReactNode }[] = [
   { value: "system", labelId: "themeToggle.system", icon: <AutoIcon /> },
-  { value: "light", labelId: "themeToggle.light", icon: <SunIcon /> },
-  { value: "dark", labelId: "themeToggle.dark", icon: <MoonIcon /> },
+  {
+    value: "light",
+    labelId: "themeToggle.light",
+    icon: <SunIcon fill="currentColor" />,
+  },
+  {
+    value: "dark",
+    labelId: "themeToggle.dark",
+    icon: <MoonIcon fill="currentColor" />,
+  },
 ];
 
 const ThemeToggle: React.FC<ThemeToggleProps> = (props) => {

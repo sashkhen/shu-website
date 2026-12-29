@@ -9,8 +9,8 @@ import { RadioGroup } from ".";
 
 const MODES = [
   { value: "auto", label: "Auto", icon: <AutoIcon /> },
-  { value: "light", label: "Light", icon: <SunIcon /> },
-  { value: "dark", label: "Dark", icon: <MoonIcon /> },
+  { value: "light", label: "Light", icon: <SunIcon fill="currentColor" /> },
+  { value: "dark", label: "Dark", icon: <MoonIcon fill="currentColor" /> },
 ];
 
 const meta = preview.meta({

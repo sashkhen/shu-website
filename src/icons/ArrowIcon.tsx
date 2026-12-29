@@ -1,8 +1,9 @@
-import type { SvgProps } from "./types";
+import Svg, { type IconProps } from "./Svg";
 
 export type ArrowDirection = "right" | "up-right" | "up";
 
-export type ArrowIconProps = SvgProps & {
+/** No `fill`: an arrow has no inside. */
+export type ArrowIconProps = Omit<IconProps, "fill"> & {
   direction?: ArrowDirection;
 };
 
@@ -14,27 +15,24 @@ const ROTATION: Record<ArrowDirection, string | undefined> = {
 
 const ArrowIcon: React.FC<ArrowIconProps> = ({
   direction = "right",
+  stroke = "currentColor",
+  strokeWidth = 1.5,
   ...props
 }) => {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
+    <Svg
       viewBox="0 0 16 16"
-      width="1em"
-      height="1em"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden="true"
+      stroke={stroke}
+      strokeWidth={strokeWidth}
       {...props}
     >
-      {/* the path turns, not the svg, so the icon's box stays square */}
+      {/* the path turns, not the whole icon, so the icon's box stays square */}
       <path
         d="M1 8h13M8 2l6 6-6 6"
         transform={ROTATION[direction]}
-        vectorEffect="non-scaling-stroke"
+        fill="none"
       />
-    </svg>
+    </Svg>
   );
 };
 

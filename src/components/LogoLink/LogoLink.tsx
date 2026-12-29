@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { useIntl } from "react-intl";
 
-import ShuSVG from "@/icons/ShuSVG";
+import ShuIcon from "@/icons/ShuIcon";
 
 export type LogoLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "href">;
 
@@ -18,7 +18,7 @@ const LogoLink: React.FC<LogoLinkProps> = (props) => {
       aria-label={intl.formatMessage({ id: "navLinks.logo" })}
       {...props}
     >
-      <ShuSVG aria-hidden />
+      <ShuIcon size="2rem" />
     </Link>
   );
 };

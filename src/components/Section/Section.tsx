@@ -40,7 +40,9 @@ const Section: React.FC<SectionProps> = ({
         <ShapeIcon
           shape={shape}
           className={styles.shape}
-          style={{ color: `var(--color-${color})` }}
+          size="0.875rem"
+          color={`var(--color-${color})`}
+          fill="currentColor"
         />
         <span id={labelId}>
           <FormattedMessage

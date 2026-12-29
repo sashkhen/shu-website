@@ -29,6 +29,7 @@ const Link: React.FC<LinkProps> = ({
         <ArrowIcon
           className={styles.arrow}
           direction={arrow}
+          strokeWidth={2}
           data-direction={arrow}
         />
       ) : null}
