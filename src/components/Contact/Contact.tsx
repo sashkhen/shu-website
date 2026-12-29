@@ -44,6 +44,9 @@ const Contact: React.FC<ContactProps> = ({ className, ...props }) => {
             {label}
           </NavLinks.Item>
         ))}
+        <NavLinks.Item href={data.donate} arrow="up-right" target="_blank">
+          <FormattedMessage id="contact.donate" />
+        </NavLinks.Item>
       </NavLinks.Root>
     </div>
   );

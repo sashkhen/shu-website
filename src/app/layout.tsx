@@ -4,11 +4,13 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Anton, JetBrains_Mono } from "next/font/google";
+import { UkraineCallout } from "@/components/UkraineCallout";
 import data from "@/constants/data.json";
 import { METADATA } from "@/constants/metadata";
 import AppProviders from "@/contexts/AppProviders";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import { i18n } from "@/i18n-config";
+import { ukraineCallout } from "@/user-preferences/callout";
 import { getPreference } from "@/user-preferences/server";
 import {
   colorSchemeQuery,
@@ -71,11 +73,13 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const lang = "en";
-  const [messages, savedChoice, savedVariant] = await Promise.all([
-    getDictionary(lang),
-    getPreference(themeMode),
-    getPreference(themeVariant),
-  ]);
+  const [messages, savedChoice, savedVariant, savedUkraineCallout] =
+    await Promise.all([
+      getDictionary(lang),
+      getPreference(themeMode),
+      getPreference(themeVariant),
+      getPreference(ukraineCallout),
+    ]);
 
   const choice = savedChoice ?? DEFAULT_THEME_CHOICE;
   const variant = savedVariant ?? DEFAULT_THEME_VARIANT;
@@ -101,7 +105,13 @@ export default async function RootLayout({
       <body>
         <ThemeProvider initialChoice={choice} initialVariant={variant}>
           <AppProviders intl={{ locale: lang, messages: messages }}>
-            <AppLayout>{children}</AppLayout>
+            <AppLayout
+              callouts={
+                savedUkraineCallout === "closed" ? null : <UkraineCallout />
+              }
+            >
+              {children}
+            </AppLayout>
           </AppProviders>
         </ThemeProvider>
         <SpeedInsights />

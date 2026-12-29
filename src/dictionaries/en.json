@@ -17,6 +17,15 @@
   "navLinks.logo": {
     "defaultMessage": "Shu – home"
   },
+  "ukraineCallout.label": {
+    "defaultMessage": "Ukraine"
+  },
+  "ukraineCallout.text": {
+    "defaultMessage": "The war in Ukraine isn't over. <link>Donate to Come Back Alive</link>"
+  },
+  "callout.close": {
+    "defaultMessage": "Close"
+  },
   "link.newTab": {
     "defaultMessage": "(opens in new tab)"
   },
@@ -109,6 +118,9 @@
   },
   "contact.heading": {
     "defaultMessage": "Say hi"
+  },
+  "contact.donate": {
+    "defaultMessage": "Support Ukraine"
   },
   "contact.links": {
     "defaultMessage": "Elsewhere"

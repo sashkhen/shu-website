@@ -1,0 +1,6 @@
+@layer components {
+  .root {
+    border-block: 0.25rem solid;
+    border-color: var(--color-blue) transparent var(--color-yellow);
+  }
+}
