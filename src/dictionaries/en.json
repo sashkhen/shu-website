@@ -110,6 +110,15 @@
   "caseStudy.link": {
     "defaultMessage": "Read how it's built"
   },
+  "about.sentence": {
+    "defaultMessage": "From Dnipro {shape1} based in Portugal {shape2} movie geek {shape3} memory game enthusiast {shape4} pouch-sewing newbie {shape5} proud owner of Dorka the cat {shape6} passionate tomato hater"
+  },
+  "contact.heading": {
+    "defaultMessage": "Say hi"
+  },
+  "contact.links": {
+    "defaultMessage": "Elsewhere"
+  },
   "themeToggle.label": {
     "defaultMessage": "Theme"
   },

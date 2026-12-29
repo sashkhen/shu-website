@@ -1,8 +1,8 @@
+import { About } from "@/components/About";
 import { CaseStudy } from "@/components/CaseStudy";
+import { Contact } from "@/components/Contact";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
-
-import styles from "./page.module.css";
 
 export default async function Home() {
   return (
@@ -23,16 +23,18 @@ export default async function Home() {
         titleId="section.about"
         shape="cross"
         color="purple"
-        className={styles.empty}
-      />
+      >
+        <About />
+      </Section>
       <Section
         id="contact"
         number="05"
         titleId="section.contact"
         shape="circle"
         color="blue"
-        className={styles.empty}
-      />
+      >
+        <Contact />
+      </Section>
     </>
   );
 }

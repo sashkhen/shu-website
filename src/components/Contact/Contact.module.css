@@ -1,0 +1,50 @@
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.25rem;
+  }
+
+  .title {
+    color: var(--text-display);
+    font-family: var(--font-display);
+    font-size: clamp(6rem, 15vw, 12.5rem);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .email {
+    align-self: flex-end;
+    margin: 1.25rem 0.75rem 0 0;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+    text-decoration: underline transparent;
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.125em;
+    transition: text-decoration-color 0.2s ease-out;
+
+    &:focus-visible {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: 1rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        color: var(--text-body);
+        text-decoration-color: currentColor;
+      }
+    }
+
+    @media (width >= 768px) {
+      --bar-start: 2.5rem;
+      --bar-end: -2rem;
+
+      margin-right: 2rem;
+    }
+  }
+
+  .links {
+    margin-top: 2.5rem;
+  }
+}

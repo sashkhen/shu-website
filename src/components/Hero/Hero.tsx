@@ -5,6 +5,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import DorkaIcon from "@/icons/DorkaIcon";
 import ShapeIcon, { type Shape } from "@/icons/ShapeIcon";
+import { LabelBar } from "../LabelBar";
 import styles from "./Hero.module.css";
 import PokeButton, { type PokeButtonProps } from "./PokeButton";
 
@@ -63,9 +64,9 @@ const Hero: React.FC<HeroProps> = ({ className, ...props }) => {
           <DorkaIcon />
         </PokeButton>
         <p className={styles.role}>
-          <span className={styles.roleText}>
+          <LabelBar>
             <FormattedMessage id="hero.role" />
-          </span>
+          </LabelBar>
         </p>
         {SHAPES.map(({ shape, ...shapeProps }) => (
           <PokeButton

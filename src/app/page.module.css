@@ -1,6 +1,0 @@
-@layer components {
-  /* TODO: remove once the sections have content (B5) */
-  .empty {
-    min-height: 80svh;
-  }
-}
