@@ -45,22 +45,11 @@
       margin-bottom: 0.5rem;
     }
 
-    code {
+    :not(pre) > code {
       padding: 0.125em 0.25em;
       font-family: inherit;
       font-size: 0.875rem;
       white-space: nowrap;
-    }
-
-    pre {
-      padding: 1rem;
-      background-color: var(--surface-card);
-      font-family: inherit;
-    }
-
-    pre code {
-      padding: 0;
-      white-space: pre-wrap;
     }
   }
 }
