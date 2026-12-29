@@ -1,10 +1,12 @@
 # Personal website
 
-- 4 theme combinations - 2 variants x 2 modes (light/dark)
+- one page with sections, plus case studies written in MDX
+- light and dark themes, following the OS until the visitor picks one
+- the right theme from the first paint, rendered on the server
 - responsive
-- PWA
-- SSG
-- Intl
+- installable (web app manifest)
+- UI kit documented in Storybook
+- texts kept in translation files
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -22,6 +24,20 @@ pnpm dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+
+To browse the components and their props in Storybook, on [http://localhost:6006](http://localhost:6006), run:
+
+```bash
+pnpm sb:dev
+```
+
+Before you commit, run the same checks as CI:
+
+```bash
+pnpm lint        # pnpm lint:fix to fix what it can
+pnpm typecheck
+pnpm build
+```
 
 This project uses [`next/font`](https://nextjs.org/docs/app/getting-started/fonts) to automatically optimize and load custom fonts.
 
@@ -79,13 +95,24 @@ To add one:
 
 Only `Svg.tsx` has a raw `<svg>` (Biome checks it). The one exception is `opengraph-image.tsx`, which is drawn outside the page.
 
+### Case studies
+
+Case studies are MDX pages in `src/app/work/<slug>/page.mdx`. They share the layout in `src/app/work/layout.tsx`, and `src/mdx-components.tsx` maps Markdown to the site's components. Add new ones to `src/app/sitemap.ts`.
+
 ### UI Data
 
 In order to update static data that appears in UI please update `./src/constants/data.json`. For localization, please see [Localization](#localization).
 
-In order to update metadata used in `<head>` and `manifest.json`, please update `./src/constants/metadata.ts`.
+In order to update metadata used in `<head>` and the web app manifest, please update `./src/constants/metadata.ts`.
 
-Theme modes, variants, the default variant and the theme-color values live in `./src/user-preferences/theme/index.ts`. The user's choice is stored in cookies and applied before first paint by `ThemeScript` (`./src/user-preferences/theme/ThemeScript.tsx`); the matching CSS is in `./src/user-preferences/theme/theme.css`.
+### Theme
+
+- `src/app/globals.css` – all colors, as CSS variables. `light-dark()` holds the light and dark values together.
+- `src/user-preferences/theme.ts` – the modes, variants and defaults. It repeats the page background colors as hex for places that can't read CSS (theme-color tags, manifest, social preview image), so update both.
+- `src/app/layout.tsx` – reads the visitor's choice from cookies and sets it on `<html>`, so the first paint is already right.
+- `src/contexts/ThemeProvider.tsx` – `useTheme()` reads and changes the theme, and saves the choice to a cookie.
+
+The visitor can pick Auto, Light or Dark. Auto follows the OS. There is one variant (color palette) for now, `billboard`.
 
 ### Localization
 

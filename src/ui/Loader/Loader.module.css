@@ -22,47 +22,28 @@
   }
 
   .root {
-    --loader-size: 0.75rem;
+    --loader-size: 1.25rem;
     --loader-duration: 0.75s;
     --loader-stagger: calc(var(--loader-duration) * 0.15);
 
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 0.75rem;
   }
 
-  .dots {
-    display: flex;
-    align-items: center;
-  }
-
-  .dot {
+  .shape {
     --i: 0;
 
-    padding: var(--loader-size);
-
-    &::after {
-      content: "";
-      display: block;
-      width: var(--loader-size);
-      height: var(--loader-size);
-      border-radius: 50%;
-      background-color: var(--foreground);
-
-      animation-name: pulse;
-      animation-duration: var(--loader-duration);
-      animation-delay: calc(var(--i) * var(--loader-stagger));
-      animation-iteration-count: infinite;
-      animation-timing-function: ease-in-out;
-      /* hold the 0% frame while waiting out the delay, so late dots start small */
-      animation-fill-mode: backwards;
-    }
+    width: var(--loader-size);
+    height: var(--loader-size);
+    animation: pulse var(--loader-duration) ease-in-out infinite;
+    animation-delay: calc(var(--i) * var(--loader-stagger));
+    /* hold the 0% frame while waiting out the delay, so late shapes start small */
+    animation-fill-mode: backwards;
 
     @media (prefers-reduced-motion: reduce) {
-      &::after {
-        transform: scale(0.5);
-        animation-name: fade;
-      }
+      animation-name: fade;
     }
 
     &:nth-child(2) {

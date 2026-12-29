@@ -1,21 +1,30 @@
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 
+import ShapeIcon from "@/icons/ShapeIcon";
+
 import styles from "./Loader.module.css";
 
-type BaseProps = ComponentPropsWithoutRef<"div">;
+export type LoaderProps = ComponentPropsWithoutRef<"div">;
 
-export type LoaderProps = BaseProps & {};
+const SHAPES = [
+  { shape: "circle", color: "var(--color-orange)" },
+  { shape: "square", color: "var(--color-purple)" },
+  { shape: "triangle", color: "var(--color-green)" },
+] as const;
 
 const Loader: React.FC<LoaderProps> = ({ className, ...props }) => {
   return (
     <div className={clsx(styles.root, className)} {...props}>
-      <div className={styles.dots}>
-        {Array.from(Array(3)).map((_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: fixed list of 3 identical dots
-          <div key={i} className={styles.dot} />
-        ))}
-      </div>
+      {SHAPES.map(({ shape, color }) => (
+        <ShapeIcon
+          key={shape}
+          className={styles.shape}
+          shape={shape}
+          color={color}
+          fill="currentColor"
+        />
+      ))}
     </div>
   );
 };

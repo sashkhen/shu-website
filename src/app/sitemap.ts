@@ -15,15 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.8,
     },
-    {
-      url: url("/about"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: url("/contact"),
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
   ];
 }

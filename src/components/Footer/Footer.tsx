@@ -1,5 +1,3 @@
-"use client";
-
 import clsx from "clsx";
 import type { ComponentPropsWithoutRef } from "react";
 import { FormattedMessage } from "react-intl";

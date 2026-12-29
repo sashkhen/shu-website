@@ -1,5 +1,5 @@
 import { Loader } from "@/ui/Loader";
 
 export default function Loading() {
-  return <Loader style={{ margin: 24 }} />;
+  return <Loader style={{ paddingBlock: "6rem" }} />;
 }

@@ -1,9 +1,0 @@
-@layer components {
-  .root {
-    text-align: center;
-  }
-
-  .heading {
-    margin-bottom: 4rem;
-  }
-}
