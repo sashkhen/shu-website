@@ -1,8 +1,4 @@
 @layer components {
-  .hero {
-    padding-block: 4rem;
-  }
-
   /* TODO: remove once the sections have content (B4, B5) */
   .empty {
     min-height: 80svh;

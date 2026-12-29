@@ -2,7 +2,14 @@ import preview from "#.storybook/preview";
 
 import ShapeIcon, { type Shape, type ShapeIconProps } from "./ShapeIcon";
 
-const SHAPES: Shape[] = ["circle", "square", "triangle", "cross"];
+const SHAPES: Shape[] = [
+  "circle",
+  "ring",
+  "square",
+  "triangle",
+  "cross",
+  "stripes",
+];
 
 const COLORS = ["orange", "yellow", "green", "blue", "purple", "pink"];
 

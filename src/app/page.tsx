@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 export default async function Home() {
   return (
     <>
-      <Hero className={styles.hero} />
+      <Hero />
       <Section
         id="work"
         number="03"

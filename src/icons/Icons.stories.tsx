@@ -4,6 +4,7 @@ import preview from "#.storybook/preview";
 
 import ArrowIcon from "./ArrowIcon";
 import AutoIcon from "./AutoIcon";
+import DorkaIcon from "./DorkaIcon";
 import MoonIcon from "./MoonIcon";
 import ShapeIcon from "./ShapeIcon";
 import ShuIcon from "./ShuIcon";
@@ -21,9 +22,12 @@ const ICONS: [string, (props: IconProps) => ReactNode][] = [
   ["SunIcon", (props) => <SunIcon {...props} />],
   ["MoonIcon", (props) => <MoonIcon {...props} />],
   ["ShapeIcon circle", (props) => <ShapeIcon {...props} shape="circle" />],
+  ["ShapeIcon ring", (props) => <ShapeIcon {...props} shape="ring" />],
   ["ShapeIcon square", (props) => <ShapeIcon {...props} shape="square" />],
   ["ShapeIcon triangle", (props) => <ShapeIcon {...props} shape="triangle" />],
   ["ShapeIcon cross", (props) => <ShapeIcon {...props} shape="cross" />],
+  ["ShapeIcon stripes", (props) => <ShapeIcon {...props} shape="stripes" />],
+  ["DorkaIcon", (props) => <DorkaIcon {...props} />],
   ["ShuIcon", (props) => <ShuIcon {...props} />],
 ];
 

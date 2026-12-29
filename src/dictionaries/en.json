@@ -56,14 +56,41 @@
   "email.body": {
     "defaultMessage": "Hi Sasha,\n\nI came across your website and wanted to reach out.\n\nI would love to discuss how we could collaborate or explore potential opportunities to work together. Here's a bit about my project/idea:\n[Describe your project or idea here]\n\nLooking forward to hearing from you!\n\nBest regards,\n[Your Name]"
   },
-  "home.title": {
-    "defaultMessage": "Hello! {br}My name is Sasha"
+  "hero.label": {
+    "defaultMessage": "Intro"
   },
-  "home.subtitle": {
-    "defaultMessage": "I'm a Front-End Web Developer"
+  "hero.greeting": {
+    "defaultMessage": "hi, my name is"
   },
-  "home.text": {
-    "defaultMessage": "I enjoy crafting beautiful, intuitive, and fast user interfaces. My focus is on delivering clean, maintainable code that ensures seamless functionality and a great user experience. Whether it's building from scratch or enhancing existing projects, I strive to deliver solutions that meet user and business needs."
+  "hero.name": {
+    "defaultMessage": "Sasha"
+  },
+  "hero.tagline": {
+    "defaultMessage": "Building web apps people use every day."
+  },
+  "hero.stack": {
+    "defaultMessage": "React · TypeScript · since 2016"
+  },
+  "hero.role": {
+    "defaultMessage": "Front-end dev"
+  },
+  "hero.poke.dorka": {
+    "defaultMessage": "Poke Dorka the cat"
+  },
+  "hero.poke.ring": {
+    "defaultMessage": "Poke the ring"
+  },
+  "hero.poke.square": {
+    "defaultMessage": "Poke the square"
+  },
+  "hero.poke.triangle": {
+    "defaultMessage": "Poke the triangle"
+  },
+  "hero.poke.cross": {
+    "defaultMessage": "Poke the cross"
+  },
+  "hero.poke.stripes": {
+    "defaultMessage": "Poke the stripes"
   },
   "themeToggle.label": {
     "defaultMessage": "Theme"

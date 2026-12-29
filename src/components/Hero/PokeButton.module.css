@@ -1,0 +1,38 @@
+@layer components {
+  .root {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--poke-color);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: var(--focus-offset);
+    }
+
+    /* the icon turns, not the button, so the pointer stays on it */
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      rotate: var(--poke-angle);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition:
+          rotate 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+          transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover svg {
+          transform: rotate(90deg);
+        }
+      }
+    }
+  }
+}

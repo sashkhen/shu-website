@@ -66,14 +66,14 @@ Icons live in `src/icons/`. Each is a component built on `Svg`, so they all take
 
 - `size` – a number or a string, `1em` by default, so an icon follows the text. CSS classes still override it.
 - `color` – the main color, the text color by default.
-- `fill` and `stroke` – the inside and the line, each with its own color, as on an `<svg>`. By default, icons are outlines: a `stroke` and no `fill`. Pass `fill="currentColor"` for a solid one. The exceptions are `AutoIcon`, which is half filled, `ShuIcon`, which is only a `fill`, and `ArrowIcon`, which takes no `fill` because it has no inside.
+- `fill` and `stroke` – the inside and the line, each with its own color, as on an `<svg>`. By default, icons are outlines: a `stroke` and no `fill`. Pass `fill="currentColor"` for a solid one. The exceptions are `AutoIcon`, which is half filled, `ShuIcon` and `DorkaIcon`, which are only a `fill`, and `ArrowIcon`, which takes no `fill` because it has no inside.
 - `strokeWidth` – line thickness, 1.5 by default. It scales with the icon.
 - `title` – names the icon for screen readers. Icons are hidden from them by default, because most sit next to text or in a labeled button.
 - anything else an `<svg>` accepts.
 
 To add one:
 
-1. Use a 16×16 `viewBox`. The logo has its own.
+1. Use a 16×16 `viewBox`. The logo and Dorka have their own.
 2. Set the default `fill` or `stroke` to `currentColor` in the component's props and pass it to `Svg`, like the other icons do. Paths inherit it, so don't put colors on them.
 3. Add it to `src/icons/Icons.stories.tsx`.
 
