@@ -55,14 +55,18 @@
         opacity 0.2s ease-out,
         visibility 0.2s ease-out;
 
+      &:not([data-disabled]):focus-visible {
+        transform: translateY(var(--btn-lift, -0.25rem));
+      }
+
       @media (hover: hover) and (pointer: fine) {
         &:not([data-disabled]):hover {
-          transform: translateY(-0.25rem);
+          transform: translateY(var(--btn-lift, -0.25rem));
         }
+      }
 
-        &:not([data-disabled]):active {
-          transform: none;
-        }
+      &:not([data-disabled]):active {
+        transform: none;
       }
     }
   }

@@ -28,6 +28,10 @@
           transform 0.45s var(--ease-bounce);
       }
 
+      &:focus-visible svg {
+        transform: rotate(90deg);
+      }
+
       @media (hover: hover) and (pointer: fine) {
         &:hover svg {
           transform: rotate(90deg);

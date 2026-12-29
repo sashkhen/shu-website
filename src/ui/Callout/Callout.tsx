@@ -32,6 +32,7 @@ const Callout: React.FC<CalloutProps> = ({
       {onClose ? (
         <Button
           className={styles.close}
+          size="small"
           aria-label={closeLabel}
           title={closeLabel}
           onClick={onClose}

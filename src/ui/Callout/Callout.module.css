@@ -4,9 +4,8 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    /* the same with and without the close button */
-    min-height: 3.25rem;
-    padding: 0.25rem var(--page-padding);
+    min-height: 3.75rem;
+    padding: 0.5rem var(--page-padding);
     background-color: var(--surface-accent);
     font: var(--type-label);
 
@@ -25,13 +24,31 @@
   }
 
   .close {
+    --btn-lift: 0;
+
     flex-shrink: 0;
     justify-self: end;
     /* lines the icon, not the button, up with the page */
-    margin-right: -0.75rem;
+    margin-right: -0.5rem;
 
     @media (scripting: none) {
       display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: rotate 0.45s var(--ease-bounce);
+      }
+
+      &:focus-visible svg {
+        rotate: 90deg;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover svg {
+          rotate: 90deg;
+        }
+      }
     }
   }
 }
