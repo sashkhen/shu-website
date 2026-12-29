@@ -51,12 +51,9 @@ export const Sizes = meta.story({
             aria-label={`Theme icons, ${size}`}
           >
             {MODES.map(({ value, label, icon }) => (
-              <RadioGroup.Item
-                key={value}
-                value={value}
-                aria-label={label}
-                icon={icon}
-              />
+              <RadioGroup.Item key={value} value={value} aria-label={label}>
+                {icon}
+              </RadioGroup.Item>
             ))}
           </RadioGroup.Root>
         </div>
@@ -76,33 +73,14 @@ export const Dots = meta.story({
   ),
 });
 
-/** Icons on phones, words from 768px up. Screen readers always get the words. */
-export const Responsive = meta.story({
-  render: (args) => (
-    <RadioGroup.Root {...args}>
-      {MODES.map(({ value, label, icon }) => (
-        <RadioGroup.Item key={value} value={value} icon={icon}>
-          {label}
-        </RadioGroup.Item>
-      ))}
-    </RadioGroup.Root>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("radio", { name: "Auto" })).toBeChecked();
-  },
-});
-
-/** Icons at every width. `aria-label` names each, the icon is hidden. */
+/** Icons. `aria-label` names each and makes it a circle. */
 export const Icons = meta.story({
   render: (args) => (
     <RadioGroup.Root {...args}>
       {MODES.map(({ value, label, icon }) => (
-        <RadioGroup.Item
-          key={value}
-          value={value}
-          aria-label={label}
-          icon={icon}
-        />
+        <RadioGroup.Item key={value} value={value} aria-label={label}>
+          {icon}
+        </RadioGroup.Item>
       ))}
     </RadioGroup.Root>
   ),

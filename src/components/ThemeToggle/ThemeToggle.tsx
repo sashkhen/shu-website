@@ -55,10 +55,11 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({
           <RadioGroup.Item
             key={value}
             value={value}
-            icon={icon}
             aria-label={label}
             title={label}
-          />
+          >
+            {icon}
+          </RadioGroup.Item>
         );
       })}
     </RadioGroup.Root>

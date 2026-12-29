@@ -131,27 +131,4 @@
       outline: none;
     }
   }
-
-  .icon {
-    @media (width >= 768px) {
-      display: none;
-    }
-  }
-
-  @media (width < 768px) {
-    .radio:has(.icon) {
-      min-width: 0;
-      height: 100%;
-      aspect-ratio: 1;
-      padding-inline: 0;
-    }
-
-    .label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-  }
 }
