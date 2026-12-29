@@ -15,20 +15,21 @@
     align-self: flex-end;
     margin: 1.25rem 0.75rem 0 0;
     font: var(--type-title-md);
-    text-decoration: underline transparent;
-    text-decoration-thickness: 0.0625em;
-    text-underline-offset: 0.125em;
-    transition: text-decoration-color 0.2s ease-out;
+    text-decoration: none;
 
     &:focus-visible {
+      --bar-angle: -1deg;
+      --bar-stretch: 1.08;
+
       outline: var(--focus-width) solid var(--foreground);
       outline-offset: 1rem;
     }
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        color: var(--text-body);
-        text-decoration-color: currentColor;
+        /* the same angle as the text */
+        --bar-angle: -1deg;
+        --bar-stretch: 1.08;
       }
     }
 

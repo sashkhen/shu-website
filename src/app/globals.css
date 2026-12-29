@@ -83,6 +83,9 @@
       --page-gutter: 6rem;
     }
 
+    /* tilt of the accent bar: labels, nav links on hover */
+    --bar-angle: -3deg;
+
     /* focus ring */
     --focus-width: 3px;
     --focus-offset: 0.25rem;
@@ -136,15 +139,7 @@
 
   a {
     color: var(--foreground);
-    transition: color 0.2s ease-out;
     font-weight: 500;
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        /* toward the page, in oklch: the same step for any color, both modes */
-        color: color-mix(in oklch, var(--foreground), var(--background) 25%);
-      }
-    }
   }
 
   code {

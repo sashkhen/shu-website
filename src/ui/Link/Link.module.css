@@ -4,9 +4,21 @@
     position: relative;
     font-weight: 400;
     text-decoration-line: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
 
+    @media (prefers-reduced-motion: no-preference) {
+      transition: text-decoration-thickness 0.2s ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+
     &:focus-visible {
+      text-decoration-thickness: 2px;
       outline: var(--focus-width) solid currentColor;
       outline-offset: var(--focus-offset);
     }
