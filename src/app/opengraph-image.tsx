@@ -13,12 +13,12 @@ export const contentType = "image/png";
 const PAGE = THEME_COLORS.light[DEFAULT_THEME_VARIANT];
 const INK = "#1f1b16";
 const MUTED = "#5e5648";
-const BLUE = "#2b44d6";
+const BLUE = "#3a55e8";
 const SHAPE = {
   orange: "#ff6a2b",
   yellow: "#ffc21a",
   green: "#1f9e6e",
-  blue: "#2b44d6",
+  blue: "#3a55e8",
   pink: "#ff8fb1",
   purple: "#7b4fd6",
 };
@@ -33,18 +33,6 @@ const [anton, mono, logo] = await Promise.all([
 ]);
 const logoSrc = `data:image/svg+xml;base64,${logo.toString("base64")}`;
 const website = new URL(data.contact.website).host;
-
-// Dorka, 7×6 pixels of 15: 1 = body, 2 = nose (page color), 0 = empty
-const PX = 15;
-const DORKA = ["1000001", "1100011", "1111111", "1011101", "1112111", "0111110"]
-  .flatMap((row, y) => [...row].map((v, x) => ({ v, x, y })))
-  .filter(({ v }) => v !== "0")
-  .map(({ v, x, y }) => ({
-    id: `${x},${y}`,
-    x: x * PX,
-    y: y * PX,
-    fill: v === "1" ? SHAPE.orange : PAGE,
-  }));
 
 type ShapeProps = {
   left: number;
@@ -158,7 +146,7 @@ export default function Image() {
       <svg
         width={105}
         height={90}
-        viewBox="0 0 105 90"
+        viewBox="0 0 7 6"
         aria-hidden="true"
         style={{
           position: "absolute",
@@ -167,16 +155,11 @@ export default function Image() {
           transform: "rotate(-4deg)",
         }}
       >
-        {DORKA.map((p) => (
-          <rect
-            key={p.id}
-            x={p.x}
-            y={p.y}
-            width={PX}
-            height={PX}
-            fill={p.fill}
-          />
-        ))}
+        {/* the same path as in DorkaIcon */}
+        <path
+          d="M0 0H1V1H2V2H5V1H6V0H7V5H6V6H1V5H0ZM1 3V4H2V3ZM5 3V4H6V3ZM3 4V5H4V4Z"
+          fill={SHAPE.orange}
+        />
       </svg>
 
       {/* label: the bar turns −3°, its text −1° */}

@@ -9,19 +9,19 @@
     --color-orange: light-dark(#ff6a2b, #ff7a3d);
     --color-yellow: #ffc21a;
     --color-green: light-dark(#1f9e6e, #2db47f);
-    --color-blue: #2b44d6;
+    --color-blue: #3a55e8;
     --color-purple: light-dark(#7b4fd6, #9b76f0);
     --color-pink: #ff8fb1;
 
     /* surface colors */
     --surface-page: light-dark(#f3ede1, #1a1713);
     --surface-card: light-dark(#ffffff, #2a251f);
-    --surface-accent: light-dark(#ffc21a, #2b44d6);
+    --surface-accent: light-dark(var(--color-yellow), var(--color-blue));
 
     /* text colors */
     --text-body: light-dark(#1f1b16, #f2eadb);
     --text-muted: light-dark(#5e5648, #b9ae9b);
-    --text-display: light-dark(#2b44d6, #f2eadb);
+    --text-display: light-dark(var(--color-blue), #f2eadb);
 
     /* semantic colors */
     --background: var(--surface-page);
