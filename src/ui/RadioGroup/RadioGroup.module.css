@@ -70,9 +70,8 @@
     padding-inline: var(--radio-text-padding);
     border-radius: var(--control-radius-inner);
     color: var(--text-body);
-    font-size: 0.75rem;
-    line-height: 1;
-    letter-spacing: 0.08em;
+    font: var(--type-small);
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;

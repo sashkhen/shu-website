@@ -3,6 +3,7 @@
     max-width: 44rem;
     margin-inline: auto;
     padding-block: 4rem;
+    /* longer text than elsewhere, so the lines sit further apart */
     line-height: 1.75;
     overflow-wrap: break-word;
 
@@ -12,22 +13,18 @@
 
     h1,
     h2 {
-      font-family: var(--font-display);
-      font-weight: 400;
       text-transform: uppercase;
       text-wrap: balance;
     }
 
     h1 {
       margin-bottom: 2rem;
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 1;
+      font: var(--type-title-lg);
     }
 
     h2 {
       margin-block: 4rem 1rem;
-      font-size: 2rem;
-      line-height: 1.25;
+      font: var(--type-title-sm);
     }
 
     p,
@@ -47,8 +44,7 @@
 
     :not(pre) > code {
       padding: 0.125em 0.25em;
-      font-family: inherit;
-      font-size: 0.875rem;
+      font: var(--type-label);
       white-space: nowrap;
     }
   }

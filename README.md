@@ -105,6 +105,12 @@ In order to update static data that appears in UI please update `./src/constants
 
 In order to update metadata used in `<head>` and the web app manifest, please update `./src/constants/metadata.ts`.
 
+### Typography
+
+Text styles are `--type-*` variables in `src/app/globals.css`, each a full `font` value: `font: var(--type-label)`. The big ones step up at 768px and 1024px. Text in small capitals also gets `letter-spacing: var(--tracking-caps)`. Storybook shows them all on its Typography page.
+
+Text fields need at least 16px (`--type-body`), or iOS zooms in when they get focus.
+
 ### Theme
 
 - `src/app/globals.css` – all colors, as CSS variables. `light-dark()` holds the light and dark values together.

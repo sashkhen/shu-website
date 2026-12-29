@@ -15,5 +15,5 @@
 .sbdocs .docs-story {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-body);
+  font: var(--type-body);
 }

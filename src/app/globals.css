@@ -33,6 +33,17 @@
       var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Consolas,
       monospace;
 
+    /* text styles, for `font`: weight, size / line height, family */
+    --type-display: 400 7rem / 1 var(--font-display);
+    --type-title-lg: 400 3rem / 1 var(--font-display);
+    --type-title-md: 400 2rem / 1.25 var(--font-display);
+    --type-title-sm: 400 2rem / 1.25 var(--font-display);
+    /* text fields never go below this: iOS zooms in on smaller ones */
+    --type-body: 400 1rem / 1.5 var(--font-body);
+    --type-label: 400 0.875rem / 1.25rem var(--font-body);
+    --type-small: 400 0.75rem / 1rem var(--font-body);
+    --tracking-caps: 0.08em;
+
     /* control dimensions */
     --control-height-sm: 2rem;
     --control-height-md: 2.75rem;
@@ -55,12 +66,20 @@
     --header-height: calc(var(--header-row-height) + var(--header-nav-height));
 
     @media (width >= 768px) {
+      --type-display: 400 10rem / 1 var(--font-display);
+      --type-title-lg: 400 4rem / 1 var(--font-display);
+      --type-title-md: 400 3rem / 1.25 var(--font-display);
+
       --page-gutter: 2rem;
       --header-row-height: 4.75rem;
       --header-height: var(--header-row-height);
     }
 
     @media (width >= 1024px) {
+      --type-display: 400 12rem / 1 var(--font-display);
+      --type-title-lg: 400 6rem / 1 var(--font-display);
+      --type-title-md: 400 4rem / 1.25 var(--font-display);
+
       --page-gutter: 6rem;
     }
 
@@ -89,6 +108,12 @@
 }
 
 @layer base {
+  html {
+    /* iOS enlarges some text in landscape */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   *::selection {
     color: var(--text-body);
     background-color: var(--surface-accent);
@@ -104,7 +129,7 @@
     position: relative;
     color: var(--foreground);
     background: var(--background);
-    font-family: var(--font-body);
+    font: var(--type-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
