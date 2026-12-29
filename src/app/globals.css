@@ -61,7 +61,7 @@
     }
 
     @media (width >= 1024px) {
-      --page-gutter: 3rem;
+      --page-gutter: 6rem;
     }
 
     /* focus ring */
