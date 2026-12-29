@@ -40,6 +40,10 @@ const BackToTop: React.FC<BackToTopProps> = ({
       title={label}
       onClick={(e) => {
         window.scrollTo(0, 0);
+        // the button hides at the top and would leave focus at the end of the page
+        document
+          .querySelector<HTMLElement>("header a")
+          ?.focus({ preventScroll: true });
         onClick?.(e);
       }}
       {...props}
