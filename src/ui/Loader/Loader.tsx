@@ -1,11 +1,11 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 import ShapeIcon from "@/icons/ShapeIcon";
 
 import styles from "./Loader.module.css";
 
-export type LoaderProps = ComponentPropsWithoutRef<"div">;
+export type LoaderProps = Omit<ComponentProps<"div">, "children">;
 
 const SHAPES = [
   { shape: "circle", color: "var(--color-orange)" },

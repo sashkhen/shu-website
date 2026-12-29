@@ -1,9 +1,6 @@
 import type { SVGProps } from "react";
 
-export type IconProps = Omit<
-  SVGProps<SVGSVGElement>,
-  "children" | "height" | "viewBox" | "width" | "xmlns"
-> & {
+export type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
   /** Width and height. Follows the text size by default. */
   size?: number | string;
   /** The icon's main color. Follows the text color by default. */
@@ -29,15 +26,17 @@ const Svg: React.FC<SvgProps> = ({
   children,
   ...props
 }) => {
+  const named = title || props["aria-label"] || props["aria-labelledby"];
+
   return (
-    // biome-ignore lint/a11y/noSvgWithoutTitle: always has a title or aria-hidden
+    // biome-ignore lint/a11y/noSvgWithoutTitle: always has a name or aria-hidden
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
       fill={fill}
-      role={title ? "img" : undefined}
-      aria-hidden={title ? undefined : true}
+      role={named ? "img" : undefined}
+      aria-hidden={named ? undefined : true}
       {...props}
     >
       {title ? <title>{title}</title> : null}

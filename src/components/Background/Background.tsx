@@ -1,15 +1,13 @@
 "use client";
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useEffect, useState } from "react";
 
 import styles from "./Background.module.css";
 
 const ELEMENTS_COUNT = 100;
 
-type BaseProps = ComponentPropsWithoutRef<"div">;
-
-type BackgroundProps = BaseProps & {};
+type BackgroundProps = Omit<ComponentProps<"div">, "children">;
 
 const getRandomNum = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;

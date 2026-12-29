@@ -10,9 +10,10 @@ import SunIcon from "@/icons/SunIcon";
 import { RadioGroup } from "@/ui/RadioGroup";
 import type { ThemeChoice } from "@/user-preferences/theme";
 
+/** No `value` or `defaultValue`: the value is always the current theme. */
 export type ThemeToggleProps = Omit<
   RadioGroup.RootProps<ThemeChoice>,
-  "value" | "defaultValue" | "onValueChange" | "children"
+  "value" | "defaultValue" | "children"
 >;
 
 const OPTIONS: { value: ThemeChoice; labelId: string; icon: ReactNode }[] = [
@@ -29,7 +30,10 @@ const OPTIONS: { value: ThemeChoice; labelId: string; icon: ReactNode }[] = [
   },
 ];
 
-const ThemeToggle: React.FC<ThemeToggleProps> = (props) => {
+const ThemeToggle: React.FC<ThemeToggleProps> = ({
+  onValueChange,
+  ...props
+}) => {
   const intl = useIntl();
   const { choice, setChoice } = useTheme();
 
@@ -37,7 +41,10 @@ const ThemeToggle: React.FC<ThemeToggleProps> = (props) => {
     <RadioGroup.Root
       aria-label={intl.formatMessage({ id: "themeToggle.label" })}
       value={choice}
-      onValueChange={setChoice}
+      onValueChange={(next, details) => {
+        setChoice(next);
+        onValueChange?.(next, details);
+      }}
       data-theme-control
       {...props}
     >

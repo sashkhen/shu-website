@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 import styles from "./LabelBar.module.css";
 
-export type LabelBarProps = ComponentPropsWithoutRef<"span">;
+export type LabelBarProps = ComponentProps<"span">;
 
 const LabelBar: React.FC<LabelBarProps> = ({
   className,

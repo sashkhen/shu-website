@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 import styles from "./RadioGroup.module.css";
 
 export type RadioGroupItemProps<Value> = BaseRadio.Root.Props<Value> & {
+  /** A string only: `clsx` ignores the function Base UI also accepts. */
+  className?: string;
   /** With text, shown instead of it on phones. Without, shown at every width. */
   icon?: ReactNode;
 };

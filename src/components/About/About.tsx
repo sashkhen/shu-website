@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage } from "react-intl";
 
 import ShapeIcon, { type ShapeIconProps } from "@/icons/ShapeIcon";
@@ -13,7 +13,7 @@ const Divider: React.FC<Pick<ShapeIconProps, "shape" | "color">> = (props) => (
   </>
 );
 
-export type AboutProps = Omit<ComponentPropsWithoutRef<"h2">, "children">;
+export type AboutProps = Omit<ComponentProps<"h2">, "children">;
 
 const About: React.FC<AboutProps> = ({ className, ...props }) => {
   return (

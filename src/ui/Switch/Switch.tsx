@@ -3,9 +3,8 @@ import clsx from "clsx";
 
 import styles from "./Switch.module.css";
 
-type BaseProps = Omit<BaseSwitch.Root.Props, "className">;
-
-export type SwitchProps = BaseProps & {
+export type SwitchProps = Omit<BaseSwitch.Root.Props, "children"> & {
+  /** A string only: `clsx` ignores the function Base UI also accepts. */
   className?: string;
 };
 

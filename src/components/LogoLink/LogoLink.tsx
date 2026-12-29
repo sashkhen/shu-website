@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useIntl } from "react-intl";
 
 import ShuIcon from "@/icons/ShuIcon";
 
-export type LogoLinkProps = Omit<ComponentPropsWithoutRef<typeof Link>, "href">;
+export type LogoLinkProps = Partial<
+  Omit<ComponentProps<typeof Link>, "children">
+>;
 
 /** The logo, linking home. The logo itself is decorative, the link has the name. */
 const LogoLink: React.FC<LogoLinkProps> = (props) => {

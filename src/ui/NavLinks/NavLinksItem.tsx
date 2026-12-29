@@ -1,10 +1,10 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 import { Link, type LinkProps } from "../Link";
 import styles from "./NavLinks.module.css";
 
-export type NavLinksItemProps = ComponentPropsWithoutRef<"li"> &
+export type NavLinksItemProps = ComponentProps<"li"> &
   Pick<LinkProps, "href" | "arrow" | "target">;
 
 const NavLinksItem: React.FC<NavLinksItemProps> = ({

@@ -1,9 +1,9 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 import styles from "./NavLinks.module.css";
 
-export type NavLinksRootProps = ComponentPropsWithoutRef<"nav">;
+export type NavLinksRootProps = ComponentProps<"nav">;
 
 const NavLinksRoot: React.FC<NavLinksRootProps> = ({
   className,

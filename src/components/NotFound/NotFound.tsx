@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage } from "react-intl";
 
 import { Link } from "@/ui/Link";
@@ -7,7 +7,7 @@ import { Link } from "@/ui/Link";
 import { LabelBar } from "../LabelBar";
 import styles from "./NotFound.module.css";
 
-export type NotFoundProps = ComponentPropsWithoutRef<"div">;
+export type NotFoundProps = Omit<ComponentProps<"div">, "children">;
 
 const NotFound: React.FC<NotFoundProps> = ({ className, ...props }) => {
   return (

@@ -9,7 +9,7 @@ const meta = preview.meta({
   parameters: { layout: "padded" },
   args: {
     lang: "css",
-    code: `/* follows the OS until the user picks a theme */
+    children: `/* follows the OS until the user picks a theme */
 :root {
   color-scheme: light dark;
   --surface-page: light-dark(#f3ede1, #1a1713);
@@ -21,13 +21,13 @@ const meta = preview.meta({
 export const Css = meta.story({});
 
 export const Html = meta.story({
-  args: { lang: "html", code: `<html lang="en" data-theme-mode="dark">` },
+  args: { lang: "html", children: `<html lang="en" data-theme-mode="dark">` },
 });
 
 export const Tsx = meta.story({
   args: {
     lang: "tsx",
-    code: `// the server reads the cookie, so the first render is right
+    children: `// the server reads the cookie, so the first render is right
 export default async function RootLayout({ children }: PropsWithChildren) {
   const choice = await getPreference(themeMode);
 
@@ -42,5 +42,5 @@ export default async function RootLayout({ children }: PropsWithChildren) {
 
 /** Without a \`lang\` the code has one color. */
 export const PlainText = meta.story({
-  args: { lang: undefined, code: "pnpm sb:dev" },
+  args: { lang: undefined, children: "pnpm sb:dev" },
 });

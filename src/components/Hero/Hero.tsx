@@ -1,10 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 import DorkaIcon from "@/icons/DorkaIcon";
 import ShapeIcon, { type Shape } from "@/icons/ShapeIcon";
+
 import { LabelBar } from "../LabelBar";
 import styles from "./Hero.module.css";
 import PokeButton, { type PokeButtonProps } from "./PokeButton";
@@ -19,7 +20,7 @@ const SHAPES: (Pick<PokeButtonProps, "angle" | "color"> & {
   { shape: "stripes", color: "blue", angle: -6 },
 ];
 
-export type HeroProps = Omit<ComponentPropsWithoutRef<"section">, "children">;
+export type HeroProps = Omit<ComponentProps<"section">, "children">;
 
 const Hero: React.FC<HeroProps> = ({ className, ...props }) => {
   const intl = useIntl();

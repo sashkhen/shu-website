@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import data from "@/constants/data.json";
@@ -12,7 +12,7 @@ import { LogoLink } from "../LogoLink";
 import { ThemeToggle } from "../ThemeToggle";
 import styles from "./Header.module.css";
 
-export type HeaderProps = ComponentPropsWithoutRef<"header">;
+export type HeaderProps = Omit<ComponentProps<"header">, "children">;
 
 const Header: React.FC<HeaderProps> = ({ className, ...props }) => {
   const intl = useIntl();

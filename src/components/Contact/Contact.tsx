@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import data from "@/constants/data.json";
@@ -17,7 +17,7 @@ const LINKS = [
   { label: "CV", href: data.contact.cv },
 ];
 
-export type ContactProps = Omit<ComponentPropsWithoutRef<"div">, "children">;
+export type ContactProps = Omit<ComponentProps<"div">, "children">;
 
 const Contact: React.FC<ContactProps> = ({ className, ...props }) => {
   const intl = useIntl();

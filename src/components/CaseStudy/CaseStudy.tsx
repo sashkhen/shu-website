@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage } from "react-intl";
 
 import ShapeIcon, { type Shape } from "@/icons/ShapeIcon";
@@ -14,7 +14,7 @@ const FACTS: { id: string; shape: Shape; color: string }[] = [
   { id: "caseStudy.fact.build", shape: "cross", color: "orange" },
 ];
 
-export type CaseStudyProps = Omit<ComponentPropsWithoutRef<"div">, "children">;
+export type CaseStudyProps = Omit<ComponentProps<"div">, "children">;
 
 const CaseStudy: React.FC<CaseStudyProps> = ({ className, ...props }) => {
   return (

@@ -1,14 +1,12 @@
 import clsx from "clsx";
-import { type ComponentPropsWithoutRef, Fragment } from "react";
+import { type ComponentProps, Fragment } from "react";
 
 import styles from "./CodeBlock.module.css";
 import { bg, type CodeLang, fg, highlight } from "./highlighter";
 
-export type CodeBlockProps = Omit<
-  ComponentPropsWithoutRef<"pre">,
-  "children"
-> & {
-  code: string;
+export type CodeBlockProps = ComponentProps<"pre"> & {
+  /** The code, as one string: `{`…`}` keeps its line breaks. */
+  children: string;
   /** Without one, the code isn't highlighted. */
   lang?: CodeLang;
 };
@@ -18,7 +16,7 @@ export type CodeBlockProps = Omit<
  * component, the whole highlighter would be sent to the browser.
  */
 const CodeBlock: React.FC<CodeBlockProps> = ({
-  code,
+  children,
   lang = "text",
   className,
   style,
@@ -33,7 +31,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
       {...props}
     >
       <code className={styles.code}>
-        {highlight(code.trimEnd(), lang).map((line, i) => (
+        {highlight(children.trimEnd(), lang).map((line, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: the code never changes
           <Fragment key={i}>
             {i > 0 ? "\n" : null}

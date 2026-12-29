@@ -54,6 +54,14 @@ Components live in two places:
 
 `src/components/` can import from `src/ui/`, never the other way round (Biome checks it). The one exception is `Link`, which reads its "(opens in new tab)" text from the translations.
 
+Components accept every native prop of the element they render, and pass on the ones they don't use:
+
+- props they set themselves, like `type` or `aria-label`, are defaults the caller can override
+- `className` and `style` are merged with the component's own
+- event handlers run after the component's own
+
+Type them with `ComponentProps<"div">`, which includes `ref`. Leave a prop out with `Omit` only when it can't work: `children`, for a component that draws its own content. For any other prop, say why in a comment.
+
 Import each by its own path, with the alias: `@/ui/Button`, `@/components/Header`.
 
 To generate a new UI kit component, with a story, run:

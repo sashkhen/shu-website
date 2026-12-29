@@ -1,12 +1,14 @@
 import type { MDXComponents } from "mdx/types";
 import { cacheLife } from "next/cache";
-import type { ComponentPropsWithoutRef, ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 
 import { CodeBlock, type CodeBlockProps, type CodeLang } from "@/ui/CodeBlock";
 import { Link } from "@/ui/Link";
 
 // the highlighter reads the clock, which Next only allows in cached components
-async function CachedCodeBlock(props: Pick<CodeBlockProps, "code" | "lang">) {
+async function CachedCodeBlock(
+  props: Pick<CodeBlockProps, "children" | "lang">
+) {
   "use cache";
   cacheLife("max");
 
@@ -32,14 +34,15 @@ const components: MDXComponents = {
   // MDX renders a fenced block as <pre><code className="language-css">
   pre: ({ children }) => {
     const { className, children: code } = (
-      children as ReactElement<ComponentPropsWithoutRef<"code">>
+      children as ReactElement<ComponentProps<"code">>
     ).props;
 
     return (
       <CachedCodeBlock
-        code={String(code)}
         lang={className?.replace("language-", "") as CodeLang | undefined}
-      />
+      >
+        {String(code)}
+      </CachedCodeBlock>
     );
   },
 };

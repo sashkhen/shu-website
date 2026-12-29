@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 
 import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 
 import styles from "./AppLayout.module.css";
 
-type BaseProps = ComponentPropsWithoutRef<"div">;
+type BaseProps = ComponentProps<"div">;
 
 type AppLayoutProps = BaseProps & {};
 

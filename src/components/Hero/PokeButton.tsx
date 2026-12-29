@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { type ComponentPropsWithoutRef, useState } from "react";
+import { type ComponentProps, useState } from "react";
 
 import styles from "./PokeButton.module.css";
 
@@ -9,7 +9,7 @@ const COLORS = ["orange", "yellow", "green", "blue", "purple", "pink"] as const;
 
 const TURN = 45;
 
-export type PokeButtonProps = ComponentPropsWithoutRef<"button"> & {
+export type PokeButtonProps = ComponentProps<"button"> & {
   "aria-label": string;
   /** The color before the first poke. */
   color: (typeof COLORS)[number];

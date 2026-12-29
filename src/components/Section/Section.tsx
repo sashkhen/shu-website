@@ -1,12 +1,12 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { FormattedMessage } from "react-intl";
 
 import ShapeIcon, { type Shape } from "@/icons/ShapeIcon";
 
 import styles from "./Section.module.css";
 
-export type SectionProps = ComponentPropsWithoutRef<"section"> & {
+export type SectionProps = ComponentProps<"section"> & {
   id: string;
   number: string;
   /** Message id of the title in the label. */

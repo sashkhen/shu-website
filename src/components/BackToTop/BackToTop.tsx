@@ -10,11 +10,12 @@ import { Button, type ButtonProps } from "@/ui/Button";
 
 import styles from "./BackToTop.module.css";
 
-export type BackToTopProps = ButtonProps & {};
+export type BackToTopProps = ButtonProps;
 
 const BackToTop: React.FC<BackToTopProps> = ({
   className,
   onClick,
+  children = <ArrowIcon direction="up" strokeWidth={1.75} />,
   ...props
 }) => {
   const intl = useIntl();
@@ -43,7 +44,7 @@ const BackToTop: React.FC<BackToTopProps> = ({
       }}
       {...props}
     >
-      <ArrowIcon direction="up" strokeWidth={1.75} />
+      {children}
     </Button>
   );
 };

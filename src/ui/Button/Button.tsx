@@ -4,6 +4,8 @@ import clsx from "clsx";
 import styles from "./Button.module.css";
 
 export type ButtonProps = BaseButton.Props & {
+  /** A string only: `clsx` ignores the function Base UI also accepts. */
+  className?: string;
   size?: "small" | "medium" | "large";
   shape?: "rounded" | "circle";
 };
