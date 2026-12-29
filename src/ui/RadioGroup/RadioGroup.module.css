@@ -2,7 +2,6 @@
   .root {
     --radio-text-width: calc(var(--radio-group-height) * 0.75 + 1.5rem);
     --radio-text-padding: calc(var(--radio-group-height) * 0.25);
-    --radio-icon-width: calc(var(--radio-group-height) * 0.75 + 0.5rem);
     --radio-icon-size: calc(var(--radio-group-height) * 0.25 + 0.375rem);
 
     position: relative;
@@ -22,7 +21,7 @@
       top: 0;
       width: var(--indicator-width, 0);
       height: var(--indicator-height, 0);
-      border-radius: var(--control-radius-inner);
+      border-radius: var(--control-radius);
       background-color: var(--surface-accent);
       transform: translate(var(--indicator-left, 0), var(--indicator-top, 0));
 
@@ -68,7 +67,7 @@
     justify-content: center;
     min-width: var(--radio-text-width);
     padding-inline: var(--radio-text-padding);
-    border-radius: var(--control-radius-inner);
+    border-radius: var(--control-radius);
     color: var(--text-body);
     font: var(--type-small);
     letter-spacing: var(--tracking-caps);
@@ -79,7 +78,10 @@
 
     &:empty,
     &[aria-label] {
-      min-width: var(--radio-icon-width);
+      min-width: 0;
+      /* Safari needs the height to work out the width */
+      height: 100%;
+      aspect-ratio: 1;
       padding-inline: 0;
       font-family: system-ui;
       font-size: 1rem;
@@ -138,7 +140,9 @@
 
   @media (width < 768px) {
     .radio:has(.icon) {
-      min-width: var(--radio-icon-width);
+      min-width: 0;
+      height: 100%;
+      aspect-ratio: 1;
       padding-inline: 0;
     }
 

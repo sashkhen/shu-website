@@ -6,7 +6,7 @@
     font-variant-ligatures: none;
     /* code needs more air than a label */
     line-height: 1.5rem;
-    border-radius: var(--control-radius);
+    border-radius: var(--tile-radius);
     overflow-x: auto;
 
     &:focus-visible {

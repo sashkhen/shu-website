@@ -35,7 +35,6 @@ const BackToTop: React.FC<BackToTopProps> = ({
       className={clsx(styles.root, className)}
       data-hidden={!visible || undefined}
       size="large"
-      shape="circle"
       aria-label={label}
       title={label}
       onClick={(e) => {

@@ -19,10 +19,9 @@ export const Text = meta.story({
   },
 });
 
-/** A single icon. `aria-label` names the button, the icon is hidden. */
+/** A single icon. `aria-label` names the button and makes it a circle. */
 export const Icon = meta.story({
   args: {
-    shape: "circle",
     size: "large",
     "aria-label": "Back to top",
     children: <ArrowIcon direction="up" strokeWidth={1.75} />,
@@ -37,12 +36,7 @@ export const Sizes = meta.story({
           <Button {...args} size={size}>
             {size}
           </Button>
-          <Button
-            {...args}
-            size={size}
-            shape="circle"
-            aria-label={`Back to top, ${size}`}
-          >
+          <Button {...args} size={size} aria-label={`Back to top, ${size}`}>
             <ArrowIcon direction="up" strokeWidth={1.75} />
           </Button>
         </div>

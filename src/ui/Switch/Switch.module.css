@@ -38,7 +38,7 @@
     display: block;
     height: 100%;
     aspect-ratio: 1;
-    border-radius: var(--control-radius-inner);
+    border-radius: var(--control-radius);
     background-color: var(--text-body);
 
     @media (prefers-reduced-motion: no-preference) {

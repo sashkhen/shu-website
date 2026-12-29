@@ -50,8 +50,10 @@
     --control-height-lg: 3.5rem;
     --control-border: 0.125rem;
     --control-gap: 0.125rem;
-    --control-radius: 0.75rem;
-    --control-radius-inner: 0.5rem;
+    --control-radius: 999px;
+
+    /* larger blocks: code, game tiles */
+    --tile-radius: 0.75rem;
 
     /* page layout */
     --page-width: 92rem;

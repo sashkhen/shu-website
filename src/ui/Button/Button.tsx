@@ -7,12 +7,14 @@ export type ButtonProps = BaseButton.Props & {
   /** A string only: `clsx` ignores the function Base UI also accepts. */
   className?: string;
   size?: "small" | "medium" | "large";
-  shape?: "rounded" | "circle";
 };
 
+/**
+ * Text, or a single icon with an `aria-label`, which makes it a circle. Extra
+ * words for screen readers on a text button go in `sr-only` text instead.
+ */
 const Button: React.FC<ButtonProps> = ({
   size = "medium",
-  shape = "rounded",
   className,
   ...props
 }) => {
@@ -20,7 +22,6 @@ const Button: React.FC<ButtonProps> = ({
     <BaseButton
       className={clsx(styles.root, className)}
       data-size={size}
-      data-shape={shape}
       {...props}
     />
   );
