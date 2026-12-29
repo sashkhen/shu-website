@@ -27,8 +27,8 @@ const generateCssVars = () =>
       "--dot-opacity": getRandomNum(40, 80) / 100,
       "--dot-duration": `${getRandomNum(10, 100)}s`,
       "--dot-left": `${getRandomNum(0, 100)}%`,
-      "--dot-top-start": `${getRandomNum(0, 100)}%`,
-      "--dot-top-end": `${getRandomNum(0, 100) * -1}%`,
+      "--dot-top-start": `${getRandomNum(0, 100)}cqh`,
+      "--dot-top-end": `${getRandomNum(0, 100) * -1}cqh`,
       ...Object.fromEntries(
         Array.from(Array(10), (_, i) => [
           `--dot-transform-${i + 1}`,
