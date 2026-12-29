@@ -2,7 +2,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
-import { COOKIE_OPTIONS, type Preference } from ".";
+import { cookieOptions, type Preference } from ".";
 
 export const getPreference = async <T>(preference: Preference<T>) =>
   preference.parse((await cookies()).get(preference.name)?.value);
@@ -12,6 +12,6 @@ export const setPreference = async <T>(preference: Preference<T>, value: T) => {
   (await cookies()).set(
     preference.name,
     preference.serialize(value),
-    COOKIE_OPTIONS
+    cookieOptions(preference)
   );
 };
