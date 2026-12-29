@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { FormattedMessage, useIntl } from "react-intl";
+import { useIntl } from "react-intl";
 
 import { useTheme } from "@/contexts/ThemeProvider";
 import AutoIcon from "@/icons/AutoIcon";
@@ -48,11 +48,19 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({
       data-theme-control
       {...props}
     >
-      {OPTIONS.map(({ value, labelId, icon }) => (
-        <RadioGroup.Item key={value} value={value} icon={icon}>
-          <FormattedMessage id={labelId} />
-        </RadioGroup.Item>
-      ))}
+      {OPTIONS.map(({ value, labelId, icon }) => {
+        const label = intl.formatMessage({ id: labelId });
+
+        return (
+          <RadioGroup.Item
+            key={value}
+            value={value}
+            icon={icon}
+            aria-label={label}
+            title={label}
+          />
+        );
+      })}
     </RadioGroup.Root>
   );
 };
