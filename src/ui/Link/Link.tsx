@@ -11,6 +11,9 @@ export type LinkProps = ComponentProps<typeof NextLink> & {
   arrow?: "right" | "up-right";
 };
 
+// word joiner: keeps the arrow on the line of its word and the punctuation after it
+const NO_BREAK = "\u2060";
+
 const Link: React.FC<LinkProps> = ({
   arrow,
   className,
@@ -26,12 +29,16 @@ const Link: React.FC<LinkProps> = ({
     >
       {children}
       {arrow ? (
-        <ArrowIcon
-          className={styles.arrow}
-          direction={arrow}
-          strokeWidth={2}
-          data-direction={arrow}
-        />
+        <span className={styles.noBreak} aria-hidden="true">
+          {NO_BREAK}
+          <ArrowIcon
+            className={styles.arrow}
+            direction={arrow}
+            strokeWidth={2}
+            data-direction={arrow}
+          />
+          {NO_BREAK}
+        </span>
       ) : null}
       {target === "_blank" ? (
         <span className="sr-only">

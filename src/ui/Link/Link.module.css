@@ -12,6 +12,10 @@
     }
   }
 
+  .noBreak {
+    white-space: nowrap;
+  }
+
   .arrow {
     display: inline-block;
     width: 0.8em;
