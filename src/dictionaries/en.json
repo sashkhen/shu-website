@@ -59,6 +59,21 @@
   "notFound.back": {
     "defaultMessage": "Return Home"
   },
+  "error.title": {
+    "defaultMessage": "Oops"
+  },
+  "error.text": {
+    "defaultMessage": "Something broke"
+  },
+  "error.hint": {
+    "defaultMessage": "It's not you, it's my code. Trying again might help."
+  },
+  "error.retry": {
+    "defaultMessage": "Try again"
+  },
+  "error.home": {
+    "defaultMessage": "Return Home"
+  },
   "hero.label": {
     "defaultMessage": "Intro"
   },
