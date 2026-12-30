@@ -12,22 +12,31 @@ export type Preference<T> = {
   name: string;
   parse: (raw: string | undefined) => T | undefined;
   serialize: (value: T) => string;
+  /** How long it is kept, in seconds. A year by default. */
+  maxAge?: number;
 };
 
-export const COOKIE_OPTIONS = {
+const COOKIE_OPTIONS = {
   path: "/",
   maxAge: 60 * 60 * 24 * 365,
   sameSite: "lax",
 } as const;
 
+export const cookieOptions = <T>({ maxAge }: Preference<T>) => ({
+  ...COOKIE_OPTIONS,
+  maxAge: maxAge ?? COOKIE_OPTIONS.maxAge,
+});
+
 /** A preference that is one of a fixed set of strings. */
 export const oneOf = <const T extends string>(
   name: string,
-  values: readonly T[]
+  values: readonly T[],
+  options?: Pick<Preference<T>, "maxAge">
 ): Preference<T> => ({
   name,
   parse: (raw) => values.find((value) => value === raw),
   serialize: (value) => value,
+  ...options,
 });
 
 /** Reads a preference from submitted form data – the field name is the cookie name. */

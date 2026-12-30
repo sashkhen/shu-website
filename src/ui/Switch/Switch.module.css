@@ -1,0 +1,62 @@
+@layer components {
+  .root {
+    --switch-height: var(--control-height-sm);
+    --switch-width: calc(var(--switch-height) * 1.75);
+
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    padding: var(--control-gap);
+    border: var(--control-border) solid var(--foreground);
+    border-radius: var(--control-radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease-out;
+
+    &[data-checked] {
+      background-color: var(--surface-accent);
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+      }
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: var(--focus-offset);
+    }
+  }
+
+  .thumb {
+    display: block;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--control-radius);
+    background-color: var(--text-body);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.2s ease-out;
+    }
+
+    /* transform, because withoutTransitions only lets transform and opacity animate */
+    &[data-checked] {
+      transform: translateX(calc(var(--switch-width) - var(--switch-height)));
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+
+      &[data-checked] {
+        background-color: HighlightText;
+      }
+    }
+  }
+}

@@ -1,9 +1,0 @@
-@layer components {
-  .root {
-    color: inherit;
-  }
-
-  .heading {
-    margin-bottom: 4rem;
-  }
-}

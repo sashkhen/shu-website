@@ -1,17 +1,223 @@
 @layer components {
   .root {
-    min-height: 100%;
-    display: grid;
-    align-items: center;
+    position: relative;
+    padding-block: 4.5rem 7.5rem;
 
     @media (width >= 768px) {
-      br {
-        display: none;
+      padding-block: 6.5rem 8.75rem;
+    }
+  }
+
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    max-width: 55rem;
+    margin-inline: auto;
+
+    /* the shapes spread over the whole section instead */
+    @media (width >= 1280px) {
+      position: static;
+    }
+  }
+
+  .greeting {
+    grid-column: 1 / -1;
+    margin: 0 0 0.5rem 0.25rem;
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    justify-self: start;
+    color: var(--text-display);
+    font: var(--type-display);
+    text-transform: uppercase;
+  }
+
+  .letter {
+    display: inline-block;
+
+    &:nth-child(5n + 1) {
+      --letter-color: var(--color-orange);
+    }
+
+    &:nth-child(5n + 2) {
+      --letter-color: var(--color-yellow);
+    }
+
+    &:nth-child(5n + 3) {
+      --letter-color: var(--color-green);
+    }
+
+    &:nth-child(5n + 4) {
+      --letter-color: var(--color-purple);
+    }
+
+    &:nth-child(5n + 5) {
+      --letter-color: var(--color-pink);
+    }
+
+    /* not limited to a mouse: a tap makes the letter hop too */
+    &:hover {
+      color: var(--letter-color);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.35s var(--ease-bounce),
+        color 0.2s;
+
+      &:hover {
+        transform: translateY(-0.06em) rotate(-5deg);
       }
     }
   }
 
-  .text {
-    margin-top: 3rem;
+  .tagline {
+    grid-column: 1 / -1;
+    margin: 1.5rem 0 0 0.25rem;
+    color: var(--text-muted);
+    text-wrap: balance;
+
+    @media (width >= 768px) {
+      grid-column: 1 / 7;
+    }
+  }
+
+  .dorka {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 7rem;
+    margin-top: 1.5rem;
+
+    @media (width >= 768px) {
+      grid-column: 7 / 9;
+      justify-self: start;
+    }
+
+    @media (width >= 1280px) {
+      position: relative;
+      top: -4rem;
+      left: 8rem;
+    }
+  }
+
+  .role {
+    --bar-start: 1.5rem;
+    --bar-end: -0.75rem;
+
+    grid-column: 1 / -1;
+    justify-self: end;
+    /* the bar ends at the edge, not the text */
+    margin: 2rem calc(-1 * var(--bar-end)) 0 0;
+    font: var(--type-title-lg);
+    text-transform: uppercase;
+
+    @media (width >= 768px) {
+      --bar-end: -1.5rem;
+    }
+
+    @media (width >= 1024px) {
+      --bar-start: 3rem;
+      --bar-end: -2.25rem;
+    }
+  }
+
+  /*
+   * Below 1280px there's no room beside the stage, so the shapes sit in its
+   * empty spots.
+   */
+  .shape {
+    position: absolute;
+  }
+
+  .square {
+    bottom: 9.5rem;
+    left: 0.75rem;
+    width: 2.75rem;
+
+    @media (width >= 768px) {
+      top: 1rem;
+      bottom: auto;
+      left: 60%;
+      width: 3.5rem;
+    }
+
+    @media (width >= 1280px) {
+      top: 4rem;
+      left: 2%;
+    }
+  }
+
+  .ring {
+    top: -3.25rem;
+    right: 0.25rem;
+    width: 3.25rem;
+
+    @media (width >= 768px) {
+      top: -0.5rem;
+      right: 0;
+      width: 5.5rem;
+    }
+
+    @media (width >= 1280px) {
+      top: 3rem;
+      right: 22%;
+    }
+  }
+
+  .cross {
+    bottom: -5.5rem;
+    left: 1.5rem;
+    width: 3.5rem;
+
+    @media (width >= 768px) {
+      bottom: 0.5rem;
+      left: 0;
+      width: 5rem;
+    }
+
+    @media (width >= 1280px) {
+      top: 30rem;
+      bottom: auto;
+      left: 5%;
+    }
+  }
+
+  .triangle {
+    bottom: 7.25rem;
+    right: 0.75rem;
+    width: 3.25rem;
+
+    @media (width >= 768px) {
+      top: 11rem;
+      bottom: auto;
+      right: 2.5rem;
+      width: 5rem;
+    }
+
+    @media (width >= 1280px) {
+      top: 15rem;
+      right: 1%;
+    }
+  }
+
+  .stripes {
+    right: 2rem;
+    bottom: -6rem;
+    width: 5rem;
+
+    @media (width >= 768px) {
+      right: auto;
+      bottom: -7.75rem;
+      left: 6rem;
+      width: 7rem;
+    }
+
+    @media (width >= 1280px) {
+      bottom: 2rem;
+      left: 22%;
+    }
   }
 }

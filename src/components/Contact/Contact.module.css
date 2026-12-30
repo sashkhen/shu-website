@@ -1,0 +1,47 @@
+@layer components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.25rem;
+  }
+
+  .title {
+    color: var(--text-display);
+    font: var(--type-display);
+    text-transform: uppercase;
+  }
+
+  .email {
+    align-self: flex-end;
+    margin: 1.25rem 0.75rem 0 0;
+    font: var(--type-title-md);
+    text-decoration: none;
+
+    &:focus-visible {
+      --bar-angle: -1deg;
+      --bar-stretch: 1.08;
+
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: 1rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        /* the same angle as the text */
+        --bar-angle: -1deg;
+        --bar-stretch: 1.08;
+      }
+    }
+
+    @media (width >= 768px) {
+      --bar-start: 2.5rem;
+      --bar-end: -2rem;
+
+      margin-right: 2rem;
+    }
+  }
+
+  .links {
+    margin-top: 2.5rem;
+  }
+}

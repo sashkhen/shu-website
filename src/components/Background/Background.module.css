@@ -2,17 +2,19 @@
   .root {
     position: absolute;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
     overflow: hidden;
     min-height: 100vh;
+    /* the dots travel in cqh, a share of this height */
+    container-type: size;
 
-    :root[data-theme-variant="plain"] & {
-      --dot-color-1: var(--color-yellow);
-      --dot-color-2: var(--color-orange);
-      --dot-color-3: var(--color-green);
-      --dot-color-4: var(--color-violet);
-      --dot-color-5: var(--color-blue);
-    }
+    --dot-color-1: var(--color-yellow);
+    --dot-color-2: var(--color-orange);
+    --dot-color-3: var(--color-green);
+    --dot-color-4: var(--color-purple);
+    --dot-color-5: var(--color-blue);
+    --dot-color-6: var(--color-pink);
 
     @media (prefers-reduced-motion: reduce) {
       display: none;
@@ -24,59 +26,56 @@
     top: calc(var(--dot-top-start) + 100vh);
     left: var(--dot-left);
     display: block;
-    width: 0;
-    height: 0;
+    width: var(--dot-size);
+    height: var(--dot-size);
     opacity: 0;
     animation: dot-animation var(--dot-duration) linear infinite;
 
-    /* disc */
-    :root[data-theme-variant="purple"] & {
+    /* circle */
+    &:nth-child(3n + 1) {
       border-radius: 50%;
-      background-color: var(--dot-color);
+      border: var(--dot-border-width) solid var(--dot-color);
     }
 
-    :root:not([data-theme-variant="purple"]) & {
-      /* circle */
-      &:nth-child(3n + 1) {
-        border-radius: 50%;
-        border: var(--dot-border-width) solid var(--dot-color);
+    /* square */
+    &:nth-child(3n + 2) {
+      border: var(--dot-border-width) solid var(--dot-color);
+    }
+
+    /* cross */
+    &:nth-child(3n + 3) {
+      background-color: transparent;
+
+      &::before,
+      &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: var(--dot-border-width);
+        background-color: var(--dot-color);
       }
 
-      /* square */
-      &:nth-child(3n + 2) {
-        border: var(--dot-border-width) solid var(--dot-color);
+      &::before {
+        transform: rotate(45deg);
       }
 
-      /* cross */
-      &:nth-child(3n + 3) {
-        background-color: transparent;
-
-        &::before,
-        &::after {
-          content: "";
-          display: block;
-          position: absolute;
-          inset: 0;
-          width: var(--dot-border-width);
-          background-color: var(--dot-color);
-          border-radius: 0.25rem;
-        }
-
-        &::before {
-          transform: rotate(45deg);
-        }
-
-        &::after {
-          transform: rotate(-45deg);
-        }
+      &::after {
+        transform: rotate(-45deg);
       }
     }
   }
 
+  /* only transforms and opacity: anything else is laid out again on every frame */
   @keyframes dot-animation {
+    0% {
+      opacity: 0;
+      scale: 0;
+      translate: 0 0;
+    }
+
     10% {
-      width: var(--dot-size);
-      height: var(--dot-size);
+      scale: 1;
       opacity: var(--dot-opacity);
       transform: var(--dot-transform-1);
     }
@@ -114,7 +113,9 @@
     }
 
     100% {
-      top: var(--dot-top-end);
+      opacity: 0;
+      scale: 0;
+      translate: 0 calc(var(--dot-top-end) - var(--dot-top-start) - 100vh);
       transform: var(--dot-transform-10);
     }
   }

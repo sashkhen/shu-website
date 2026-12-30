@@ -30,6 +30,16 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "correctness": {
+        "noRestrictedElements": {
+          "level": "error",
+          "options": {
+            "elements": {
+              "svg": "Use the Svg component from src/icons, see Icons in the README."
+            }
+          }
+        }
+      },
       "a11y": {
         "noLabelWithoutControl": {
           "level": "error",
@@ -42,6 +52,45 @@
       "react": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "**/*.svg",
+        "src/icons/Svg.tsx",
+        "src/app/opengraph-image.tsx"
+      ],
+      "linter": {
+        "rules": { "correctness": { "noRestrictedElements": "off" } }
+      }
+    },
+    {
+      "includes": ["src/ui/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "**/app/**",
+                      "**/components/**",
+                      "**/constants/**",
+                      "**/contexts/**",
+                      "**/layouts/**",
+                      "**/user-preferences/**"
+                    ],
+                    "message": "The UI kit doesn't know about the site: pass it through props."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "enabled": true,
     "actions": {

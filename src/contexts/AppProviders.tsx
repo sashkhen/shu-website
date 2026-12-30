@@ -8,16 +8,6 @@ const appDefaultRichTextElements: IntlConfig["defaultRichTextElements"] = {
   code: (chunks: React.ReactNode[]) => (
     <code key={chunks.join()}>{chunks}</code>
   ),
-  emoji: (chunks: React.ReactNode[]) => (
-    <span key={chunks.join()} className="emoji">
-      {chunks}
-    </span>
-  ),
-  mistake: (chunks: React.ReactNode[]) => (
-    <span key={chunks.join()} className="mistake">
-      {chunks}
-    </span>
-  ),
 };
 
 const AppProviders: React.FC<PropsWithChildren & { intl: IntlConfig }> = ({

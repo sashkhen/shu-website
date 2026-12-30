@@ -5,7 +5,7 @@ import data from "./data.json";
 export const METADATA = {
   title: data.name,
   shortName: data.contact.username,
-  description: data.position,
+  description: `${data.position} building web apps people use every day. React and TypeScript since 2016.`,
   authors: [
     {
       name: data.name,

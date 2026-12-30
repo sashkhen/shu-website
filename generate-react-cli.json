@@ -17,6 +17,20 @@
         "style": "templates/component/TemplateName.module.css"
       }
     },
+    "ui": {
+      "path": "src/ui",
+      "withIndex": true,
+      "withLazy": false,
+      "withStory": true,
+      "withStyle": true,
+      "withTest": false,
+      "customTemplates": {
+        "index": "templates/component/index.ts",
+        "component": "templates/component/TemplateName.tsx",
+        "style": "templates/component/TemplateName.module.css",
+        "story": "templates/component/TemplateName.stories.tsx"
+      }
+    },
     "layout": {
       "path": "src/layouts",
       "withIndex": true,

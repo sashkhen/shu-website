@@ -1,0 +1,16 @@
+@layer components {
+  .root {
+    max-width: 68rem;
+    margin-top: 1.25rem;
+    font: var(--type-title-md);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .shape {
+    width: 0.7em;
+    height: 0.7em;
+    /* centered on the capital letters */
+    vertical-align: calc((1cap - 0.7em) / 2);
+  }
+}

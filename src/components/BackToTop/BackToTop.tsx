@@ -5,15 +5,17 @@ import { useEffect, useState } from "react";
 import { useIntl } from "react-intl";
 
 import useOnScroll from "@/hooks/useOnScroll";
+import ArrowIcon from "@/icons/ArrowIcon";
+import { Button, type ButtonProps } from "@/ui/Button";
 
-import { Button, type ButtonProps } from "../Button";
 import styles from "./BackToTop.module.css";
 
-export type BackToTopProps = ButtonProps & {};
+export type BackToTopProps = ButtonProps;
 
 const BackToTop: React.FC<BackToTopProps> = ({
   className,
   onClick,
+  children = <ArrowIcon direction="up" strokeWidth={1.75} />,
   ...props
 }) => {
   const intl = useIntl();
@@ -32,17 +34,20 @@ const BackToTop: React.FC<BackToTopProps> = ({
     <Button
       className={clsx(styles.root, className)}
       data-hidden={!visible || undefined}
-      size="medium"
-      shape="circle"
+      size="large"
       aria-label={label}
       title={label}
       onClick={(e) => {
         window.scrollTo(0, 0);
+        // the button hides at the top and would leave focus at the end of the page
+        document
+          .querySelector<HTMLElement>("header a")
+          ?.focus({ preventScroll: true });
         onClick?.(e);
       }}
       {...props}
     >
-      ☝️
+      {children}
     </Button>
   );
 };

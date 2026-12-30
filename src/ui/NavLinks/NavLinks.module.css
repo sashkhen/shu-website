@@ -1,0 +1,68 @@
+@layer components {
+  .root {
+    font: var(--type-label);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    height: 2.75rem;
+    white-space: nowrap;
+
+    a {
+      /* keeps the bar above the header background */
+      z-index: 0;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -0.25rem -0.5rem -0.25rem 0.25rem;
+        z-index: -1;
+        background-color: var(--surface-accent);
+        transform: rotate(var(--bar-angle)) scaleX(0);
+        transform-origin: left center;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: transform 0.2s ease-out;
+        }
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          text-decoration-thickness: 1px;
+
+          &::before {
+            transform: rotate(var(--bar-angle));
+          }
+        }
+      }
+
+      &:focus-visible {
+        text-decoration-thickness: 1px;
+
+        &::before {
+          transform: rotate(var(--bar-angle));
+        }
+      }
+    }
+
+    /* a bigger tap area without a bigger focus ring */
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 50% -0.375rem auto;
+      z-index: -1;
+      height: 2.75rem;
+      transform: translateY(-50%);
+    }
+  }
+}

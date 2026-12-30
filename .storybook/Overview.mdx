@@ -1,0 +1,29 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Overview" />
+
+# shu-website
+
+The components behind [sashkhen.me](https://sashkhen.me), the portfolio of Sasha Diachenko. It's built with Next.js, React and TypeScript, on top of [Base UI](https://base-ui.com), and styled with CSS Modules.
+
+## What's here
+
+- **[Typography](?path=/docs/typography--docs)** – the text styles, and where each one is used.
+- **[Icons](?path=/docs/icons-all-icons--docs)** – every icon, and the props they share. Import each from `@/icons/<IconName>`.
+- **UI** – the reusable kit, like [Button](?path=/docs/ui-button--docs) and [RadioGroup](?path=/docs/ui-radiogroup--docs). These components get everything through props and know nothing about this site. Import each from `@/ui/<ComponentName>`.
+- **Components** – the parts of this site, like [Header](?path=/docs/components-header--docs) and [Section](?path=/docs/components-section--docs). They can use the theme, translations and site data. Import each from `@/components/<ComponentName>`.
+
+Components can use the UI kit, never the other way round.
+
+## Reading a component
+
+- **Docs** lists the props, with controls to change them live, and every story with its code.
+- **Mode** in the toolbar switches between light, dark and system. Check both light and dark.
+- **Accessibility**, in the panel under a story, lists the problems found by axe.
+- **Interactions**, in the same panel, shows the story's checks, if it has any.
+
+## Good to know
+
+- Colors, fonts and control sizes are CSS variables in `src/app/globals.css`. Use those, not fixed values.
+- UI components keep the names and props of the Base UI components they wrap, so [its docs](https://base-ui.com/react/overview/quick-start) apply here too.
+- `pnpm gen:ui <ComponentName>` creates a UI component with a starter story. The README has the rest.

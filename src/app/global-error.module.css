@@ -1,0 +1,59 @@
+@layer components {
+  .root {
+    /* the app's fonts are loaded by the root layout, which crashed */
+    --font-anton: Impact;
+    --font-jetbrains-mono: ui-monospace;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: var(--page-gutter);
+    text-align: center;
+  }
+
+  .title {
+    font: var(--type-title-md);
+    text-transform: uppercase;
+
+    /* focused by code only, it isn't a control */
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .hint {
+    margin-top: 1rem;
+    color: var(--text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .button {
+    height: var(--control-height-md);
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--control-radius);
+    background-color: var(--surface-accent);
+    color: var(--text-body);
+    font: var(--type-label);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .button:focus-visible,
+  .link:focus-visible {
+    outline: var(--focus-width) solid var(--foreground);
+    outline-offset: var(--focus-offset);
+  }
+}

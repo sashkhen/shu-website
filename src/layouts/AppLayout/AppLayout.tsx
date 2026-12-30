@@ -1,37 +1,31 @@
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { BackToTop } from "@/components/BackToTop";
-import { LogoLink } from "@/components/LogoLink";
-import { Navigation } from "@/components/Navigation";
-import { ThemeModeButton } from "@/components/ThemeModeButton";
-import { ThemeVariantButton } from "@/components/ThemeVariantButton";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 
 import styles from "./AppLayout.module.css";
 
-type BaseProps = ComponentPropsWithoutRef<"div">;
+type BaseProps = ComponentProps<"div">;
 
-type AppLayoutProps = BaseProps & {};
+type AppLayoutProps = BaseProps & {
+  callouts?: ReactNode;
+};
 
 const AppLayout: React.FC<AppLayoutProps> = ({
+  callouts,
   children,
   className,
   ...props
 }) => {
   return (
     <div className={clsx(styles.root, className)} {...props}>
-      <header className={styles.header} data-sticky="true">
-        <div className={clsx(styles.content, styles.navigation)}>
-          <LogoLink className={styles.logo} />
-          <Navigation />
-        </div>
-      </header>
-      <main className={clsx(styles.main, styles.content)}>{children}</main>
-      <div className={styles.actions}>
-        <BackToTop raised />
-        <ThemeModeButton raised />
-        <ThemeVariantButton raised />
-      </div>
+      <div>{callouts}</div>
+      <Header />
+      <main className={styles.main}>{children}</main>
+      <Footer />
+      <BackToTop className={styles.backToTop} />
     </div>
   );
 };

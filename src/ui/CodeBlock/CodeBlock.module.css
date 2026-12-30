@@ -1,0 +1,26 @@
+@layer components {
+  .root {
+    padding: 1rem;
+    font: var(--type-label);
+    /* JetBrains Mono joins characters like === into one symbol */
+    font-variant-ligatures: none;
+    /* code needs more air than a label */
+    line-height: 1.5rem;
+    border-radius: var(--tile-radius);
+    overflow-x: auto;
+
+    &:focus-visible {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: var(--focus-offset);
+    }
+
+    @media (width >= 768px) {
+      padding: 1.5rem;
+    }
+  }
+
+  .code {
+    background: none;
+    font: inherit;
+  }
+}

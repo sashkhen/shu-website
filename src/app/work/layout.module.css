@@ -1,0 +1,51 @@
+@layer components {
+  .root {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-block: 4rem;
+    /* longer text than elsewhere, so the lines sit further apart */
+    line-height: 1.75;
+    overflow-wrap: break-word;
+
+    @media (width >= 768px) {
+      padding-block: 6rem;
+    }
+
+    h1,
+    h2 {
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    h1 {
+      margin-bottom: 2rem;
+      font: var(--type-title-lg);
+    }
+
+    h2 {
+      margin-block: 4rem 1rem;
+      font: var(--type-title-sm);
+    }
+
+    p,
+    ul,
+    pre {
+      margin-bottom: 1.5rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+      list-style: square;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    :not(pre) > code {
+      padding: 0.125em 0.25em;
+      font: var(--type-label);
+      white-space: nowrap;
+    }
+  }
+}

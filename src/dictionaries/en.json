@@ -1,6 +1,9 @@
 {
-  "navLinks.home": {
-    "defaultMessage": "Home"
+  "navLinks.label": {
+    "defaultMessage": "Main"
+  },
+  "navLinks.work": {
+    "defaultMessage": "Work"
   },
   "navLinks.about": {
     "defaultMessage": "About"
@@ -8,11 +11,44 @@
   "navLinks.contact": {
     "defaultMessage": "Contact"
   },
+  "navLinks.cv": {
+    "defaultMessage": "CV"
+  },
   "navLinks.logo": {
     "defaultMessage": "Shu – home"
   },
+  "ukraineCallout.label": {
+    "defaultMessage": "Ukraine"
+  },
+  "ukraineCallout.text": {
+    "defaultMessage": "Support Ukraine. <link>Donate to Come Back Alive</link>"
+  },
+  "callout.close": {
+    "defaultMessage": "Close"
+  },
+  "link.newTab": {
+    "defaultMessage": "(opens in new tab)"
+  },
   "backToTop.label": {
     "defaultMessage": "Back to top"
+  },
+  "footer.copyright": {
+    "defaultMessage": "© {name}"
+  },
+  "footer.status": {
+    "defaultMessage": "Open to product roles · remote"
+  },
+  "section.label": {
+    "defaultMessage": "{number} — {title}"
+  },
+  "section.work": {
+    "defaultMessage": "Case study"
+  },
+  "section.about": {
+    "defaultMessage": "About"
+  },
+  "section.contact": {
+    "defaultMessage": "Contact"
   },
   "notFound.title": {
     "defaultMessage": "404"
@@ -23,103 +59,97 @@
   "notFound.back": {
     "defaultMessage": "Return Home"
   },
-  "email.subject": {
-    "defaultMessage": "Let's Collaborate!"
+  "error.title": {
+    "defaultMessage": "Oops"
   },
-  "email.body": {
-    "defaultMessage": "Hi Sasha,\n\nI came across your website and wanted to reach out.\n\nI would love to discuss how we could collaborate or explore potential opportunities to work together. Here's a bit about my project/idea:\n[Describe your project or idea here]\n\nLooking forward to hearing from you!\n\nBest regards,\n[Your Name]"
+  "error.text": {
+    "defaultMessage": "Something broke"
   },
-  "home.title": {
-    "defaultMessage": "Hello! {br}My name is Sasha"
+  "error.hint": {
+    "defaultMessage": "It's not you, it's my code. Trying again might help."
   },
-  "home.subtitle": {
-    "defaultMessage": "I'm a Front-End Web Developer"
+  "error.retry": {
+    "defaultMessage": "Try again"
   },
-  "home.text": {
-    "defaultMessage": "I enjoy crafting beautiful, intuitive, and fast user interfaces. My focus is on delivering clean, maintainable code that ensures seamless functionality and a great user experience. Whether it's building from scratch or enhancing existing projects, I strive to deliver solutions that meet user and business needs."
+  "error.home": {
+    "defaultMessage": "Return Home"
   },
-  "themeConfig.mode": {
-    "defaultMessage": "Theme Mode"
+  "hero.label": {
+    "defaultMessage": "Intro"
   },
-  "themeConfig.mode.system": {
-    "defaultMessage": "System"
+  "hero.greeting": {
+    "defaultMessage": "hi, my name is"
   },
-  "themeConfig.mode.light": {
+  "hero.name": {
+    "defaultMessage": "Sasha"
+  },
+  "hero.tagline": {
+    "defaultMessage": "Building web apps people use every day."
+  },
+  "hero.stack": {
+    "defaultMessage": "React · TypeScript · since 2016"
+  },
+  "hero.role": {
+    "defaultMessage": "Front-end dev"
+  },
+  "hero.poke.dorka": {
+    "defaultMessage": "Poke Dorka the cat"
+  },
+  "hero.poke.ring": {
+    "defaultMessage": "Poke the ring"
+  },
+  "hero.poke.square": {
+    "defaultMessage": "Poke the square"
+  },
+  "hero.poke.triangle": {
+    "defaultMessage": "Poke the triangle"
+  },
+  "hero.poke.cross": {
+    "defaultMessage": "Poke the cross"
+  },
+  "hero.poke.stripes": {
+    "defaultMessage": "Poke the stripes"
+  },
+  "caseStudy.title": {
+    "defaultMessage": "The theme switch that never flashes"
+  },
+  "caseStudy.fact.theme": {
+    "defaultMessage": "The server reads your theme from a cookie, so the first paint is already right."
+  },
+  "caseStudy.fact.fallback": {
+    "defaultMessage": "Still works with JavaScript off, and with cookies blocked."
+  },
+  "caseStudy.fact.contrast": {
+    "defaultMessage": "Contrast measured against WCAG, not eyeballed."
+  },
+  "caseStudy.fact.build": {
+    "defaultMessage": "Translations compiled ahead of time; the social preview image is generated at build."
+  },
+  "caseStudy.link": {
+    "defaultMessage": "Read how it's built"
+  },
+  "about.sentence": {
+    "defaultMessage": "From Dnipro {shape1} based in Portugal {shape2} movie geek {shape3} memory game enthusiast {shape4} pouch-sewing newbie {shape5} proud owner of Dorka the cat {shape6} passionate tomato hater"
+  },
+  "contact.heading": {
+    "defaultMessage": "Say hi"
+  },
+  "contact.donate": {
+    "defaultMessage": "Support Ukraine"
+  },
+  "contact.links": {
+    "defaultMessage": "Elsewhere"
+  },
+  "themeToggle.label": {
+    "defaultMessage": "Theme"
+  },
+  "themeToggle.system": {
+    "defaultMessage": "Auto"
+  },
+  "themeToggle.light": {
     "defaultMessage": "Light"
   },
-  "themeConfig.mode.dark": {
+  "themeToggle.dark": {
     "defaultMessage": "Dark"
-  },
-  "themeConfig.darkMode": {
-    "defaultMessage": "Dark Mode"
-  },
-  "themeConfig.variant": {
-    "defaultMessage": "Custom Palette"
-  },
-  "contact.title": {
-    "defaultMessage": "Get in Touch"
-  },
-  "contact.subtitle": {
-    "defaultMessage": "I'd love to hear from you! Whether you're looking to collaborate on a project, need a dedicated developer for your team, or just want to discuss ideas, feel free to reach out."
-  },
-  "contact.text": {
-    "defaultMessage": "You can always reach me at {email}, I code on {github}, I prototype on {codepen}, you can find my {cv} here, and I am usually on social media as {username}."
-  },
-  "about.title": {
-    "defaultMessage": "About me"
-  },
-  "about.subtitle": {
-    "defaultMessage": "I'm from Dnipro, Ukraine <emoji>🇺🇦</emoji>. I am a movie geek and a proud owner of Dorka The Cat (who am I kidding, she just gracefully allows me to live with her). In my spare time I am sewing bags and chasing people to play memory game with me. I live in Warsaw, Poland <emoji>🇵🇱</emoji>. And I hate tomatoes <emoji>🍅🙅‍♀️</emoji>."
-  },
-  "about.text": {
-    "defaultMessage": "My main tech stack consists of {primaryTechStack}. I've also worked with and am interested in {secondaryTechStack}."
-  },
-  "about.foreword.title": {
-    "defaultMessage": "How it started"
-  },
-  "about.foreword.text": {
-    "defaultMessage": "I started tinkering with HTML and CSS at the end of 2015, marking my introduction to coding. I was immediately fascinated by the process and the ability to create something tangible from just lines of code. This excitement drove me to continue exploring web development, building small projects with JavaScript, jQuery, and AngularJS along the way."
-  },
-  "about.afterword.title": {
-    "defaultMessage": "Where I'm heading"
-  },
-  "about.afterword.text": {
-    "defaultMessage": "As I look ahead, I'm eager to continue working on impactful projects that allow me to leverage both my technical expertise and my ability to think creatively. I'm drawn to environments that foster collaboration, innovation, and the freedom to experiment. Whether it's tackling complex problems, working with emerging technologies, or joining teams with bold visions, I'm excited by the opportunity to keep learning and making a meaningful impact. Ultimately, I'm seeking roles where I can contribute to building products that make a difference, while being challenged to grow and adapt in new, exciting ways."
-  },
-  "experience.yalantis.title": {
-    "defaultMessage": "My first job"
-  },
-  "experience.yalantis.description": {
-    "defaultMessage": "I started my career as an HTML/CSS developer, working on internal projects within a Back-end team at an outsourcing company. I quickly moved on to client projects, learned React, and joined a major Healthcare platform project, which became my primary focus for the next two years. This experience taught me the importance of code quality and team collaboration. I explored technologies like Ruby on Rails and Vue, and developed a deep appreciation for good design. But what stood out most was the incredible team of talented, passionate individuals who showed me what it means to truly love your work."
-  },
-  "experience.yalantis.project": {
-    "defaultMessage": "The standout project during my career here was a Healthcare platform designed to connect health practitioners (and their teams) with patients (and their families). Core features included real-time messaging, file sharing, social groups and feed, survey system, and advanced profile management. The two main challenges of the project were creating a UI that was intuitive and user-friendly, while also figuring out how to build it efficiently."
-  },
-  "experience.lc.title": {
-    "defaultMessage": "My most unusual job"
-  },
-  "experience.lc.description": {
-    "defaultMessage": "In order to challenge myself, I joined a UK-based optimization startup, which marked many firsts for me: my first international team, first fully remote team (before it became mainstream), and my first experience with a {lean} team. Here, I learned to focus on <b>what</b> needs to be done and <b>how</b> to achieve it in the best possible way. I also learned not to be intimidated by anything JavaScript. I worked on fast-paced MVPs built with ES5, jQuery, Google Docs API, Firebase, <mistake>and hacking Angular</mistake>, as well as long-term projects using React, Vue, ES6, AWS, CI/CD, and more."
-  },
-  "experience.lc.project": {
-    "defaultMessage": "My favorite ever project was a Black Friday promo banner campaign for a retail client. The challenge was to ensure seamless execution across multiple time zones, with different marketing teams managing the campaign in each region. The solution needed to be implemented and delivered quickly, be accessible to non-technical personnel, and require minimal technical support from developers. We built a promo banner using HTML, CSS, and JS, then injected it into each website via Google Tag Manager, allowing each marketing team to enable or disable it instantly. The banner automatically adjusted based on real-time user progress data (Front-end) and fetched promo type, conditions, and styling customizations from an AWS database (Back-end), which was updated through a Google Spreadsheet (Content Management System). This allowed the distributed teams to manage the campaign independently and timely, reducing errors and enabling smooth execution."
-  },
-  "experience.finmix.title": {
-    "defaultMessage": "Most rewarding job"
-  },
-  "experience.finmix.description": {
-    "defaultMessage": "I had the opportunity to join a small, dynamic US-based team of passionate developers building a FinTech platform focused on blockchain and NFTs. Despite the fast pace and ever-changing market, they remained driven by their vision and commitment to pushing boundaries. The projects we worked on allowed me to execute precisely on a clearly defined scope of features, and also, when requirements were more vague, exercise my own judgment to deliver working prototypes. This balance was only possible because of the clear communication around what was important and the trust in my professional ability to make decisions on the rest. It was a challenging yet rewarding experience that taught me to be adaptable and proactive while working alongside an incredibly dedicated and talented team."
-  },
-  "experience.finmix.project": {
-    "defaultMessage": "What made this experience so valuable was the high-energy, flexible environment that encouraged rapid decision-making and innovation. The team was focused on achieving results quickly and efficiently, adapting to new challenges without getting bogged down by established norms. Clear communication and trust in each other's expertise created a sense of ownership and autonomy, allowing me to make impactful decisions. It was an environment where growth and creativity thrived, driven by the need to stay agile and find the best solutions in a fast-paced setting. Working alongside such a driven and skilled team not only enhanced my technical abilities but also reinforced the importance of flexibility, problem-solving, and collaboration."
-  },
-  "experience.rv2.title": {
-    "defaultMessage": "Most holistic project"
-  },
-  "experience.rv2.description": {
-    "defaultMessage": "My next freelancing project took me to a US-based product company, where I joined a well-established team amid a major platform redesign and migration to version 2.0. At first, my focus was on migrating the UI kit and collaborating closely with the design and project management teams to ensure a seamless transition. As the project evolved, I took on a broader range of responsibilities, from developing new features and troubleshooting bugs to addressing technical debt and contributing to refactoring efforts, all while ensuring code quality through unit and end-to-end testing. It was a rewarding experience to work in such a structured, process-driven environment, where every task was approached with precision, and the focus was always on delivering high-quality results."
-  },
-  "experience.rv2.project": {
-    "defaultMessage": "Working with a well-established brand and loyal user base offered great advantages. The strong foundation made decision-making smoother, and it was rewarding to see how our work impacted real users. With a trusted product, the focus was on maintaining high standards while continuously improving, ensuring reliability for a growing audience."
   }
 }

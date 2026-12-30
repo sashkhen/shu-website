@@ -1,15 +1,13 @@
 "use client";
 import clsx from "clsx";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentProps } from "react";
 import { useEffect, useState } from "react";
 
 import styles from "./Background.module.css";
 
 const ELEMENTS_COUNT = 100;
 
-type BaseProps = ComponentPropsWithoutRef<"div">;
-
-type BackgroundProps = BaseProps & {};
+type BackgroundProps = Omit<ComponentProps<"div">, "children">;
 
 const getRandomNum = (min: number, max: number) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -24,13 +22,13 @@ const generateCssVars = () =>
       "--dot-border-width": `${getRandomNum(1, size / 2)}px`,
       "--dot-color": `var(--dot-color-${getRandomNum(
         1,
-        5
+        6
       )}, var(--foreground))`,
       "--dot-opacity": getRandomNum(40, 80) / 100,
       "--dot-duration": `${getRandomNum(10, 100)}s`,
       "--dot-left": `${getRandomNum(0, 100)}%`,
-      "--dot-top-start": `${getRandomNum(0, 100)}%`,
-      "--dot-top-end": `${getRandomNum(0, 100) * -1}%`,
+      "--dot-top-start": `${getRandomNum(0, 100)}cqh`,
+      "--dot-top-end": `${getRandomNum(0, 100) * -1}cqh`,
       ...Object.fromEntries(
         Array.from(Array(10), (_, i) => [
           `--dot-transform-${i + 1}`,

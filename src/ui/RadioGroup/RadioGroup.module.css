@@ -1,0 +1,137 @@
+@layer components {
+  .root {
+    --radio-text-width: calc(var(--radio-group-height) * 0.75 + 1.5rem);
+    --radio-text-padding: calc(var(--radio-group-height) * 0.25);
+    --radio-icon-size: calc(var(--radio-group-height) * 0.25 + 0.375rem);
+
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    height: var(--radio-group-height);
+    gap: var(--control-gap);
+    padding: var(--control-gap);
+    border: var(--control-border) solid var(--foreground);
+    border-radius: var(--control-radius);
+
+    /* transform, because withoutTransitions only lets transform and opacity animate */
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--indicator-width, 0);
+      height: var(--indicator-height, 0);
+      border-radius: var(--control-radius);
+      background-color: var(--foreground);
+      transform: translate(var(--indicator-left, 0), var(--indicator-top, 0));
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        background-color: Highlight;
+      }
+    }
+
+    &:not([data-indicator-ready="true"])::before,
+    &:not(:has([role="radio"][data-checked]))::before {
+      visibility: hidden;
+    }
+
+    &[data-indicator-ready="true"]::before {
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 0.2s ease-out;
+      }
+    }
+
+    &[data-size="small"] {
+      --radio-group-height: var(--control-height-sm);
+    }
+
+    &[data-size="medium"] {
+      --radio-group-height: var(--control-height-md);
+    }
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    &:has(:focus-visible) {
+      outline: var(--focus-width) solid var(--foreground);
+      outline-offset: var(--focus-offset);
+    }
+  }
+
+  .radio {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--radio-text-width);
+    padding-inline: var(--radio-text-padding);
+    border-radius: var(--control-radius);
+    color: var(--text-body);
+    font: var(--type-small);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s ease-out;
+
+    &:empty,
+    &[aria-label] {
+      min-width: 0;
+      /* Safari needs the height to work out the width */
+      height: 100%;
+      aspect-ratio: 1;
+      padding-inline: 0;
+      font-family: system-ui;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    &:empty::after {
+      content: "";
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background-color: currentColor;
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+      }
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+      width: var(--radio-icon-size);
+      height: var(--radio-icon-size);
+    }
+
+    &[data-checked] {
+      color: var(--background);
+
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        color: HighlightText;
+      }
+    }
+
+    .root:not([data-indicator-ready="true"]) &[data-checked] {
+      background-color: var(--foreground);
+    }
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+
+    /* a single disabled option; a disabled group is dimmed as a whole */
+    .root:not([data-disabled]) &[data-disabled] {
+      opacity: 0.5;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}

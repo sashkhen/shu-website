@@ -1,7 +1,6 @@
 import { type RefObject, useLayoutEffect } from "react";
 
 import useFontsLoaded from "./useFontsLoaded";
-import useOnResize from "./useOnResize";
 
 const sync = (container: HTMLElement, selector: string) => {
   const el = container.querySelector<HTMLElement>(selector);
@@ -38,12 +37,16 @@ const useSlidingIndicator = (
       ...(attrMatch && { attributeFilter: [attrMatch[1]] }),
     });
 
-    return () => observer.disconnect();
-  }, [ref, activeSelector]);
+    const resizeObserver = new ResizeObserver(() =>
+      sync(container, activeSelector)
+    );
+    resizeObserver.observe(container);
 
-  useOnResize(() => {
-    if (ref.current) sync(ref.current, activeSelector);
-  });
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+    };
+  }, [ref, activeSelector]);
 
   useFontsLoaded(() => {
     if (ref.current) sync(ref.current, activeSelector);

@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Typography" />
+
+export const STYLES = [
+  { name: "display", text: "Sasha", use: "Sasha, Say hi, 404", sizes: "112 / 160 / 192px", caps: true },
+  { name: "title-lg", text: "Front-end dev", use: "Case study headline, article title, the role in the hero", sizes: "48 / 64 / 96px", caps: true },
+  { name: "title-md", text: "Page not found", use: "About sentence, email, 404 text", sizes: "32 / 48 / 64px", caps: true },
+  { name: "title-sm", text: "Article heading", use: "Headings inside an article", sizes: "32px", caps: true },
+  { name: "body", text: "Building web apps people use every day.", use: "Text, and text fields", sizes: "16px" },
+  { name: "label", text: "Case study", use: "Nav, section labels, buttons, footer, code", sizes: "14px", caps: true, tracked: true },
+  { name: "small", text: "Light", use: "RadioGroup options with text", sizes: "12px", caps: true, tracked: true },
+];
+
+# Typography
+
+Each style is a CSS variable in `src/app/globals.css` with the weight, size, line height and font: `font: var(--type-label)`. Three sizes mean phone / from 768px / from 1024px.
+
+<div style={{ padding: "2rem", overflow: "hidden", color: "var(--foreground)", background: "var(--background)" }}>
+  {STYLES.map(({ name, text, use, sizes, caps, tracked }) => (
+    <div key={name} style={{ marginBottom: "2rem" }}>
+      <div style={{ font: "var(--type-label)", color: "var(--text-muted)" }}>
+        --type-{name} · {sizes} · {use}
+      </div>
+      <div
+        style={{
+          font: `var(--type-${name})`,
+          textTransform: caps ? "uppercase" : undefined,
+          letterSpacing: tracked ? "var(--tracking-caps)" : undefined,
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  ))}
+</div>
+
+## Rules
+
+- Small capitals get `letter-spacing: var(--tracking-caps)`.
+- Text fields never go below 16px: iOS zooms in on smaller ones when they get focus.
+- Sizes are even pixels, and line heights come out as whole pixels.

@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit",
     "gen": "generate-react",
     "gen:component": "generate-react component",
+    "gen:ui": "generate-react component --type=ui",
     "gen:page": "generate-react component --type=page",
     "extract": "formatjs extract",
     "extract:en": "pnpm extract './src/**/*.ts(x)*' --ignore='**/*.d.ts' --out-file ./src/dictionaries/en-extracted.json --id-interpolation-pattern '[sha512:contenthash:base64:6]' --remove-default-message",
@@ -33,6 +34,9 @@
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "16.5.3",
     "@vercel/analytics": "2.0.1",
     "@vercel/speed-insights": "2.1.1",
     "client-only": "^0.0.1",
@@ -42,7 +46,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "12.2.3",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "shiki": "^4.8.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
@@ -51,6 +56,7 @@
     "@storybook/addon-docs": "11.1.0",
     "@storybook/nextjs-vite": "11.1.0",
     "@types/lodash.debounce": "^4.0.9",
+    "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
