@@ -10,7 +10,7 @@ export default async function Home() {
       <Hero />
       <Section
         id="work"
-        number="03"
+        number="02"
         titleId="section.work"
         shape="square"
         color="pink"
@@ -19,7 +19,7 @@ export default async function Home() {
       </Section>
       <Section
         id="about"
-        number="04"
+        number="03"
         titleId="section.about"
         shape="cross"
         color="purple"
@@ -28,7 +28,7 @@ export default async function Home() {
       </Section>
       <Section
         id="contact"
-        number="05"
+        number="04"
         titleId="section.contact"
         shape="circle"
         color="blue"
